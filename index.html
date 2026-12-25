@@ -105,7 +105,7 @@ details[open].fold summary::before{transform:rotate(90deg)}
 .novoice{background:#FBF3E8;border-top:1px solid #E3CFA8;color:#7A5B14;font-size:13.5px;padding:8px 18px}
 
 /* ---------- lessons ---------- */
-.unit{padding:34px 0 6px;scroll-margin-top:112px}
+.unit{padding:34px 0 6px;scroll-margin-top:var(--bar,112px)}
 .unit-head{border-top:2px solid var(--ink);padding-top:10px;margin-bottom:4px}
 .unit-num{font-family:var(--hz);font-size:13px;letter-spacing:.2em;color:var(--vermilion)}
 .unit-head h2{font-family:var(--hz);font-size:clamp(21px,3.8vw,29px);margin:4px 0 2px;font-weight:600}
@@ -193,6 +193,34 @@ body.hide-zy .stage-zy{visibility:hidden}
 .panel .note .exe{color:var(--ink-soft);font-size:14px}
 .offline{background:#FBF3E8;border:1px solid #E3CFA8;color:#7A5B14;padding:9px 11px;font-size:14px;margin:12px 0 0}
 
+/* ---------- paragraphs ---------- */
+.para-box{background:var(--card);border:1px solid var(--rule);border-radius:2px;box-shadow:var(--shadow);padding:16px 18px 18px}
+.para-acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.para-text{font-family:var(--hz);font-size:23px;line-height:1.95;margin:0;max-width:36em}
+.pc{cursor:pointer;border-radius:2px}
+.pc:hover{color:var(--vermilion)}
+.para-text .lw{border-bottom:2px solid #9DBDB4}
+.para-key{font-size:13.5px;color:var(--ink-soft);margin:8px 0 0}
+.sens{list-style:none;margin:16px 0 0;padding:0}
+.sen{display:flex;gap:12px;align-items:flex-start;border-top:1px dotted var(--rule);padding:12px 0}
+.sen-b{flex:1;min-width:0}
+.sen-h{font-family:var(--hz);font-size:19px;line-height:1.5}
+.sen-z{font-family:var(--hz);font-size:12.5px;color:var(--jade);line-height:1.6}
+.sen-p{font-family:var(--hz);font-size:15px;color:var(--jade);line-height:1.5}
+.sen-e{font-size:15.5px;margin-top:4px}
+.sen .gl-vi{font-size:15.5px}
+.show-me{display:none;min-height:38px;padding:0 12px;border:1px dashed var(--jade);background:#fff;color:var(--jade);font-family:var(--tx);font-size:14px;border-radius:2px;cursor:pointer;margin-top:8px}
+.para.recall .para-text,.para.recall .para-key,.para.recall .sen:not(.shown) :is(.sen-h,.sen-z,.sen-p){display:none}
+.para.recall .sen:not(.shown) .show-me{display:inline-block}
+.para.recall .sen:not(.shown) .spk{visibility:hidden}
+.tip{border-left:3px solid var(--vermilion);padding:2px 0 2px 12px;margin:8px 0 16px;font-size:15px}
+.tip b{font-family:var(--hz);font-size:18px}
+.tip .gl-vi{font-size:15px}
+.para label{display:block;font-size:14px;color:var(--ink-soft);margin-bottom:6px}
+.para textarea{display:block;width:100%;min-height:120px;resize:vertical;padding:10px 12px;border:1px solid var(--rule);background:#fff;border-radius:2px;font-family:var(--hz);font-size:19px;line-height:1.7;color:var(--ink)}
+body.hide-zy .sen-z,body.hide-py .sen-p,body.hide-en .sen-e,body.hide-vi .sen .gl-vi,body.hide-en .tip .gl-en,body.hide-vi .tip .gl-vi{display:none}
+body.only-para .part:not(.para){display:none}
+
 footer{margin:46px 0 0;border-top:1px solid var(--rule);background:var(--card)}
 footer .wrap{padding:20px 18px 40px;color:var(--ink-soft);font-size:14px}
 .empty{padding:40px 0;color:var(--ink-soft)}
@@ -201,10 +229,15 @@ footer .wrap{padding:20px 18px 40px;color:var(--ink-soft);font-size:14px}
   .sheet{padding:0;align-items:flex-end}
   .panel{max-height:94vh;border-radius:2px 2px 0 0;width:100%}
   .grid{grid-template-columns:1fr}
+  .tools{gap:6px;padding:0 12px 8px}
+  .toggle,.switch-book{padding:0 9px;font-size:13px;gap:5px}
+  .search{flex-basis:130px}
+  .para-box{padding:14px 14px 16px}
+  .para-text{font-size:21px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{
-  .sticky,.sheet,.seal,.spk,.mast p,details.fold,.choose{display:none!important}
+  .para-acts,.para textarea,.para label,.show-me,.sticky,.sheet,.seal,.spk,.mast p,details.fold,.choose{display:none!important}
   body{background:#fff;font-size:11pt}
   .card{break-inside:avoid;box-shadow:none}
   .grid{grid-template-columns:1fr 1fr}
@@ -229,7 +262,7 @@ footer .wrap{padding:20px 18px 40px;color:var(--ink-soft);font-size:14px}
         </span>
         <span class="t1">當代中文課程 第一冊</span>
         <span class="t2">A Course in Contemporary Chinese, Book 1</span>
-        <span class="t3">臺灣師大國語教學中心 (NTNU) · Taiwan · <b>Traditional + Simplified</b> shown together · 注音 + pinyin · real 生詞 index, 15 課</span>
+        <span class="t3">臺灣師大國語教學中心 (NTNU) · Taiwan · <b>Traditional + Simplified</b> shown together · 注音 + pinyin · real 生詞 index, 15 課 · one 說說看 paragraph per lesson</span>
         <span class="go">Open Book 1 →</span>
       </button>
       <button class="pick" data-book="tw2">
@@ -239,7 +272,7 @@ footer .wrap{padding:20px 18px 40px;color:var(--ink-soft);font-size:14px}
         </span>
         <span class="t1">當代中文課程 第二冊</span>
         <span class="t2">A Course in Contemporary Chinese, Book 2</span>
-        <span class="t3">臺灣師大國語教學中心 (NTNU) · Taiwan · <b>Traditional + Simplified</b> shown together · 注音 + pinyin · all 659 生詞, 15 課</span>
+        <span class="t3">臺灣師大國語教學中心 (NTNU) · Taiwan · <b>Traditional + Simplified</b> shown together · 注音 + pinyin · all 659 生詞, 15 課 · one 說說看 paragraph per lesson</span>
         <span class="go">Open Book 2 →</span>
       </button>
       <button class="pick" data-book="cn">
@@ -272,6 +305,7 @@ footer .wrap{padding:20px 18px 40px;color:var(--ink-soft);font-size:14px}
     <button class="toggle" id="t-en" aria-pressed="true"><span class="box"></span>English</button>
     <button class="toggle" id="t-vi" aria-pressed="true"><span class="box"></span>Tiếng Việt</button>
     <button class="toggle" id="t-ex" aria-pressed="true"><span class="box"></span>Examples</button>
+    <button class="toggle" id="t-para" aria-pressed="false"><span class="box"></span>Paragraphs only</button>
     <button class="toggle" id="t-slow" aria-pressed="false"><span class="box"></span>Slow audio</button>
     <button class="switch-book" id="switch">Change book</button>
     <span class="count" id="total"></span>
@@ -280,7 +314,7 @@ footer .wrap{padding:20px 18px 40px;color:var(--ink-soft);font-size:14px}
 </nav>
 
 <main class="wrap" id="main"></main>
-<p class="wrap empty" id="empty" hidden>No words match that search. Clear the box to see every lesson again.</p>
+<p class="wrap empty" id="empty" hidden>Nothing matches that search. Clear the box to see every lesson again.</p>
 
 <footer><div class="wrap" id="foot"></div></footer>
 </div>
@@ -1987,6 +2021,240 @@ const BOOKS=[
 ]},
 ]}
 ]
+/* ================= paragraphs (說說看) =================
+   Original practice paragraphs written for this workbook, not from the textbook.
+   h Chinese, p pinyin, y pinyin per character, z 注音 per character, e English, v Vietnamese */
+const PARAS={
+tw1:{
+1:{tip:"就好啦",te:"“…is fine” with a relaxed 啦. It makes an introduction sound friendly instead of formal.",tv:"“…là được rồi”. Thêm 啦 nghe thân thiện, không trang trọng.",s:[
+{h:"哈囉，你好！我姓林，叫我小林就好啦。",p:"Hāluō, nǐ hǎo! Wǒ xìng Lín, jiào wǒ Xiǎo Lín jiù hǎo la.",y:"hā luō nǐ hǎo wǒ xìng lín jiào wǒ xiǎo lín jiù hǎo la",z:"ㄏㄚ ㄌㄨㄛ ㄋㄧˇ ㄏㄠˇ ㄨㄛˇ ㄒㄧㄥˋ ㄌㄧㄣˊ ㄐㄧㄠˋ ㄨㄛˇ ㄒㄧㄠˇ ㄌㄧㄣˊ ㄐㄧㄡˋ ㄏㄠˇ ㄌㄚ˙",e:"Hi there! My last name is Lin, just call me Xiao Lin.",v:"Chào bạn! Mình họ Lâm, cứ gọi mình là Tiểu Lâm là được rồi."},
+{h:"欸，你是日本人嗎？",p:"Èi, nǐ shì Rìběn rén ma?",y:"èi nǐ shì rì běn rén ma",z:"ㄟˋ ㄋㄧˇ ㄕˋ ㄖˋ ㄅㄣˇ ㄖㄣˊ ㄇㄚ˙",e:"Hey, are you Japanese?",v:"Ê, bạn là người Nhật hả?"},
+{h:"喔，是美國人喔！歡迎你來台灣！",p:"Ō, shì Měiguó rén ō! Huānyíng nǐ lái Táiwān!",y:"ō shì měi guó rén ō huān yíng nǐ lái tái wān",z:"ㄛ ㄕˋ ㄇㄟˇ ㄍㄨㄛˊ ㄖㄣˊ ㄛ ㄏㄨㄢ ㄧㄥˊ ㄋㄧˇ ㄌㄞˊ ㄊㄞˊ ㄨㄢ",e:"Oh, you’re American! Welcome to Taiwan!",v:"Ồ, người Mỹ à! Chào mừng bạn đến Đài Loan!"},
+{h:"你要喝什麼？咖啡還是烏龍茶？",p:"Nǐ yào hē shénme? Kāfēi háishì wūlóngchá?",y:"nǐ yào hē shén me kā fēi hái shì wū lóng chá",z:"ㄋㄧˇ ㄧㄠˋ ㄏㄜ ㄕㄣˊ ㄇㄜ˙ ㄎㄚ ㄈㄟ ㄏㄞˊ ㄕˋ ㄨ ㄌㄨㄥˊ ㄔㄚˊ",e:"What do you want to drink? Coffee or oolong tea?",v:"Bạn uống gì? Cà phê hay trà ô long?"},
+{h:"台灣的烏龍茶超好喝的，你一定要喝喝看！",p:"Táiwān de wūlóngchá chāo hǎohē de, nǐ yídìng yào hēhēkàn!",y:"tái wān de wū lóng chá chāo hǎo hē de nǐ yí dìng yào hē hē kàn",z:"ㄊㄞˊ ㄨㄢ ㄉㄜ˙ ㄨ ㄌㄨㄥˊ ㄔㄚˊ ㄔㄠ ㄏㄠˇ ㄏㄜ ㄉㄜ˙ ㄋㄧˇ ㄧˊ ㄉㄧㄥˋ ㄧㄠˋ ㄏㄜ ㄏㄜ ㄎㄢˋ",e:"Taiwanese oolong is super good, you have to try it!",v:"Trà ô long Đài Loan siêu ngon, bạn nhất định phải uống thử!"},
+{h:"不客氣啦，我們是朋友嘛。",p:"Bú kèqì la, wǒmen shì péngyǒu ma.",y:"bú kè qì la wǒ men shì péng yǒu ma",z:"ㄅㄨˊ ㄎㄜˋ ㄑㄧˋ ㄌㄚ˙ ㄨㄛˇ ㄇㄣ˙ ㄕˋ ㄆㄥˊ ㄧㄡˇ ㄇㄚ˙",e:"Don’t mention it, we’re friends, after all.",v:"Khách sáo gì chứ, tụi mình là bạn mà."}]},
+2:{tip:"對啊",te:"“Yeah” or “right”. You will hear it far more often than 是的, which sounds stiff.",tv:"“Ừ, đúng rồi”. Người Đài dùng nhiều hơn 是的 (nghe hơi cứng).",s:[
+{h:"給你看我家人的照片！",p:"Gěi nǐ kàn wǒ jiārén de zhàopiàn!",y:"gěi nǐ kàn wǒ jiā rén de zhào piàn",z:"ㄍㄟˇ ㄋㄧˇ ㄎㄢˋ ㄨㄛˇ ㄐㄧㄚ ㄖㄣˊ ㄉㄜ˙ ㄓㄠˋ ㄆㄧㄢˋ",e:"Let me show you a photo of my family!",v:"Cho bạn xem ảnh gia đình mình nè!"},
+{h:"我家有五個人：爸爸、媽媽、姐姐、妹妹跟我。",p:"Wǒ jiā yǒu wǔ ge rén: bàba, māma, jiějie, mèimei gēn wǒ.",y:"wǒ jiā yǒu wǔ ge rén bà ba mā ma jiě jie mèi mei gēn wǒ",z:"ㄨㄛˇ ㄐㄧㄚ ㄧㄡˇ ㄨˇ ㄍㄜ˙ ㄖㄣˊ ㄅㄚˋ ㄅㄚ˙ ㄇㄚ ㄇㄚ˙ ㄐㄧㄝˇ ㄐㄧㄝ˙ ㄇㄟˋ ㄇㄟ˙ ㄍㄣ ㄨㄛˇ",e:"There are five of us: Dad, Mom, my older sister, my younger sister and me.",v:"Nhà mình có năm người: ba, mẹ, chị gái, em gái và mình."},
+{h:"這張是我姐姐，很漂亮吧？",p:"Zhè zhāng shì wǒ jiějie, hěn piàoliàng ba?",y:"zhè zhāng shì wǒ jiě jie hěn piào liàng ba",z:"ㄓㄜˋ ㄓㄤ ㄕˋ ㄨㄛˇ ㄐㄧㄝˇ ㄐㄧㄝ˙ ㄏㄣˇ ㄆㄧㄠˋ ㄌㄧㄤˋ ㄅㄚ˙",e:"This one is my older sister. Pretty, right?",v:"Tấm này là chị mình, xinh ha?"},
+{h:"對啊，大家都說我們長得很像。",p:"Duì a, dàjiā dōu shuō wǒmen zhǎng de hěn xiàng.",y:"duì a dà jiā dōu shuō wǒ men zhǎng de hěn xiàng",z:"ㄉㄨㄟˋ ㄚ˙ ㄉㄚˋ ㄐㄧㄚ ㄉㄡ ㄕㄨㄛ ㄨㄛˇ ㄇㄣ˙ ㄓㄤˇ ㄉㄜ˙ ㄏㄣˇ ㄒㄧㄤˋ",e:"Yeah, everyone says we look alike.",v:"Ừ, ai cũng nói hai chị em mình giống nhau."},
+{h:"我媽是老師，她超愛看書的。",p:"Wǒ mā shì lǎoshī, tā chāo ài kànshū de.",y:"wǒ mā shì lǎo shī tā chāo ài kàn shū de",z:"ㄨㄛˇ ㄇㄚ ㄕˋ ㄌㄠˇ ㄕ ㄊㄚ ㄔㄠ ㄞˋ ㄎㄢˋ ㄕㄨ ㄉㄜ˙",e:"My mom is a teacher, and she loves reading.",v:"Mẹ mình là giáo viên, mẹ mê đọc sách lắm."},
+{h:"我爸很喜歡照相，所以我們家照片真的很多。",p:"Wǒ bà hěn xǐhuān zhàoxiàng, suǒyǐ wǒmen jiā zhàopiàn zhēn de hěn duō.",y:"wǒ bà hěn xǐ huān zhào xiàng suǒ yǐ wǒ men jiā zhào piàn zhēn de hěn duō",z:"ㄨㄛˇ ㄅㄚˋ ㄏㄣˇ ㄒㄧˇ ㄏㄨㄢ ㄓㄠˋ ㄒㄧㄤˋ ㄙㄨㄛˇ ㄧˇ ㄨㄛˇ ㄇㄣ˙ ㄐㄧㄚ ㄓㄠˋ ㄆㄧㄢˋ ㄓㄣ ㄉㄜ˙ ㄏㄣˇ ㄉㄨㄛ",e:"My dad loves taking pictures, so we really have a lot of photos.",v:"Ba mình rất thích chụp ảnh nên nhà mình nhiều ảnh thật sự."},
+{h:"那你呢？你有兄弟姐妹嗎？",p:"Nà nǐ ne? Nǐ yǒu xiōngdì jiěmèi ma?",y:"nà nǐ ne nǐ yǒu xiōng dì jiě mèi ma",z:"ㄋㄚˋ ㄋㄧˇ ㄋㄜ˙ ㄋㄧˇ ㄧㄡˇ ㄒㄩㄥ ㄉㄧˋ ㄐㄧㄝˇ ㄇㄟˋ ㄇㄚ˙",e:"What about you? Do you have any brothers or sisters?",v:"Còn bạn thì sao? Bạn có anh chị em không?"}]},
+3:{tip:"蛤？",te:"“Huh?” or “What?!” Taiwanese people say há all the time when surprised or when they missed something. Friends only.",tv:"“Hả?”. Dùng khi ngạc nhiên hoặc nghe không rõ, chỉ nên nói với bạn bè.",s:[
+{h:"欸，你這個週末要幹嘛？",p:"Èi, nǐ zhège zhōumò yào gànmá?",y:"èi nǐ zhè ge zhōu mò yào gàn má",z:"ㄟˋ ㄋㄧˇ ㄓㄜˋ ㄍㄜ˙ ㄓㄡ ㄇㄛˋ ㄧㄠˋ ㄍㄢˋ ㄇㄚˊ",e:"Hey, what are you up to this weekend?",v:"Ê, cuối tuần này bạn làm gì?"},
+{h:"我明天早上想去打網球，你要不要一起來？",p:"Wǒ míngtiān zǎoshàng xiǎng qù dǎ wǎngqiú, nǐ yào bú yào yìqǐ lái?",y:"wǒ míng tiān zǎo shàng xiǎng qù dǎ wǎng qiú nǐ yào bú yào yì qǐ lái",z:"ㄨㄛˇ ㄇㄧㄥˊ ㄊㄧㄢ ㄗㄠˇ ㄕㄤˋ ㄒㄧㄤˇ ㄑㄩˋ ㄉㄚˇ ㄨㄤˇ ㄑㄧㄡˊ ㄋㄧˇ ㄧㄠˋ ㄅㄨˊ ㄧㄠˋ ㄧˋ ㄑㄧˇ ㄌㄞˊ",e:"I want to play tennis tomorrow morning. Want to come along?",v:"Sáng mai mình muốn đi đánh tennis, bạn đi chung không?"},
+{h:"蛤，你不會打喔？",p:"Há, nǐ bú huì dǎ ō?",y:"há nǐ bú huì dǎ ō",z:"ㄏㄚˊ ㄋㄧˇ ㄅㄨˊ ㄏㄨㄟˋ ㄉㄚˇ ㄛ",e:"Huh, you can’t play?",v:"Hả, bạn không biết đánh à?"},
+{h:"沒關係啦，那我們去看電影好了。",p:"Méi guānxi la, nà wǒmen qù kàn diànyǐng hǎo le.",y:"méi guān xi la nà wǒ men qù kàn diàn yǐng hǎo le",z:"ㄇㄟˊ ㄍㄨㄢ ㄒㄧ˙ ㄌㄚ˙ ㄋㄚˋ ㄨㄛˇ ㄇㄣ˙ ㄑㄩˋ ㄎㄢˋ ㄉㄧㄢˋ ㄧㄥˇ ㄏㄠˇ ㄌㄜ˙",e:"No worries, let’s just go see a movie then.",v:"Không sao đâu, vậy tụi mình đi xem phim đi."},
+{h:"晚上再一起去吃越南菜，你覺得怎麼樣？",p:"Wǎnshàng zài yìqǐ qù chī Yuènán cài, nǐ juéde zěnmeyàng?",y:"wǎn shàng zài yì qǐ qù chī yuè nán cài nǐ jué de zěn me yàng",z:"ㄨㄢˇ ㄕㄤˋ ㄗㄞˋ ㄧˋ ㄑㄧˇ ㄑㄩˋ ㄔ ㄩㄝˋ ㄋㄢˊ ㄘㄞˋ ㄋㄧˇ ㄐㄩㄝˊ ㄉㄜ˙ ㄗㄣˇ ㄇㄜ˙ ㄧㄤˋ",e:"Then we can have Vietnamese food in the evening. What do you think?",v:"Tối thì cùng đi ăn món Việt, bạn thấy sao?"},
+{h:"好啊好啊，那就明天見囉！",p:"Hǎo a hǎo a, nà jiù míngtiān jiàn luō!",y:"hǎo a hǎo a nà jiù míng tiān jiàn luō",z:"ㄏㄠˇ ㄚ˙ ㄏㄠˇ ㄚ˙ ㄋㄚˋ ㄐㄧㄡˋ ㄇㄧㄥˊ ㄊㄧㄢ ㄐㄧㄢˋ ㄌㄨㄛ",e:"Sure, sure, see you tomorrow then!",v:"Được được, vậy mai gặp nha!"}]},
+4:{tip:"幫我…一下",te:"The polite, natural way to ask staff for something: “could you … for me”.",tv:"Cách nhờ nhân viên lịch sự và tự nhiên: “giúp mình … một chút”.",s:[
+{h:"老闆，我要兩個包子，還要一杯熱咖啡，謝謝！",p:"Lǎobǎn, wǒ yào liǎng ge bāozi, hái yào yì bēi rè kāfēi, xièxie!",y:"lǎo bǎn wǒ yào liǎng ge bāo zi hái yào yì bēi rè kā fēi xiè xie",z:"ㄌㄠˇ ㄅㄢˇ ㄨㄛˇ ㄧㄠˋ ㄌㄧㄤˇ ㄍㄜ˙ ㄅㄠ ㄗ˙ ㄏㄞˊ ㄧㄠˋ ㄧˋ ㄅㄟ ㄖㄜˋ ㄎㄚ ㄈㄟ ㄒㄧㄝˋ ㄒㄧㄝ˙",e:"Hi, I’d like two steamed buns and a hot coffee, please!",v:"Chủ quán ơi, cho mình hai cái bánh bao với một ly cà phê nóng, cảm ơn!"},
+{h:"包子可以幫我微波一下嗎？",p:"Bāozi kěyǐ bāng wǒ wéibō yíxià ma?",y:"bāo zi kě yǐ bāng wǒ wéi bō yí xià ma",z:"ㄅㄠ ㄗ˙ ㄎㄜˇ ㄧˇ ㄅㄤ ㄨㄛˇ ㄨㄟˊ ㄅㄛ ㄧˊ ㄒㄧㄚˋ ㄇㄚ˙",e:"Could you microwave the buns for me?",v:"Quay nóng bánh bao giúp mình được không?"},
+{h:"要外帶，不用袋子。",p:"Yào wàidài, bú yòng dàizi.",y:"yào wài dài bú yòng dài zi",z:"ㄧㄠˋ ㄨㄞˋ ㄉㄞˋ ㄅㄨˊ ㄩㄥˋ ㄉㄞˋ ㄗ˙",e:"To go, no bag needed.",v:"Mình mang đi, không cần túi đâu."},
+{h:"這樣一共多少錢？",p:"Zhèyàng yígòng duōshǎo qián?",y:"zhè yàng yí gòng duō shǎo qián",z:"ㄓㄜˋ ㄧㄤˋ ㄧˊ ㄍㄨㄥˋ ㄉㄨㄛ ㄕㄠˇ ㄑㄧㄢˊ",e:"How much is that altogether?",v:"Tổng cộng hết bao nhiêu tiền?"},
+{h:"對了，我最近想買新手機，可是一支要兩萬多，太貴了啦！",p:"Duì le, wǒ zuìjìn xiǎng mǎi xīn shǒujī, kěshì yì zhī yào liǎng wàn duō, tài guì le la!",y:"duì le wǒ zuì jìn xiǎng mǎi xīn shǒu jī kě shì yì zhī yào liǎng wàn duō tài guì le la",z:"ㄉㄨㄟˋ ㄌㄜ˙ ㄨㄛˇ ㄗㄨㄟˋ ㄐㄧㄣˋ ㄒㄧㄤˇ ㄇㄞˇ ㄒㄧㄣ ㄕㄡˇ ㄐㄧ ㄎㄜˇ ㄕˋ ㄧˋ ㄓ ㄧㄠˋ ㄌㄧㄤˇ ㄨㄢˋ ㄉㄨㄛ ㄊㄞˋ ㄍㄨㄟˋ ㄌㄜ˙ ㄌㄚ˙",e:"By the way, I’ve been wanting a new phone, but they’re over twenty thousand, way too expensive!",v:"À mà dạo này mình muốn mua điện thoại mới, mà một cái hơn hai chục nghìn, mắc quá trời!"},
+{h:"有沒有便宜一點的啊？我真的買不下手。",p:"Yǒu méi yǒu piányí yìdiǎn de a? Wǒ zhēn de mǎi bú xiàshǒu.",y:"yǒu méi yǒu pián yí yì diǎn de a wǒ zhēn de mǎi bú xià shǒu",z:"ㄧㄡˇ ㄇㄟˊ ㄧㄡˇ ㄆㄧㄢˊ ㄧˊ ㄧˋ ㄉㄧㄢˇ ㄉㄜ˙ ㄚ˙ ㄨㄛˇ ㄓㄣ ㄉㄜ˙ ㄇㄞˇ ㄅㄨˊ ㄒㄧㄚˋ ㄕㄡˇ",e:"Is there anything cheaper? I really can’t bring myself to buy it.",v:"Có cái nào rẻ hơn chút không? Mình thật sự không nỡ mua."}]},
+5:{tip:"有夠＋adj.",te:"“So …” or “really …”, very Taiwanese: 有夠好吃, 有夠貴, 有夠累.",tv:"“… dữ luôn”, rất đậm chất Đài: 有夠好吃, 有夠貴, 有夠累.",s:[
+{h:"我昨天跟朋友去吃牛肉麵，真的有夠好吃！",p:"Wǒ zuótiān gēn péngyǒu qù chī niúròumiàn, zhēn de yǒu gòu hǎochī!",y:"wǒ zuó tiān gēn péng yǒu qù chī niú ròu miàn zhēn de yǒu gòu hǎo chī",z:"ㄨㄛˇ ㄗㄨㄛˊ ㄊㄧㄢ ㄍㄣ ㄆㄥˊ ㄧㄡˇ ㄑㄩˋ ㄔ ㄋㄧㄡˊ ㄖㄡˋ ㄇㄧㄢˋ ㄓㄣ ㄉㄜ˙ ㄧㄡˇ ㄍㄡˋ ㄏㄠˇ ㄔ",e:"I went for beef noodles with a friend yesterday, and they were so good!",v:"Hôm qua mình đi ăn mì bò với bạn, ngon dữ luôn!"},
+{h:"那家店很有名，我們等了半個小時才吃到。",p:"Nà jiā diàn hěn yǒumíng, wǒmen děng le bàn ge xiǎoshí cái chīdào.",y:"nà jiā diàn hěn yǒu míng wǒ men děng le bàn ge xiǎo shí cái chī dào",z:"ㄋㄚˋ ㄐㄧㄚ ㄉㄧㄢˋ ㄏㄣˇ ㄧㄡˇ ㄇㄧㄥˊ ㄨㄛˇ ㄇㄣ˙ ㄉㄥˇ ㄌㄜ˙ ㄅㄢˋ ㄍㄜ˙ ㄒㄧㄠˇ ㄕˊ ㄘㄞˊ ㄔ ㄉㄠˋ",e:"That place is famous. We waited half an hour before we got to eat.",v:"Quán đó nổi tiếng lắm, tụi mình đợi nửa tiếng mới được ăn."},
+{h:"湯有一點辣，可是我不怕辣，所以還好。",p:"Tāng yǒu yìdiǎn là, kěshì wǒ bú pà là, suǒyǐ hái hǎo.",y:"tāng yǒu yì diǎn là kě shì wǒ bú pà là suǒ yǐ hái hǎo",z:"ㄊㄤ ㄧㄡˇ ㄧˋ ㄉㄧㄢˇ ㄌㄚˋ ㄎㄜˇ ㄕˋ ㄨㄛˇ ㄅㄨˊ ㄆㄚˋ ㄌㄚˋ ㄙㄨㄛˇ ㄧˇ ㄏㄞˊ ㄏㄠˇ",e:"The soup was a bit spicy, but I don’t mind spicy food, so it was fine.",v:"Nước dùng hơi cay, nhưng mình không sợ cay nên cũng ổn."},
+{h:"我朋友不敢吃辣，就點了小籠包。",p:"Wǒ péngyǒu bù gǎn chī là, jiù diǎn le xiǎolóngbāo.",y:"wǒ péng yǒu bù gǎn chī là jiù diǎn le xiǎo lóng bāo",z:"ㄨㄛˇ ㄆㄥˊ ㄧㄡˇ ㄅㄨˋ ㄍㄢˇ ㄔ ㄌㄚˋ ㄐㄧㄡˋ ㄉㄧㄢˇ ㄌㄜ˙ ㄒㄧㄠˇ ㄌㄨㄥˊ ㄅㄠ",e:"My friend can’t handle spicy food, so she ordered soup dumplings.",v:"Bạn mình không dám ăn cay nên gọi tiểu long bao."},
+{h:"吃完以後我們又去吃甜點，飽到不行。",p:"Chīwán yǐhòu wǒmen yòu qù chī tiándiǎn, bǎo dào bù xíng.",y:"chī wán yǐ hòu wǒ men yòu qù chī tián diǎn bǎo dào bù xíng",z:"ㄔ ㄨㄢˊ ㄧˇ ㄏㄡˋ ㄨㄛˇ ㄇㄣ˙ ㄧㄡˋ ㄑㄩˋ ㄔ ㄊㄧㄢˊ ㄉㄧㄢˇ ㄅㄠˇ ㄉㄠˋ ㄅㄨˋ ㄒㄧㄥˊ",e:"Afterwards we went for dessert too, and we were absolutely stuffed.",v:"Ăn xong tụi mình lại đi ăn đồ ngọt, no không chịu nổi."},
+{h:"我做飯做得不好，所以每天都外食，哈哈。",p:"Wǒ zuòfàn zuò de bù hǎo, suǒyǐ měitiān dōu wàishí, hāhā.",y:"wǒ zuò fàn zuò de bù hǎo suǒ yǐ měi tiān dōu wài shí hā hā",z:"ㄨㄛˇ ㄗㄨㄛˋ ㄈㄢˋ ㄗㄨㄛˋ ㄉㄜ˙ ㄅㄨˋ ㄏㄠˇ ㄙㄨㄛˇ ㄧˇ ㄇㄟˇ ㄊㄧㄢ ㄉㄡ ㄨㄞˋ ㄕˊ ㄏㄚ ㄏㄚ",e:"I’m not good at cooking, so I eat out every day, haha.",v:"Mình nấu ăn dở nên ngày nào cũng ăn ngoài, haha."},
+{h:"下次你也一起來啊！",p:"Xiàcì nǐ yě yìqǐ lái a!",y:"xià cì nǐ yě yì qǐ lái a",z:"ㄒㄧㄚˋ ㄘˋ ㄋㄧˇ ㄧㄝˇ ㄧˋ ㄑㄧˇ ㄌㄞˊ ㄚ˙",e:"You should come with us next time!",v:"Lần sau bạn cũng đi chung nha!"}]},
+6:{tip:"說真的",te:"“Seriously” or “honestly”. Put it at the start before your real opinion.",tv:"“Nói thật là…”. Đặt đầu câu trước khi nói ý kiến thật.",s:[
+{h:"我們學校在山上，後面還看得到海，很漂亮。",p:"Wǒmen xuéxiào zài shānshàng, hòumiàn hái kàn de dào hǎi, hěn piàoliàng.",y:"wǒ men xué xiào zài shān shàng hòu miàn hái kàn de dào hǎi hěn piào liàng",z:"ㄨㄛˇ ㄇㄣ˙ ㄒㄩㄝˊ ㄒㄧㄠˋ ㄗㄞˋ ㄕㄢ ㄕㄤˋ ㄏㄡˋ ㄇㄧㄢˋ ㄏㄞˊ ㄎㄢˋ ㄉㄜ˙ ㄉㄠˋ ㄏㄞˇ ㄏㄣˇ ㄆㄧㄠˋ ㄌㄧㄤˋ",e:"Our school is up in the mountains, and you can even see the ocean behind it. It’s beautiful.",v:"Trường mình ở trên núi, phía sau còn nhìn thấy biển, đẹp lắm."},
+{h:"不過說真的，每天去上課都像在爬山，有夠累。",p:"Búguò shuō zhēn de, měitiān qù shàngkè dōu xiàng zài páshān, yǒu gòu lèi.",y:"bú guò shuō zhēn de měi tiān qù shàng kè dōu xiàng zài pá shān yǒu gòu lèi",z:"ㄅㄨˊ ㄍㄨㄛˋ ㄕㄨㄛ ㄓㄣ ㄉㄜ˙ ㄇㄟˇ ㄊㄧㄢ ㄑㄩˋ ㄕㄤˋ ㄎㄜˋ ㄉㄡ ㄒㄧㄤˋ ㄗㄞˋ ㄆㄚˊ ㄕㄢ ㄧㄡˇ ㄍㄡˋ ㄌㄟˋ",e:"But seriously, going to class every day is like hiking. So tiring.",v:"Nhưng nói thật, ngày nào đi học cũng như leo núi, mệt dữ luôn."},
+{h:"宿舍就在教室旁邊，所以我常常睡到最後一分鐘。",p:"Sùshè jiù zài jiàoshì pángbiān, suǒyǐ wǒ chángcháng shuì dào zuìhòu yì fēnzhōng.",y:"sù shè jiù zài jiào shì páng biān suǒ yǐ wǒ cháng cháng shuì dào zuì hòu yì fēn zhōng",z:"ㄙㄨˋ ㄕㄜˋ ㄐㄧㄡˋ ㄗㄞˋ ㄐㄧㄠˋ ㄕˋ ㄆㄤˊ ㄅㄧㄢ ㄙㄨㄛˇ ㄧˇ ㄨㄛˇ ㄔㄤˊ ㄔㄤˊ ㄕㄨㄟˋ ㄉㄠˋ ㄗㄨㄟˋ ㄏㄡˋ ㄧˋ ㄈㄣ ㄓㄨㄥ",e:"The dorm is right beside the classrooms, so I often sleep until the last minute.",v:"Ký túc xá ngay cạnh phòng học nên mình hay ngủ tới phút cuối."},
+{h:"樓下有便利商店，買東西很方便。",p:"Lóuxià yǒu biànlì shāngdiàn, mǎi dōngxī hěn fāngbiàn.",y:"lóu xià yǒu biàn lì shāng diàn mǎi dōng xī hěn fāng biàn",z:"ㄌㄡˊ ㄒㄧㄚˋ ㄧㄡˇ ㄅㄧㄢˋ ㄌㄧˋ ㄕㄤ ㄉㄧㄢˋ ㄇㄞˇ ㄉㄨㄥ ㄒㄧ ㄏㄣˇ ㄈㄤ ㄅㄧㄢˋ",e:"There’s a convenience store downstairs, so buying things is easy.",v:"Dưới lầu có cửa hàng tiện lợi, mua đồ rất tiện."},
+{h:"可是外面沒什麼餐廳，晚上餓了就只能吃泡麵。",p:"Kěshì wàimiàn méi shénme cāntīng, wǎnshàng è le jiù zhǐ néng chī pàomiàn.",y:"kě shì wài miàn méi shén me cān tīng wǎn shàng è le jiù zhǐ néng chī pào miàn",z:"ㄎㄜˇ ㄕˋ ㄨㄞˋ ㄇㄧㄢˋ ㄇㄟˊ ㄕㄣˊ ㄇㄜ˙ ㄘㄢ ㄊㄧㄥ ㄨㄢˇ ㄕㄤˋ ㄜˋ ㄌㄜ˙ ㄐㄧㄡˋ ㄓˇ ㄋㄥˊ ㄔ ㄆㄠˋ ㄇㄧㄢˋ",e:"But there aren’t many restaurants outside, so if I get hungry at night, it’s instant noodles.",v:"Nhưng bên ngoài không có mấy quán ăn, tối đói thì chỉ có ăn mì gói."},
+{h:"有空來找我玩啊，我帶你去逛逛！",p:"Yǒu kòng lái zhǎo wǒ wán a, wǒ dài nǐ qù guàngguàng!",y:"yǒu kòng lái zhǎo wǒ wán a wǒ dài nǐ qù guàng guàng",z:"ㄧㄡˇ ㄎㄨㄥˋ ㄌㄞˊ ㄓㄠˇ ㄨㄛˇ ㄨㄢˊ ㄚ˙ ㄨㄛˇ ㄉㄞˋ ㄋㄧˇ ㄑㄩˋ ㄍㄨㄤˋ ㄍㄨㄤˋ",e:"Come hang out when you’re free, I’ll show you around!",v:"Rảnh thì qua chơi với mình, mình dẫn bạn đi vòng vòng!"}]},
+7:{tip:"拜託啦",te:"“Pleeease!” 啦 turns a request into friendly begging.",tv:"“Năn nỉ mà!”. 啦 làm lời nhờ nghe nũng nịu, thân mật.",s:[
+{h:"欸，你星期六有空嗎？要不要一起去唱KTV？",p:"Èi, nǐ xīngqíliù yǒu kòng ma? Yào bú yào yìqǐ qù chàng KTV?",y:"èi nǐ xīng qí liù yǒu kòng ma yào bú yào yì qǐ qù chàng",z:"ㄟˋ ㄋㄧˇ ㄒㄧㄥ ㄑㄧˊ ㄌㄧㄡˋ ㄧㄡˇ ㄎㄨㄥˋ ㄇㄚ˙ ㄧㄠˋ ㄅㄨˊ ㄧㄠˋ ㄧˋ ㄑㄧˇ ㄑㄩˋ ㄔㄤˋ",e:"Hey, are you free on Saturday? Want to go sing KTV together?",v:"Ê, thứ Bảy bạn rảnh không? Đi hát KTV chung không?"},
+{h:"早上九點開始唱，比較便宜啦。",p:"Zǎoshàng jiǔ diǎn kāishǐ chàng, bǐjiào piányí la.",y:"zǎo shàng jiǔ diǎn kāi shǐ chàng bǐ jiào pián yí la",z:"ㄗㄠˇ ㄕㄤˋ ㄐㄧㄡˇ ㄉㄧㄢˇ ㄎㄞ ㄕˇ ㄔㄤˋ ㄅㄧˇ ㄐㄧㄠˋ ㄆㄧㄢˊ ㄧˊ ㄌㄚ˙",e:"It’s cheaper if we start at nine in the morning.",v:"Hát từ 9 giờ sáng thì rẻ hơn đó."},
+{h:"蛤，九點？太早了吧！",p:"Há, jiǔ diǎn? Tài zǎo le ba!",y:"há jiǔ diǎn tài zǎo le ba",z:"ㄏㄚˊ ㄐㄧㄡˇ ㄉㄧㄢˇ ㄊㄞˋ ㄗㄠˇ ㄌㄜ˙ ㄅㄚ˙",e:"What, nine o’clock? That’s way too early!",v:"Hả, 9 giờ? Sớm quá vậy!"},
+{h:"拜託啦，我們最近都這麼忙，好久沒見面了。",p:"Bàituō la, wǒmen zuìjìn dōu zhème máng, hǎojiǔ méi jiànmiàn le.",y:"bài tuō la wǒ men zuì jìn dōu zhè me máng hǎo jiǔ méi jiàn miàn le",z:"ㄅㄞˋ ㄊㄨㄛ ㄌㄚ˙ ㄨㄛˇ ㄇㄣ˙ ㄗㄨㄟˋ ㄐㄧㄣˋ ㄉㄡ ㄓㄜˋ ㄇㄜ˙ ㄇㄤˊ ㄏㄠˇ ㄐㄧㄡˇ ㄇㄟˊ ㄐㄧㄢˋ ㄇㄧㄢˋ ㄌㄜ˙",e:"Come on, please! We’ve both been so busy, we haven’t met up in ages.",v:"Năn nỉ mà, dạo này ai cũng bận, lâu rồi tụi mình chưa gặp."},
+{h:"好啦好啦，不過我下午有事，吃完午餐就要先走喔。",p:"Hǎo la hǎo la, búguò wǒ xiàwǔ yǒu shì, chīwán wǔcān jiù yào xiān zǒu ō.",y:"hǎo la hǎo la bú guò wǒ xià wǔ yǒu shì chī wán wǔ cān jiù yào xiān zǒu ō",z:"ㄏㄠˇ ㄌㄚ˙ ㄏㄠˇ ㄌㄚ˙ ㄅㄨˊ ㄍㄨㄛˋ ㄨㄛˇ ㄒㄧㄚˋ ㄨˇ ㄧㄡˇ ㄕˋ ㄔ ㄨㄢˊ ㄨˇ ㄘㄢ ㄐㄧㄡˋ ㄧㄠˋ ㄒㄧㄢ ㄗㄡˇ ㄛ",e:"Fine, fine, but I have something in the afternoon, so I’ll have to leave after lunch.",v:"Rồi rồi, nhưng chiều mình có việc, ăn trưa xong là phải về trước đó."},
+{h:"沒問題！那我們九點在大安站見，不要遲到喔！",p:"Méi wèntí! Nà wǒmen jiǔ diǎn zài Dà’ān Zhàn jiàn, bú yào chídào ō!",y:"méi wèn tí nà wǒ men jiǔ diǎn zài dà ān zhàn jiàn bú yào chí dào ō",z:"ㄇㄟˊ ㄨㄣˋ ㄊㄧˊ ㄋㄚˋ ㄨㄛˇ ㄇㄣ˙ ㄐㄧㄡˇ ㄉㄧㄢˇ ㄗㄞˋ ㄉㄚˋ ㄢ ㄓㄢˋ ㄐㄧㄢˋ ㄅㄨˊ ㄧㄠˋ ㄔˊ ㄉㄠˋ ㄛ",e:"No problem! See you at Daan Station at nine. Don’t be late!",v:"Không thành vấn đề! Vậy 9 giờ gặp ở trạm Đại An, đừng đến trễ nha!"}]},
+8:{tip:"超期待的",te:"“So excited!” Taiwanese people use 超 for “super” with almost anything.",tv:"“Háo hức lắm luôn!”. 超 = “siêu”, dùng với gần như mọi tính từ.",s:[
+{h:"這個週末我要跟同學去台南玩，超期待的！",p:"Zhège zhōumò wǒ yào gēn tóngxué qù Táinán wán, chāo qídài de!",y:"zhè ge zhōu mò wǒ yào gēn tóng xué qù tái nán wán chāo qí dài de",z:"ㄓㄜˋ ㄍㄜ˙ ㄓㄡ ㄇㄛˋ ㄨㄛˇ ㄧㄠˋ ㄍㄣ ㄊㄨㄥˊ ㄒㄩㄝˊ ㄑㄩˋ ㄊㄞˊ ㄋㄢˊ ㄨㄢˊ ㄔㄠ ㄑㄧˊ ㄉㄞˋ ㄉㄜ˙",e:"I’m going to Tainan with my classmates this weekend. So excited!",v:"Cuối tuần này mình đi Đài Nam chơi với bạn học, háo hức lắm luôn!"},
+{h:"高鐵比火車快很多，可是票有點貴。",p:"Gāotiě bǐ huǒchē kuài hěn duō, kěshì piào yǒudiǎn guì.",y:"gāo tiě bǐ huǒ chē kuài hěn duō kě shì piào yǒu diǎn guì",z:"ㄍㄠ ㄊㄧㄝˇ ㄅㄧˇ ㄏㄨㄛˇ ㄔㄜ ㄎㄨㄞˋ ㄏㄣˇ ㄉㄨㄛ ㄎㄜˇ ㄕˋ ㄆㄧㄠˋ ㄧㄡˇ ㄉㄧㄢˇ ㄍㄨㄟˋ",e:"The high-speed rail is much faster than the regular train, but tickets are a bit pricey.",v:"Tàu cao tốc nhanh hơn tàu thường nhiều, nhưng vé hơi mắc."},
+{h:"所以我們決定坐火車，慢慢來就好。",p:"Suǒyǐ wǒmen juédìng zuò huǒchē, mànmàn lái jiù hǎo.",y:"suǒ yǐ wǒ men jué dìng zuò huǒ chē màn màn lái jiù hǎo",z:"ㄙㄨㄛˇ ㄧˇ ㄨㄛˇ ㄇㄣ˙ ㄐㄩㄝˊ ㄉㄧㄥˋ ㄗㄨㄛˋ ㄏㄨㄛˇ ㄔㄜ ㄇㄢˋ ㄇㄢˋ ㄌㄞˊ ㄐㄧㄡˋ ㄏㄠˇ",e:"So we decided to take the train. No need to rush.",v:"Nên tụi mình quyết định đi tàu thường, cứ từ từ thôi."},
+{h:"到了台南，我們要騎機車去參觀老房子。",p:"Dào le Táinán, wǒmen yào qí jīchē qù cānguān lǎo fángzi.",y:"dào le tái nán wǒ men yào qí jī chē qù cān guān lǎo fáng zi",z:"ㄉㄠˋ ㄌㄜ˙ ㄊㄞˊ ㄋㄢˊ ㄨㄛˇ ㄇㄣ˙ ㄧㄠˋ ㄑㄧˊ ㄐㄧ ㄔㄜ ㄑㄩˋ ㄘㄢ ㄍㄨㄢ ㄌㄠˇ ㄈㄤˊ ㄗ˙",e:"Once we get to Tainan, we’ll ride scooters to see the old houses.",v:"Tới Đài Nam, tụi mình sẽ chạy xe máy đi tham quan nhà cổ."},
+{h:"聽說那邊的小吃又便宜又好吃，我現在就餓了。",p:"Tīngshuō nàbiān de xiǎochī yòu piányí yòu hǎochī, wǒ xiànzài jiù è le.",y:"tīng shuō nà biān de xiǎo chī yòu pián yí yòu hǎo chī wǒ xiàn zài jiù è le",z:"ㄊㄧㄥ ㄕㄨㄛ ㄋㄚˋ ㄅㄧㄢ ㄉㄜ˙ ㄒㄧㄠˇ ㄔ ㄧㄡˋ ㄆㄧㄢˊ ㄧˊ ㄧㄡˋ ㄏㄠˇ ㄔ ㄨㄛˇ ㄒㄧㄢˋ ㄗㄞˋ ㄐㄧㄡˋ ㄜˋ ㄌㄜ˙",e:"I hear the street food there is cheap and delicious. I’m already hungry.",v:"Nghe nói đồ ăn vặt ở đó vừa rẻ vừa ngon, giờ mình đói luôn rồi."},
+{h:"要是太晚了，就坐計程車回去好了。",p:"Yàoshì tài wǎn le, jiù zuò jìchéngchē huíqù hǎo le.",y:"yào shì tài wǎn le jiù zuò jì chéng chē huí qù hǎo le",z:"ㄧㄠˋ ㄕˋ ㄊㄞˋ ㄨㄢˇ ㄌㄜ˙ ㄐㄧㄡˋ ㄗㄨㄛˋ ㄐㄧˋ ㄔㄥˊ ㄔㄜ ㄏㄨㄟˊ ㄑㄩˋ ㄏㄠˇ ㄌㄜ˙",e:"If it gets too late, we’ll just take a taxi back.",v:"Nếu trễ quá thì đi taxi về cũng được."}]},
+9:{tip:"有的沒的",te:"“This and that” or random stuff. 吃一堆有的沒的 means eating all sorts of random snacks.",tv:"“Linh ta linh tinh”. 吃一堆有的沒的 = ăn đủ thứ linh tinh.",s:[
+{h:"下個星期放假，你有什麼打算？",p:"Xià ge xīngqí fàngjià, nǐ yǒu shénme dǎsuàn?",y:"xià ge xīng qí fàng jià nǐ yǒu shén me dǎ suàn",z:"ㄒㄧㄚˋ ㄍㄜ˙ ㄒㄧㄥ ㄑㄧˊ ㄈㄤˋ ㄐㄧㄚˋ ㄋㄧˇ ㄧㄡˇ ㄕㄣˊ ㄇㄜ˙ ㄉㄚˇ ㄙㄨㄢˋ",e:"We’re off next week. Got any plans?",v:"Tuần sau được nghỉ, bạn có dự định gì không?"},
+{h:"我大概會先把功課寫完，然後去台東玩三天。",p:"Wǒ dàgài huì xiān bǎ gōngkè xiěwán, ránhòu qù Táidōng wán sān tiān.",y:"wǒ dà gài huì xiān bǎ gōng kè xiě wán rán hòu qù tái dōng wán sān tiān",z:"ㄨㄛˇ ㄉㄚˋ ㄍㄞˋ ㄏㄨㄟˋ ㄒㄧㄢ ㄅㄚˇ ㄍㄨㄥ ㄎㄜˋ ㄒㄧㄝˇ ㄨㄢˊ ㄖㄢˊ ㄏㄡˋ ㄑㄩˋ ㄊㄞˊ ㄉㄨㄥ ㄨㄢˊ ㄙㄢ ㄊㄧㄢ",e:"I’ll probably finish my homework first, then go to Taitung for three days.",v:"Chắc mình làm xong bài tập trước, rồi đi Đài Đông chơi ba ngày."},
+{h:"聽說那邊的海特別漂亮，人也沒有台北那麼多。",p:"Tīngshuō nàbiān de hǎi tèbié piàoliàng, rén yě méi yǒu Táiběi nàme duō.",y:"tīng shuō nà biān de hǎi tè bié piào liàng rén yě méi yǒu tái běi nà me duō",z:"ㄊㄧㄥ ㄕㄨㄛ ㄋㄚˋ ㄅㄧㄢ ㄉㄜ˙ ㄏㄞˇ ㄊㄜˋ ㄅㄧㄝˊ ㄆㄧㄠˋ ㄌㄧㄤˋ ㄖㄣˊ ㄧㄝˇ ㄇㄟˊ ㄧㄡˇ ㄊㄞˊ ㄅㄟˇ ㄋㄚˋ ㄇㄜ˙ ㄉㄨㄛ",e:"I hear the ocean there is especially beautiful, and it’s not as crowded as Taipei.",v:"Nghe nói biển ở đó đẹp lắm, mà cũng không đông như Đài Bắc."},
+{h:"晚上當然要去逛夜市，吃一堆有的沒的。",p:"Wǎnshàng dāngrán yào qù guàng yèshì, chī yì duī yǒu de méi de.",y:"wǎn shàng dāng rán yào qù guàng yè shì chī yì duī yǒu de méi de",z:"ㄨㄢˇ ㄕㄤˋ ㄉㄤ ㄖㄢˊ ㄧㄠˋ ㄑㄩˋ ㄍㄨㄤˋ ㄧㄝˋ ㄕˋ ㄔ ㄧˋ ㄉㄨㄟ ㄧㄡˇ ㄉㄜ˙ ㄇㄟˊ ㄉㄜ˙",e:"At night, of course, we’ll hit the night market and eat all kinds of random stuff.",v:"Tối thì tất nhiên phải đi chợ đêm, ăn đủ thứ linh tinh."},
+{h:"你有時候也要出去走走，不要一直在家看影片啦。",p:"Nǐ yǒu shíhòu yě yào chūqù zǒuzǒu, bú yào yìzhí zài jiā kàn yǐngpiàn la.",y:"nǐ yǒu shí hòu yě yào chū qù zǒu zǒu bú yào yì zhí zài jiā kàn yǐng piàn la",z:"ㄋㄧˇ ㄧㄡˇ ㄕˊ ㄏㄡˋ ㄧㄝˇ ㄧㄠˋ ㄔㄨ ㄑㄩˋ ㄗㄡˇ ㄗㄡˇ ㄅㄨˊ ㄧㄠˋ ㄧˋ ㄓˊ ㄗㄞˋ ㄐㄧㄚ ㄎㄢˋ ㄧㄥˇ ㄆㄧㄢˋ ㄌㄚ˙",e:"You should get out sometimes too, don’t just stay home watching videos.",v:"Bạn cũng phải ra ngoài đi đây đó chứ, đừng ở nhà coi video hoài."},
+{h:"要是還沒決定去哪裡，就跟我們一起去啊！",p:"Yàoshì hái méi juédìng qù nǎlǐ, jiù gēn wǒmen yìqǐ qù a!",y:"yào shì hái méi jué dìng qù nǎ lǐ jiù gēn wǒ men yì qǐ qù a",z:"ㄧㄠˋ ㄕˋ ㄏㄞˊ ㄇㄟˊ ㄐㄩㄝˊ ㄉㄧㄥˋ ㄑㄩˋ ㄋㄚˇ ㄌㄧˇ ㄐㄧㄡˋ ㄍㄣ ㄨㄛˇ ㄇㄣ˙ ㄧˋ ㄑㄧˇ ㄑㄩˋ ㄚ˙",e:"If you haven’t decided where to go yet, just come with us!",v:"Nếu chưa quyết định đi đâu thì đi chung với tụi mình đi!"}]},
+10:{tip:"真的沒話說",te:"“Nothing to complain about”, meaning it’s excellent.",tv:"“Khỏi phải nói”, tức là quá tuyệt.",s:[
+{h:"台灣的水果真的沒話說，又甜又便宜！",p:"Táiwān de shuǐguǒ zhēn de méi huà shuō, yòu tián yòu piányí!",y:"tái wān de shuǐ guǒ zhēn de méi huà shuō yòu tián yòu pián yí",z:"ㄊㄞˊ ㄨㄢ ㄉㄜ˙ ㄕㄨㄟˇ ㄍㄨㄛˇ ㄓㄣ ㄉㄜ˙ ㄇㄟˊ ㄏㄨㄚˋ ㄕㄨㄛ ㄧㄡˋ ㄊㄧㄢˊ ㄧㄡˋ ㄆㄧㄢˊ ㄧˊ",e:"Taiwan’s fruit is hands down amazing, sweet and cheap!",v:"Trái cây Đài Loan khỏi phải nói, vừa ngọt vừa rẻ!"},
+{h:"我以前不太吃芒果，來台灣以後每天都想吃。",p:"Wǒ yǐqián bú tài chī mángguǒ, lái Táiwān yǐhòu měitiān dōu xiǎng chī.",y:"wǒ yǐ qián bú tài chī máng guǒ lái tái wān yǐ hòu měi tiān dōu xiǎng chī",z:"ㄨㄛˇ ㄧˇ ㄑㄧㄢˊ ㄅㄨˊ ㄊㄞˋ ㄔ ㄇㄤˊ ㄍㄨㄛˇ ㄌㄞˊ ㄊㄞˊ ㄨㄢ ㄧˇ ㄏㄡˋ ㄇㄟˇ ㄊㄧㄢ ㄉㄡ ㄒㄧㄤˇ ㄔ",e:"I didn’t use to eat mangoes much, but since coming to Taiwan I want them every day.",v:"Hồi trước mình ít ăn xoài, qua Đài Loan rồi ngày nào cũng thèm."},
+{h:"天氣熱的時候來一碗芒果冰，超開心的。",p:"Tiānqì rè de shíhòu lái yì wǎn mángguǒ bīng, chāo kāixīn de.",y:"tiān qì rè de shí hòu lái yì wǎn máng guǒ bīng chāo kāi xīn de",z:"ㄊㄧㄢ ㄑㄧˋ ㄖㄜˋ ㄉㄜ˙ ㄕˊ ㄏㄡˋ ㄌㄞˊ ㄧˋ ㄨㄢˇ ㄇㄤˊ ㄍㄨㄛˇ ㄅㄧㄥ ㄔㄠ ㄎㄞ ㄒㄧㄣ ㄉㄜ˙",e:"A bowl of mango shaved ice on a hot day makes me so happy.",v:"Trời nóng mà làm một chén đá bào xoài thì vui hết sẩy."},
+{h:"水果店的阿姨人很好，常常多送我一個。",p:"Shuǐguǒ diàn de āyí rén hěn hǎo, chángcháng duō sòng wǒ yí ge.",y:"shuǐ guǒ diàn de ā yí rén hěn hǎo cháng cháng duō sòng wǒ yí ge",z:"ㄕㄨㄟˇ ㄍㄨㄛˇ ㄉㄧㄢˋ ㄉㄜ˙ ㄚ ㄧˊ ㄖㄣˊ ㄏㄣˇ ㄏㄠˇ ㄔㄤˊ ㄔㄤˊ ㄉㄨㄛ ㄙㄨㄥˋ ㄨㄛˇ ㄧˊ ㄍㄜ˙",e:"The lady at the fruit shop is so nice, she often gives me an extra one.",v:"Cô bán trái cây tốt lắm, hay cho thêm mình một trái."},
+{h:"上個月她還教我怎麼買西瓜，要先拍拍看，聽聲音。",p:"Shàng ge yuè tā hái jiāo wǒ zěnme mǎi xīguā, yào xiān pāipāikàn, tīng shēngyīn.",y:"shàng ge yuè tā hái jiāo wǒ zěn me mǎi xī guā yào xiān pāi pāi kàn tīng shēng yīn",z:"ㄕㄤˋ ㄍㄜ˙ ㄩㄝˋ ㄊㄚ ㄏㄞˊ ㄐㄧㄠ ㄨㄛˇ ㄗㄣˇ ㄇㄜ˙ ㄇㄞˇ ㄒㄧ ㄍㄨㄚ ㄧㄠˋ ㄒㄧㄢ ㄆㄞ ㄆㄞ ㄎㄢˋ ㄊㄧㄥ ㄕㄥ ㄧㄣ",e:"Last month she even taught me how to pick a watermelon: pat it first and listen to the sound.",v:"Tháng trước cô còn chỉ mình cách mua dưa hấu: vỗ thử trước rồi nghe tiếng."},
+{h:"有機會的話，你一定要來吃吃看！",p:"Yǒu jīhuì de huà, nǐ yídìng yào lái chīchīkàn!",y:"yǒu jī huì de huà nǐ yí dìng yào lái chī chī kàn",z:"ㄧㄡˇ ㄐㄧ ㄏㄨㄟˋ ㄉㄜ˙ ㄏㄨㄚˋ ㄋㄧˇ ㄧˊ ㄉㄧㄥˋ ㄧㄠˋ ㄌㄞˊ ㄔ ㄔ ㄎㄢˋ",e:"If you get the chance, you have to come try it!",v:"Có dịp thì bạn nhất định phải qua ăn thử!"}]},
+11:{tip:"不好意思",te:"“Excuse me”, “sorry” or “thanks for the trouble”. The most useful phrase in Taiwan; start any question with it.",tv:"“Xin lỗi, làm phiền…”. Câu hữu dụng nhất ở Đài Loan, mở đầu khi hỏi gì cũng được.",s:[
+{h:"不好意思，我看到你們有房間要租，請問還在嗎？",p:"Bù hǎo yìsi, wǒ kàndào nǐmen yǒu fángjiān yào zū, qǐngwèn hái zài ma?",y:"bù hǎo yì si wǒ kàn dào nǐ men yǒu fáng jiān yào zū qǐng wèn hái zài ma",z:"ㄅㄨˋ ㄏㄠˇ ㄧˋ ㄙ˙ ㄨㄛˇ ㄎㄢˋ ㄉㄠˋ ㄋㄧˇ ㄇㄣ˙ ㄧㄡˇ ㄈㄤˊ ㄐㄧㄢ ㄧㄠˋ ㄗㄨ ㄑㄧㄥˇ ㄨㄣˋ ㄏㄞˊ ㄗㄞˋ ㄇㄚ˙",e:"Excuse me, I saw that you have a room for rent. Is it still available?",v:"Xin lỗi, mình thấy bên bạn có phòng cho thuê, không biết còn không ạ?"},
+{h:"這間套房到捷運站走路只要五分鐘，真的很方便。",p:"Zhè jiān tàofáng dào jiéyùn zhàn zǒulù zhǐ yào wǔ fēnzhōng, zhēn de hěn fāngbiàn.",y:"zhè jiān tào fáng dào jié yùn zhàn zǒu lù zhǐ yào wǔ fēn zhōng zhēn de hěn fāng biàn",z:"ㄓㄜˋ ㄐㄧㄢ ㄊㄠˋ ㄈㄤˊ ㄉㄠˋ ㄐㄧㄝˊ ㄩㄣˋ ㄓㄢˋ ㄗㄡˇ ㄌㄨˋ ㄓˇ ㄧㄠˋ ㄨˇ ㄈㄣ ㄓㄨㄥ ㄓㄣ ㄉㄜ˙ ㄏㄣˇ ㄈㄤ ㄅㄧㄢˋ",e:"This studio is only a five-minute walk from the MRT station. Really convenient.",v:"Phòng khép kín này đi bộ tới trạm MRT chỉ năm phút, tiện thật sự."},
+{h:"進門以後，左邊是浴室，右邊有一個小客廳。",p:"Jìnmén yǐhòu, zuǒbiān shì yùshì, yòubiān yǒu yí ge xiǎo kètīng.",y:"jìn mén yǐ hòu zuǒ biān shì yù shì yòu biān yǒu yí ge xiǎo kè tīng",z:"ㄐㄧㄣˋ ㄇㄣˊ ㄧˇ ㄏㄡˋ ㄗㄨㄛˇ ㄅㄧㄢ ㄕˋ ㄩˋ ㄕˋ ㄧㄡˋ ㄅㄧㄢ ㄧㄡˇ ㄧˊ ㄍㄜ˙ ㄒㄧㄠˇ ㄎㄜˋ ㄊㄧㄥ",e:"When you walk in, the bathroom is on the left and there’s a small living room on the right.",v:"Vào cửa thì bên trái là phòng tắm, bên phải có phòng khách nhỏ."},
+{h:"房租一個月一萬二，好像有一點貴，不過熱水器是新的。",p:"Fángzū yí ge yuè yíwàn èr, hǎoxiàng yǒu yìdiǎn guì, búguò rèshuǐqì shì xīn de.",y:"fáng zū yí ge yuè yí wàn èr hǎo xiàng yǒu yì diǎn guì bú guò rè shuǐ qì shì xīn de",z:"ㄈㄤˊ ㄗㄨ ㄧˊ ㄍㄜ˙ ㄩㄝˋ ㄧˊ ㄨㄢˋ ㄦˋ ㄏㄠˇ ㄒㄧㄤˋ ㄧㄡˇ ㄧˋ ㄉㄧㄢˇ ㄍㄨㄟˋ ㄅㄨˊ ㄍㄨㄛˋ ㄖㄜˋ ㄕㄨㄟˇ ㄑㄧˋ ㄕˋ ㄒㄧㄣ ㄉㄜ˙",e:"Rent is twelve thousand a month. It seems a bit expensive, but the water heater is new.",v:"Tiền nhà mười hai nghìn một tháng, hình như hơi mắc, nhưng máy nước nóng còn mới."},
+{h:"房東人很好，他說有問題就打電話給他。",p:"Fángdōng rén hěn hǎo, tā shuō yǒu wèntí jiù dǎ diànhuà gěi tā.",y:"fáng dōng rén hěn hǎo tā shuō yǒu wèn tí jiù dǎ diàn huà gěi tā",z:"ㄈㄤˊ ㄉㄨㄥ ㄖㄣˊ ㄏㄣˇ ㄏㄠˇ ㄊㄚ ㄕㄨㄛ ㄧㄡˇ ㄨㄣˋ ㄊㄧˊ ㄐㄧㄡˋ ㄉㄚˇ ㄉㄧㄢˋ ㄏㄨㄚˋ ㄍㄟˇ ㄊㄚ",e:"The landlord is nice. He said to call him if there’s any problem.",v:"Chủ nhà dễ thương, nói có vấn đề gì cứ gọi điện."},
+{h:"那我回去再想一下，明天跟您說，謝謝喔！",p:"Nà wǒ huíqù zài xiǎng yíxià, míngtiān gēn nín shuō, xièxie ō!",y:"nà wǒ huí qù zài xiǎng yí xià míng tiān gēn nín shuō xiè xie ō",z:"ㄋㄚˋ ㄨㄛˇ ㄏㄨㄟˊ ㄑㄩˋ ㄗㄞˋ ㄒㄧㄤˇ ㄧˊ ㄒㄧㄚˋ ㄇㄧㄥˊ ㄊㄧㄢ ㄍㄣ ㄋㄧㄣˊ ㄕㄨㄛ ㄒㄧㄝˋ ㄒㄧㄝ˙ ㄛ",e:"I’ll go home and think about it and let you know tomorrow, thanks!",v:"Vậy để mình về suy nghĩ thêm, mai mình báo ạ, cảm ơn nha!"}]},
+12:{tip:"蠻…的",te:"“Quite” or “pretty”, the everyday Taiwanese softener: 蠻累的, 蠻好吃的.",tv:"“Khá là…”, từ nói giảm hằng ngày: 蠻累的, 蠻好吃的.",s:[
+{h:"我來台灣快半年了，時間過得真快。",p:"Wǒ lái Táiwān kuài bàn nián le, shíjiān guò de zhēn kuài.",y:"wǒ lái tái wān kuài bàn nián le shí jiān guò de zhēn kuài",z:"ㄨㄛˇ ㄌㄞˊ ㄊㄞˊ ㄨㄢ ㄎㄨㄞˋ ㄅㄢˋ ㄋㄧㄢˊ ㄌㄜ˙ ㄕˊ ㄐㄧㄢ ㄍㄨㄛˋ ㄉㄜ˙ ㄓㄣ ㄎㄨㄞˋ",e:"I’ve been in Taiwan almost half a year. Time flies.",v:"Mình qua Đài Loan gần nửa năm rồi, thời gian trôi nhanh thật."},
+{h:"我計畫先學一年中文，然後在這裡念大學。",p:"Wǒ jìhuà xiān xué yì nián Zhōngwén, ránhòu zài zhèlǐ niàn dàxué.",y:"wǒ jì huà xiān xué yì nián zhōng wén rán hòu zài zhè lǐ niàn dà xué",z:"ㄨㄛˇ ㄐㄧˋ ㄏㄨㄚˋ ㄒㄧㄢ ㄒㄩㄝˊ ㄧˋ ㄋㄧㄢˊ ㄓㄨㄥ ㄨㄣˊ ㄖㄢˊ ㄏㄡˋ ㄗㄞˋ ㄓㄜˋ ㄌㄧˇ ㄋㄧㄢˋ ㄉㄚˋ ㄒㄩㄝˊ",e:"My plan is to study Chinese for a year first, then go to university here.",v:"Mình tính học tiếng Trung một năm trước, rồi học đại học ở đây."},
+{h:"學費不便宜，所以我很需要獎學金。",p:"Xuéfèi bù piányí, suǒyǐ wǒ hěn xūyào jiǎngxuéjīn.",y:"xué fèi bù pián yí suǒ yǐ wǒ hěn xū yào jiǎng xué jīn",z:"ㄒㄩㄝˊ ㄈㄟˋ ㄅㄨˋ ㄆㄧㄢˊ ㄧˊ ㄙㄨㄛˇ ㄧˇ ㄨㄛˇ ㄏㄣˇ ㄒㄩ ㄧㄠˋ ㄐㄧㄤˇ ㄒㄩㄝˊ ㄐㄧㄣ",e:"Tuition isn’t cheap, so I really need a scholarship.",v:"Học phí không rẻ nên mình rất cần học bổng."},
+{h:"以後我想找一個不用加班的工作，哈哈。",p:"Yǐhòu wǒ xiǎng zhǎo yí ge bú yòng jiābān de gōngzuò, hāhā.",y:"yǐ hòu wǒ xiǎng zhǎo yí ge bú yòng jiā bān de gōng zuò hā hā",z:"ㄧˇ ㄏㄡˋ ㄨㄛˇ ㄒㄧㄤˇ ㄓㄠˇ ㄧˊ ㄍㄜ˙ ㄅㄨˊ ㄩㄥˋ ㄐㄧㄚ ㄅㄢ ㄉㄜ˙ ㄍㄨㄥ ㄗㄨㄛˋ ㄏㄚ ㄏㄚ",e:"In the future I want to find a job with no overtime, haha.",v:"Sau này mình muốn tìm việc không phải tăng ca, haha."},
+{h:"我爸希望我回去幫他做生意，可是我還想再試試看。",p:"Wǒ bà xīwàng wǒ huíqù bāng tā zuò shēngyì, kěshì wǒ hái xiǎng zài shìshìkàn.",y:"wǒ bà xī wàng wǒ huí qù bāng tā zuò shēng yì kě shì wǒ hái xiǎng zài shì shì kàn",z:"ㄨㄛˇ ㄅㄚˋ ㄒㄧ ㄨㄤˋ ㄨㄛˇ ㄏㄨㄟˊ ㄑㄩˋ ㄅㄤ ㄊㄚ ㄗㄨㄛˋ ㄕㄥ ㄧˋ ㄎㄜˇ ㄕˋ ㄨㄛˇ ㄏㄞˊ ㄒㄧㄤˇ ㄗㄞˋ ㄕˋ ㄕˋ ㄎㄢˋ",e:"My dad wants me to go back and help with his business, but I still want to give this a try.",v:"Ba mình muốn mình về phụ ba làm ăn, nhưng mình vẫn muốn thử thêm."},
+{h:"有時候真的蠻累的，但是朋友都會說：「加油，你可以的！」",p:"Yǒu shíhòu zhēn de mán lèi de, dànshì péngyǒu dōu huì shuō: “Jiāyóu, nǐ kěyǐ de!”",y:"yǒu shí hòu zhēn de mán lèi de dàn shì péng yǒu dōu huì shuō jiā yóu nǐ kě yǐ de",z:"ㄧㄡˇ ㄕˊ ㄏㄡˋ ㄓㄣ ㄉㄜ˙ ㄇㄢˊ ㄌㄟˋ ㄉㄜ˙ ㄉㄢˋ ㄕˋ ㄆㄥˊ ㄧㄡˇ ㄉㄡ ㄏㄨㄟˋ ㄕㄨㄛ ㄐㄧㄚ ㄧㄡˊ ㄋㄧˇ ㄎㄜˇ ㄧˇ ㄉㄜ˙",e:"Sometimes it’s really pretty tiring, but my friends always say, “Hang in there, you’ve got this!”",v:"Có lúc cũng khá mệt, nhưng bạn bè luôn nói: “Cố lên, bạn làm được mà!”"}]},
+13:{tip:"太會說話了啦",te:"“You’re such a sweet talker!” A playful way to accept a compliment without sounding proud.",tv:"“Khéo nói quá đi!”. Cách nhận lời khen vui vẻ mà vẫn khiêm tốn.",s:[
+{h:"昨天是我生日，朋友幫我訂了一個蛋糕，我超感動的！",p:"Zuótiān shì wǒ shēngrì, péngyǒu bāng wǒ dìng le yí ge dàngāo, wǒ chāo gǎndòng de!",y:"zuó tiān shì wǒ shēng rì péng yǒu bāng wǒ dìng le yí ge dàn gāo wǒ chāo gǎn dòng de",z:"ㄗㄨㄛˊ ㄊㄧㄢ ㄕˋ ㄨㄛˇ ㄕㄥ ㄖˋ ㄆㄥˊ ㄧㄡˇ ㄅㄤ ㄨㄛˇ ㄉㄧㄥˋ ㄌㄜ˙ ㄧˊ ㄍㄜ˙ ㄉㄢˋ ㄍㄠ ㄨㄛˇ ㄔㄠ ㄍㄢˇ ㄉㄨㄥˋ ㄉㄜ˙",e:"Yesterday was my birthday, and my friends ordered me a cake. I was so touched!",v:"Hôm qua sinh nhật mình, bạn bè đặt bánh kem cho mình, cảm động xỉu!"},
+{h:"我的語言交換是西班牙人，他很熱心，還教大家用西班牙文唱歌。",p:"Wǒ de yǔyán jiāohuàn shì Xībānyá rén, tā hěn rèxīn, hái jiāo dàjiā yòng Xībānyá wén chànggē.",y:"wǒ de yǔ yán jiāo huàn shì xī bān yá rén tā hěn rè xīn hái jiāo dà jiā yòng xī bān yá wén chàng gē",z:"ㄨㄛˇ ㄉㄜ˙ ㄩˇ ㄧㄢˊ ㄐㄧㄠ ㄏㄨㄢˋ ㄕˋ ㄒㄧ ㄅㄢ ㄧㄚˊ ㄖㄣˊ ㄊㄚ ㄏㄣˇ ㄖㄜˋ ㄒㄧㄣ ㄏㄞˊ ㄐㄧㄠ ㄉㄚˋ ㄐㄧㄚ ㄩㄥˋ ㄒㄧ ㄅㄢ ㄧㄚˊ ㄨㄣˊ ㄔㄤˋ ㄍㄜ",e:"My language exchange partner is Spanish. He’s so enthusiastic, he even taught everyone to sing in Spanish.",v:"Bạn trao đổi ngôn ngữ của mình là người Tây Ban Nha, rất nhiệt tình, còn dạy mọi người hát tiếng Tây Ban Nha."},
+{h:"台灣人過生日有時候會吃豬腳麵線，聽說可以帶來好運。",p:"Táiwān rén guò shēngrì yǒu shíhòu huì chī zhūjiǎo miànxiàn, tīngshuō kěyǐ dàilái hǎoyùn.",y:"tái wān rén guò shēng rì yǒu shí hòu huì chī zhū jiǎo miàn xiàn tīng shuō kě yǐ dài lái hǎo yùn",z:"ㄊㄞˊ ㄨㄢ ㄖㄣˊ ㄍㄨㄛˋ ㄕㄥ ㄖˋ ㄧㄡˇ ㄕˊ ㄏㄡˋ ㄏㄨㄟˋ ㄔ ㄓㄨ ㄐㄧㄠˇ ㄇㄧㄢˋ ㄒㄧㄢˋ ㄊㄧㄥ ㄕㄨㄛ ㄎㄜˇ ㄧˇ ㄉㄞˋ ㄌㄞˊ ㄏㄠˇ ㄩㄣˋ",e:"Taiwanese people sometimes eat pork knuckle with thin noodles on their birthday. Apparently it brings good luck.",v:"Người Đài sinh nhật đôi khi ăn miến giò heo, nghe nói sẽ mang lại may mắn."},
+{h:"朋友說我還是一樣年輕，我說：「哪裡哪裡，你太會說話了啦！」",p:"Péngyǒu shuō wǒ háishì yíyàng niánqīng, wǒ shuō: “Nǎlǐ nǎlǐ, nǐ tài huì shuōhuà le la!”",y:"péng yǒu shuō wǒ hái shì yí yàng nián qīng wǒ shuō nǎ lǐ nǎ lǐ nǐ tài huì shuō huà le la",z:"ㄆㄥˊ ㄧㄡˇ ㄕㄨㄛ ㄨㄛˇ ㄏㄞˊ ㄕˋ ㄧˊ ㄧㄤˋ ㄋㄧㄢˊ ㄑㄧㄥ ㄨㄛˇ ㄕㄨㄛ ㄋㄚˇ ㄌㄧˇ ㄋㄚˇ ㄌㄧˇ ㄋㄧˇ ㄊㄞˋ ㄏㄨㄟˋ ㄕㄨㄛ ㄏㄨㄚˋ ㄌㄜ˙ ㄌㄚ˙",e:"A friend said I look as young as ever, and I said, “Oh, come on, you’re such a sweet talker!”",v:"Bạn nói mình vẫn trẻ y như cũ, mình đáp: “Đâu có đâu có, bạn khéo nói quá đi!”"},
+{h:"還有人送我一個很可愛的杯子當禮物。",p:"Hái yǒu rén sòng wǒ yí ge hěn kě’ài de bēizi dāng lǐwù.",y:"hái yǒu rén sòng wǒ yí ge hěn kě ài de bēi zi dāng lǐ wù",z:"ㄏㄞˊ ㄧㄡˇ ㄖㄣˊ ㄙㄨㄥˋ ㄨㄛˇ ㄧˊ ㄍㄜ˙ ㄏㄣˇ ㄎㄜˇ ㄞˋ ㄉㄜ˙ ㄅㄟ ㄗ˙ ㄉㄤ ㄌㄧˇ ㄨˋ",e:"Someone also gave me a really cute mug as a present.",v:"Còn có người tặng mình cái ly dễ thương lắm."},
+{h:"今年的願望嘛，當然是中文越來越好囉！",p:"Jīnnián de yuànwàng ma, dāngrán shì Zhōngwén yuèláiyuè hǎo luō!",y:"jīn nián de yuàn wàng ma dāng rán shì zhōng wén yuè lái yuè hǎo luō",z:"ㄐㄧㄣ ㄋㄧㄢˊ ㄉㄜ˙ ㄩㄢˋ ㄨㄤˋ ㄇㄚ˙ ㄉㄤ ㄖㄢˊ ㄕˋ ㄓㄨㄥ ㄨㄣˊ ㄩㄝˋ ㄌㄞˊ ㄩㄝˋ ㄏㄠˇ ㄌㄨㄛ",e:"My wish this year? For my Chinese to keep getting better, of course!",v:"Điều ước năm nay hả, tất nhiên là tiếng Trung ngày càng giỏi rồi!"}]},
+14:{tip:"快冷死了",te:"“I’m freezing to death!” Use 快…死了 for any exaggeration: 快餓死了, 快熱死了.",tv:"“Lạnh muốn chết!”. Mẫu nói quá 快…死了: 快餓死了, 快熱死了.",s:[
+{h:"今天怎麼這麼冷啊？我快冷死了！",p:"Jīntiān zěnme zhème lěng a? Wǒ kuài lěng sǐ le!",y:"jīn tiān zěn me zhè me lěng a wǒ kuài lěng sǐ le",z:"ㄐㄧㄣ ㄊㄧㄢ ㄗㄣˇ ㄇㄜ˙ ㄓㄜˋ ㄇㄜ˙ ㄌㄥˇ ㄚ˙ ㄨㄛˇ ㄎㄨㄞˋ ㄌㄥˇ ㄙˇ ㄌㄜ˙",e:"Why is it so cold today? I’m freezing to death!",v:"Sao hôm nay lạnh dữ vậy? Mình lạnh muốn chết!"},
+{h:"台灣的冬天不常下雪，可是又濕又冷，風也很大。",p:"Táiwān de dōngtiān bù cháng xiàxuě, kěshì yòu shī yòu lěng, fēng yě hěn dà.",y:"tái wān de dōng tiān bù cháng xià xuě kě shì yòu shī yòu lěng fēng yě hěn dà",z:"ㄊㄞˊ ㄨㄢ ㄉㄜ˙ ㄉㄨㄥ ㄊㄧㄢ ㄅㄨˋ ㄔㄤˊ ㄒㄧㄚˋ ㄒㄩㄝˇ ㄎㄜˇ ㄕˋ ㄧㄡˋ ㄕ ㄧㄡˋ ㄌㄥˇ ㄈㄥ ㄧㄝˇ ㄏㄣˇ ㄉㄚˋ",e:"It doesn’t snow much in Taiwan in winter, but it’s damp and cold, and really windy.",v:"Mùa đông Đài Loan ít có tuyết, nhưng vừa ẩm vừa lạnh, gió cũng lớn."},
+{h:"新聞說玉山這幾天可能會下雪，好多人都想去看。",p:"Xīnwén shuō Yùshān zhè jǐ tiān kěnéng huì xiàxuě, hǎo duō rén dōu xiǎng qù kàn.",y:"xīn wén shuō yù shān zhè jǐ tiān kě néng huì xià xuě hǎo duō rén dōu xiǎng qù kàn",z:"ㄒㄧㄣ ㄨㄣˊ ㄕㄨㄛ ㄩˋ ㄕㄢ ㄓㄜˋ ㄐㄧˇ ㄊㄧㄢ ㄎㄜˇ ㄋㄥˊ ㄏㄨㄟˋ ㄒㄧㄚˋ ㄒㄩㄝˇ ㄏㄠˇ ㄉㄨㄛ ㄖㄣˊ ㄉㄡ ㄒㄧㄤˇ ㄑㄩˋ ㄎㄢˋ",e:"The news says it might snow on Yushan in the next few days, and tons of people want to go see it.",v:"Tin tức nói mấy ngày tới Ngọc Sơn có thể có tuyết, nhiều người muốn đi xem lắm."},
+{h:"我最討厭下雨了，鞋子濕濕的，超不舒服。",p:"Wǒ zuì tǎoyàn xiàyǔ le, xiézi shīshī de, chāo bù shūfú.",y:"wǒ zuì tǎo yàn xià yǔ le xié zi shī shī de chāo bù shū fú",z:"ㄨㄛˇ ㄗㄨㄟˋ ㄊㄠˇ ㄧㄢˋ ㄒㄧㄚˋ ㄩˇ ㄌㄜ˙ ㄒㄧㄝˊ ㄗ˙ ㄕ ㄕ ㄉㄜ˙ ㄔㄠ ㄅㄨˋ ㄕㄨ ㄈㄨˊ",e:"I hate rain the most. Wet shoes are so uncomfortable.",v:"Mình ghét mưa nhất, giày ướt nhẹp, khó chịu kinh khủng."},
+{h:"不過颱風更可怕，冬天還算好啦。",p:"Búguò táifēng gèng kěpà, dōngtiān hái suàn hǎo la.",y:"bú guò tái fēng gèng kě pà dōng tiān hái suàn hǎo la",z:"ㄅㄨˊ ㄍㄨㄛˋ ㄊㄞˊ ㄈㄥ ㄍㄥˋ ㄎㄜˇ ㄆㄚˋ ㄉㄨㄥ ㄊㄧㄢ ㄏㄞˊ ㄙㄨㄢˋ ㄏㄠˇ ㄌㄚ˙",e:"Typhoons are scarier, though, so winter isn’t that bad.",v:"Nhưng bão còn đáng sợ hơn, mùa đông vậy là còn đỡ."},
+{h:"天氣這麼冷，大家要不要一起去吃火鍋？",p:"Tiānqì zhème lěng, dàjiā yào bú yào yìqǐ qù chī huǒguō?",y:"tiān qì zhè me lěng dà jiā yào bú yào yì qǐ qù chī huǒ guō",z:"ㄊㄧㄢ ㄑㄧˋ ㄓㄜˋ ㄇㄜ˙ ㄌㄥˇ ㄉㄚˋ ㄐㄧㄚ ㄧㄠˋ ㄅㄨˊ ㄧㄠˋ ㄧˋ ㄑㄧˇ ㄑㄩˋ ㄔ ㄏㄨㄛˇ ㄍㄨㄛ",e:"It’s so cold, does everyone want to go get hot pot?",v:"Trời lạnh vầy, mọi người đi ăn lẩu chung không?"}]},
+15:{tip:"沒事啦",te:"“It’s nothing, I’m fine.” Use it to stop people from worrying.",tv:"“Không sao đâu mà”. Dùng để người khác khỏi lo.",s:[
+{h:"我今天很不舒服，一直流鼻水，喉嚨也好痛。",p:"Wǒ jīntiān hěn bù shūfú, yìzhí liú bíshuǐ, hóulóng yě hǎo tòng.",y:"wǒ jīn tiān hěn bù shū fú yì zhí liú bí shuǐ hóu lóng yě hǎo tòng",z:"ㄨㄛˇ ㄐㄧㄣ ㄊㄧㄢ ㄏㄣˇ ㄅㄨˋ ㄕㄨ ㄈㄨˊ ㄧˋ ㄓˊ ㄌㄧㄡˊ ㄅㄧˊ ㄕㄨㄟˇ ㄏㄡˊ ㄌㄨㄥˊ ㄧㄝˇ ㄏㄠˇ ㄊㄨㄥˋ",e:"I feel awful today. My nose keeps running and my throat really hurts.",v:"Hôm nay mình khó chịu lắm, chảy nước mũi hoài, họng cũng đau quá."},
+{h:"同學看到我臉色很差，就叫我趕快去看醫生。",p:"Tóngxué kàndào wǒ liǎnsè hěn chā, jiù jiào wǒ gǎnkuài qù kàn yīshēng.",y:"tóng xué kàn dào wǒ liǎn sè hěn chā jiù jiào wǒ gǎn kuài qù kàn yī shēng",z:"ㄊㄨㄥˊ ㄒㄩㄝˊ ㄎㄢˋ ㄉㄠˋ ㄨㄛˇ ㄌㄧㄢˇ ㄙㄜˋ ㄏㄣˇ ㄔㄚ ㄐㄧㄡˋ ㄐㄧㄠˋ ㄨㄛˇ ㄍㄢˇ ㄎㄨㄞˋ ㄑㄩˋ ㄎㄢˋ ㄧ ㄕㄥ",e:"My classmate saw how bad I looked and told me to go see a doctor right away.",v:"Bạn học thấy sắc mặt mình tệ quá nên kêu mình đi khám ngay."},
+{h:"醫生說喉嚨有一點發炎，還好沒有發燒。",p:"Yīshēng shuō hóulóng yǒu yìdiǎn fāyán, hái hǎo méi yǒu fāshāo.",y:"yī shēng shuō hóu lóng yǒu yì diǎn fā yán hái hǎo méi yǒu fā shāo",z:"ㄧ ㄕㄥ ㄕㄨㄛ ㄏㄡˊ ㄌㄨㄥˊ ㄧㄡˇ ㄧˋ ㄉㄧㄢˇ ㄈㄚ ㄧㄢˊ ㄏㄞˊ ㄏㄠˇ ㄇㄟˊ ㄧㄡˇ ㄈㄚ ㄕㄠ",e:"The doctor said my throat is a little inflamed, but luckily I don’t have a fever.",v:"Bác sĩ nói họng hơi viêm, may mà không sốt."},
+{h:"有健康保險真的差很多，看病拿藥才幾百塊。",p:"Yǒu jiànkāng bǎoxiǎn zhēn de chā hěn duō, kànbìng ná yào cái jǐ bǎi kuài.",y:"yǒu jiàn kāng bǎo xiǎn zhēn de chā hěn duō kàn bìng ná yào cái jǐ bǎi kuài",z:"ㄧㄡˇ ㄐㄧㄢˋ ㄎㄤ ㄅㄠˇ ㄒㄧㄢˇ ㄓㄣ ㄉㄜ˙ ㄔㄚ ㄏㄣˇ ㄉㄨㄛ ㄎㄢˋ ㄅㄧㄥˋ ㄋㄚˊ ㄧㄠˋ ㄘㄞˊ ㄐㄧˇ ㄅㄞˇ ㄎㄨㄞˋ",e:"Having health insurance really makes a difference. The visit and the medicine cost only a few hundred.",v:"Có bảo hiểm y tế khác hẳn, khám với lấy thuốc có mấy trăm."},
+{h:"他叫我多喝水、多睡覺，不要吃太油的東西。",p:"Tā jiào wǒ duō hē shuǐ, duō shuìjiào, bú yào chī tài yóu de dōngxī.",y:"tā jiào wǒ duō hē shuǐ duō shuì jiào bú yào chī tài yóu de dōng xī",z:"ㄊㄚ ㄐㄧㄠˋ ㄨㄛˇ ㄉㄨㄛ ㄏㄜ ㄕㄨㄟˇ ㄉㄨㄛ ㄕㄨㄟˋ ㄐㄧㄠˋ ㄅㄨˊ ㄧㄠˋ ㄔ ㄊㄞˋ ㄧㄡˊ ㄉㄜ˙ ㄉㄨㄥ ㄒㄧ",e:"He told me to drink lots of water, get lots of sleep, and avoid greasy food.",v:"Bác sĩ dặn mình uống nhiều nước, ngủ nhiều, đừng ăn đồ dầu mỡ quá."},
+{h:"我媽一聽到我生病，就一直打電話來關心我。",p:"Wǒ mā yì tīngdào wǒ shēngbìng, jiù yìzhí dǎ diànhuà lái guānxīn wǒ.",y:"wǒ mā yì tīng dào wǒ shēng bìng jiù yì zhí dǎ diàn huà lái guān xīn wǒ",z:"ㄨㄛˇ ㄇㄚ ㄧˋ ㄊㄧㄥ ㄉㄠˋ ㄨㄛˇ ㄕㄥ ㄅㄧㄥˋ ㄐㄧㄡˋ ㄧˋ ㄓˊ ㄉㄚˇ ㄉㄧㄢˋ ㄏㄨㄚˋ ㄌㄞˊ ㄍㄨㄢ ㄒㄧㄣ ㄨㄛˇ",e:"As soon as my mom heard I was sick, she kept calling to check on me.",v:"Mẹ vừa nghe mình bệnh là gọi điện hỏi thăm liên tục."},
+{h:"沒事啦，睡一覺就好了！",p:"Méi shì la, shuì yí jiào jiù hǎo le!",y:"méi shì la shuì yí jiào jiù hǎo le",z:"ㄇㄟˊ ㄕˋ ㄌㄚ˙ ㄕㄨㄟˋ ㄧˊ ㄐㄧㄠˋ ㄐㄧㄡˋ ㄏㄠˇ ㄌㄜ˙",e:"I’m fine, really. A good sleep will fix it!",v:"Không sao đâu mà, ngủ một giấc là khỏe!"}]}},
+tw2:{
+1:{tip:"有夠糗",te:"“So embarrassing!” 糗 is what you say when you make a fool of yourself.",tv:"“Quê dữ luôn!”. 糗 dùng khi mình làm chuyện xấu hổ.",s:[
+{h:"不好意思，請問一下，師大怎麼走？",p:"Bù hǎo yìsi, qǐngwèn yíxià, Shīdà zěnme zǒu?",y:"bù hǎo yì si qǐng wèn yí xià shī dà zěn me zǒu",z:"ㄅㄨˋ ㄏㄠˇ ㄧˋ ㄙ˙ ㄑㄧㄥˇ ㄨㄣˋ ㄧˊ ㄒㄧㄚˋ ㄕ ㄉㄚˋ ㄗㄣˇ ㄇㄜ˙ ㄗㄡˇ",e:"Excuse me, could I ask how to get to Shida?",v:"Xin lỗi, cho mình hỏi chút, đi Sư Đại đường nào vậy?"},
+{h:"喔，你往前走，過兩個紅綠燈，再右轉就到了。",p:"Ō, nǐ wǎng qián zǒu, guò liǎng ge hónglǜdēng, zài yòu zhuǎn jiù dào le.",y:"ō nǐ wǎng qián zǒu guò liǎng ge hóng lǜ dēng zài yòu zhuǎn jiù dào le",z:"ㄛ ㄋㄧˇ ㄨㄤˇ ㄑㄧㄢˊ ㄗㄡˇ ㄍㄨㄛˋ ㄌㄧㄤˇ ㄍㄜ˙ ㄏㄨㄥˊ ㄌㄩˋ ㄉㄥ ㄗㄞˋ ㄧㄡˋ ㄓㄨㄢˇ ㄐㄧㄡˋ ㄉㄠˋ ㄌㄜ˙",e:"Oh, go straight, pass two traffic lights, then turn right and you’re there.",v:"Ồ, bạn đi thẳng, qua hai cái đèn giao thông, rồi rẽ phải là tới."},
+{h:"我下載了地圖，結果還是迷路了，有夠糗。",p:"Wǒ xiàzài le dìtú, jiéguǒ háishì mílù le, yǒu gòu qiǔ.",y:"wǒ xià zài le dì tú jié guǒ hái shì mí lù le yǒu gòu qiǔ",z:"ㄨㄛˇ ㄒㄧㄚˋ ㄗㄞˋ ㄌㄜ˙ ㄉㄧˋ ㄊㄨˊ ㄐㄧㄝˊ ㄍㄨㄛˇ ㄏㄞˊ ㄕˋ ㄇㄧˊ ㄌㄨˋ ㄌㄜ˙ ㄧㄡˇ ㄍㄡˋ ㄑㄧㄡˇ",e:"I’d downloaded a map and still got lost. So embarrassing.",v:"Mình tải bản đồ rồi mà cuối cùng vẫn lạc, quê dữ luôn."},
+{h:"還好有一個路人來幫忙，帶我走到路口。",p:"Hái hǎo yǒu yí ge lùrén lái bāngmáng, dài wǒ zǒu dào lùkǒu.",y:"hái hǎo yǒu yí ge lù rén lái bāng máng dài wǒ zǒu dào lù kǒu",z:"ㄏㄞˊ ㄏㄠˇ ㄧㄡˇ ㄧˊ ㄍㄜ˙ ㄌㄨˋ ㄖㄣˊ ㄌㄞˊ ㄅㄤ ㄇㄤˊ ㄉㄞˋ ㄨㄛˇ ㄗㄡˇ ㄉㄠˋ ㄌㄨˋ ㄎㄡˇ",e:"Luckily a passer-by helped and walked me to the intersection.",v:"May có một người đi đường giúp, dẫn mình tới ngã tư."},
+{h:"走一走肚子餓了，我就在巷子裡找了一家麵店。",p:"Zǒu yì zǒu dùzi è le, wǒ jiù zài xiàngzi lǐ zhǎo le yì jiā miàn diàn.",y:"zǒu yì zǒu dù zi è le wǒ jiù zài xiàng zi lǐ zhǎo le yì jiā miàn diàn",z:"ㄗㄡˇ ㄧˋ ㄗㄡˇ ㄉㄨˋ ㄗ˙ ㄜˋ ㄌㄜ˙ ㄨㄛˇ ㄐㄧㄡˋ ㄗㄞˋ ㄒㄧㄤˋ ㄗ˙ ㄌㄧˇ ㄓㄠˇ ㄌㄜ˙ ㄧˋ ㄐㄧㄚ ㄇㄧㄢˋ ㄉㄧㄢˋ",e:"All that walking made me hungry, so I found a noodle shop in an alley.",v:"Đi một hồi đói bụng, mình tìm được quán mì trong hẻm."},
+{h:"吃完正好看見一家賣背包的店，就進去逛了一下。",p:"Chīwán zhènghǎo kànjiàn yì jiā mài bēibāo de diàn, jiù jìnqù guàng le yíxià.",y:"chī wán zhèng hǎo kàn jiàn yì jiā mài bēi bāo de diàn jiù jìn qù guàng le yí xià",z:"ㄔ ㄨㄢˊ ㄓㄥˋ ㄏㄠˇ ㄎㄢˋ ㄐㄧㄢˋ ㄧˋ ㄐㄧㄚ ㄇㄞˋ ㄅㄟ ㄅㄠ ㄉㄜ˙ ㄉㄧㄢˋ ㄐㄧㄡˋ ㄐㄧㄣˋ ㄑㄩˋ ㄍㄨㄤˋ ㄌㄜ˙ ㄧˊ ㄒㄧㄚˋ",e:"Afterwards I happened to see a backpack shop, so I went in for a look.",v:"Ăn xong vừa hay thấy tiệm bán ba lô nên ghé vào xem một chút."},
+{h:"最後沒買背包，只買了兩枝筆跟一本本子，哈哈。",p:"Zuìhòu méi mǎi bēibāo, zhǐ mǎi le liǎng zhī bǐ gēn yì běn běnzi, hāhā.",y:"zuì hòu méi mǎi bēi bāo zhǐ mǎi le liǎng zhī bǐ gēn yì běn běn zi hā hā",z:"ㄗㄨㄟˋ ㄏㄡˋ ㄇㄟˊ ㄇㄞˇ ㄅㄟ ㄅㄠ ㄓˇ ㄇㄞˇ ㄌㄜ˙ ㄌㄧㄤˇ ㄓ ㄅㄧˇ ㄍㄣ ㄧˋ ㄅㄣˇ ㄅㄣˇ ㄗ˙ ㄏㄚ ㄏㄚ",e:"In the end I didn’t get a backpack, just two pens and a notebook, haha.",v:"Cuối cùng không mua ba lô, chỉ mua hai cây bút với một quyển vở, haha."}]},
+2:{tip:"嗶一下",te:"“Beep it”, meaning tap your EasyCard. Everyone says it on the MRT and buses.",tv:"“Quẹt bíp một cái”, tức là chạm thẻ EasyCard khi đi MRT, xe buýt.",s:[
+{h:"你要去看電腦展喔？我覺得還是坐捷運吧。",p:"Nǐ yào qù kàn diànnǎo zhǎn ō? Wǒ juéde háishì zuò jiéyùn ba.",y:"nǐ yào qù kàn diàn nǎo zhǎn ō wǒ jué de hái shì zuò jié yùn ba",z:"ㄋㄧˇ ㄧㄠˋ ㄑㄩˋ ㄎㄢˋ ㄉㄧㄢˋ ㄋㄠˇ ㄓㄢˇ ㄛ ㄨㄛˇ ㄐㄩㄝˊ ㄉㄜ˙ ㄏㄞˊ ㄕˋ ㄗㄨㄛˋ ㄐㄧㄝˊ ㄩㄣˋ ㄅㄚ˙",e:"You’re going to the computer show? I think you’d better take the MRT.",v:"Bạn đi xem triển lãm máy tính hả? Mình nghĩ đi MRT thì hơn."},
+{h:"公車班次太少，這個時間又很容易塞車。",p:"Gōngchē bāncì tài shǎo, zhège shíjiān yòu hěn róngyì sāichē.",y:"gōng chē bān cì tài shǎo zhè ge shí jiān yòu hěn róng yì sāi chē",z:"ㄍㄨㄥ ㄔㄜ ㄅㄢ ㄘˋ ㄊㄞˋ ㄕㄠˇ ㄓㄜˋ ㄍㄜ˙ ㄕˊ ㄐㄧㄢ ㄧㄡˋ ㄏㄣˇ ㄖㄨㄥˊ ㄧˋ ㄙㄞ ㄔㄜ",e:"Buses don’t come often, and there’s always traffic at this hour.",v:"Xe buýt ít chuyến, giờ này lại dễ kẹt xe."},
+{h:"你就搭2號線，在台北101下車，直接走過去就到了。",p:"Nǐ jiù dā èr hào xiàn, zài Táiběi yīlíngyī xiàchē, zhíjiē zǒu guòqù jiù dào le.",y:"nǐ jiù dā hào xiàn zài tái běi xià chē zhí jiē zǒu guò qù jiù dào le",z:"ㄋㄧˇ ㄐㄧㄡˋ ㄉㄚ ㄏㄠˋ ㄒㄧㄢˋ ㄗㄞˋ ㄊㄞˊ ㄅㄟˇ ㄒㄧㄚˋ ㄔㄜ ㄓˊ ㄐㄧㄝ ㄗㄡˇ ㄍㄨㄛˋ ㄑㄩˋ ㄐㄧㄡˋ ㄉㄠˋ ㄌㄜ˙",e:"Just take Line 2, get off at Taipei 101 and walk straight over.",v:"Bạn cứ đi tuyến số 2, xuống ở Taipei 101, đi bộ thẳng qua là tới."},
+{h:"記得帶悠遊卡，嗶一下就可以進站，超方便。",p:"Jìde dài yōuyóukǎ, bì yíxià jiù kěyǐ jìnzhàn, chāo fāngbiàn.",y:"jì de dài yōu yóu kǎ bì yí xià jiù kě yǐ jìn zhàn chāo fāng biàn",z:"ㄐㄧˋ ㄉㄜ˙ ㄉㄞˋ ㄧㄡ ㄧㄡˊ ㄎㄚˇ ㄅㄧˋ ㄧˊ ㄒㄧㄚˋ ㄐㄧㄡˋ ㄎㄜˇ ㄧˇ ㄐㄧㄣˋ ㄓㄢˋ ㄔㄠ ㄈㄤ ㄅㄧㄢˋ",e:"Remember your EasyCard. Just beep it and you’re in. Super convenient.",v:"Nhớ mang thẻ EasyCard, quẹt bíp một cái là vào trạm, siêu tiện."},
+{h:"下個禮拜我朋友要從法國來，我想帶她去綠島。",p:"Xià ge lǐbài wǒ péngyǒu yào cóng Fǎguó lái, wǒ xiǎng dài tā qù Lǜdǎo.",y:"xià ge lǐ bài wǒ péng yǒu yào cóng fǎ guó lái wǒ xiǎng dài tā qù lǜ dǎo",z:"ㄒㄧㄚˋ ㄍㄜ˙ ㄌㄧˇ ㄅㄞˋ ㄨㄛˇ ㄆㄥˊ ㄧㄡˇ ㄧㄠˋ ㄘㄨㄥˊ ㄈㄚˇ ㄍㄨㄛˊ ㄌㄞˊ ㄨㄛˇ ㄒㄧㄤˇ ㄉㄞˋ ㄊㄚ ㄑㄩˋ ㄌㄩˋ ㄉㄠˇ",e:"My friend is coming from France next week, and I want to take her to Green Island.",v:"Tuần sau bạn mình từ Pháp qua, mình muốn dẫn bạn ấy đi Lục Đảo."},
+{h:"去那邊有點麻煩，要先坐火車到台東，再搭船。",p:"Qù nàbiān yǒudiǎn máfán, yào xiān zuò huǒchē dào Táidōng, zài dā chuán.",y:"qù nà biān yǒu diǎn má fán yào xiān zuò huǒ chē dào tái dōng zài dā chuán",z:"ㄑㄩˋ ㄋㄚˋ ㄅㄧㄢ ㄧㄡˇ ㄉㄧㄢˇ ㄇㄚˊ ㄈㄢˊ ㄧㄠˋ ㄒㄧㄢ ㄗㄨㄛˋ ㄏㄨㄛˇ ㄔㄜ ㄉㄠˋ ㄊㄞˊ ㄉㄨㄥ ㄗㄞˋ ㄉㄚ ㄔㄨㄢˊ",e:"It’s a bit of a hassle: train to Taitung first, then a boat.",v:"Đi tới đó hơi phiền, phải đi tàu lửa tới Đài Đông trước rồi đi thuyền."},
+{h:"不過海邊真的很美，去了就知道啦！",p:"Búguò hǎibiān zhēn de hěn měi, qù le jiù zhīdào la!",y:"bú guò hǎi biān zhēn de hěn měi qù le jiù zhī dào la",z:"ㄅㄨˊ ㄍㄨㄛˋ ㄏㄞˇ ㄅㄧㄢ ㄓㄣ ㄉㄜ˙ ㄏㄣˇ ㄇㄟˇ ㄑㄩˋ ㄌㄜ˙ ㄐㄧㄡˋ ㄓ ㄉㄠˋ ㄌㄚ˙",e:"But the seaside is gorgeous. You’ll see when you get there!",v:"Nhưng biển đẹp thật sự, đi rồi biết!"}]},
+3:{tip:"沒有啦",te:"The classic modest answer to a compliment: “Nah, not really.”",tv:"Câu khiêm tốn kinh điển khi được khen: “Đâu có đâu”.",s:[
+{h:"欸，你的中文進步好多喔！現在說得好流利。",p:"Èi, nǐ de Zhōngwén jìnbù hǎo duō ō! Xiànzài shuō de hǎo liúlì.",y:"èi nǐ de zhōng wén jìn bù hǎo duō ō xiàn zài shuō de hǎo liú lì",z:"ㄟˋ ㄋㄧˇ ㄉㄜ˙ ㄓㄨㄥ ㄨㄣˊ ㄐㄧㄣˋ ㄅㄨˋ ㄏㄠˇ ㄉㄨㄛ ㄛ ㄒㄧㄢˋ ㄗㄞˋ ㄕㄨㄛ ㄉㄜ˙ ㄏㄠˇ ㄌㄧㄡˊ ㄌㄧˋ",e:"Hey, your Chinese has improved so much! You’re so fluent now.",v:"Ê, tiếng Trung của bạn tiến bộ nhiều quá! Giờ nói trôi chảy ghê."},
+{h:"沒有啦，還不夠好，我的聽寫每次都考得很爛。",p:"Méi yǒu la, hái bú gòu hǎo, wǒ de tīngxiě měi cì dōu kǎo de hěn làn.",y:"méi yǒu la hái bú gòu hǎo wǒ de tīng xiě měi cì dōu kǎo de hěn làn",z:"ㄇㄟˊ ㄧㄡˇ ㄌㄚ˙ ㄏㄞˊ ㄅㄨˊ ㄍㄡˋ ㄏㄠˇ ㄨㄛˇ ㄉㄜ˙ ㄊㄧㄥ ㄒㄧㄝˇ ㄇㄟˇ ㄘˋ ㄉㄡ ㄎㄠˇ ㄉㄜ˙ ㄏㄣˇ ㄌㄢˋ",e:"Nah, it’s not good enough yet. I bomb every dictation test.",v:"Đâu có đâu, còn chưa đủ giỏi, bài nghe viết lần nào mình cũng làm tệ."},
+{h:"漢字真的不容易，我常常練習到半夜才睡。",p:"Hànzì zhēn de bù róngyì, wǒ chángcháng liànxí dào bànyè cái shuì.",y:"hàn zì zhēn de bù róng yì wǒ cháng cháng liàn xí dào bàn yè cái shuì",z:"ㄏㄢˋ ㄗˋ ㄓㄣ ㄉㄜ˙ ㄅㄨˋ ㄖㄨㄥˊ ㄧˋ ㄨㄛˇ ㄔㄤˊ ㄔㄤˊ ㄌㄧㄢˋ ㄒㄧˊ ㄉㄠˋ ㄅㄢˋ ㄧㄝˋ ㄘㄞˊ ㄕㄨㄟˋ",e:"Characters really aren’t easy. I often practise until midnight before going to sleep.",v:"Chữ Hán không dễ chút nào, mình hay luyện tới nửa đêm mới ngủ."},
+{h:"不過我覺得多跟台灣人聊天最有用。",p:"Búguò wǒ juéde duō gēn Táiwān rén liáotiān zuì yǒuyòng.",y:"bú guò wǒ jué de duō gēn tái wān rén liáo tiān zuì yǒu yòng",z:"ㄅㄨˊ ㄍㄨㄛˋ ㄨㄛˇ ㄐㄩㄝˊ ㄉㄜ˙ ㄉㄨㄛ ㄍㄣ ㄊㄞˊ ㄨㄢ ㄖㄣˊ ㄌㄧㄠˊ ㄊㄧㄢ ㄗㄨㄟˋ ㄧㄡˇ ㄩㄥˋ",e:"But I think chatting with Taiwanese people helps the most.",v:"Nhưng mình thấy nói chuyện nhiều với người Đài là hiệu quả nhất."},
+{h:"週末去陽明山爬山的時候，我認識了幾個朋友。",p:"Zhōumò qù Yángmíng Shān páshān de shíhòu, wǒ rènshì le jǐ ge péngyǒu.",y:"zhōu mò qù yáng míng shān pá shān de shí hòu wǒ rèn shì le jǐ ge péng yǒu",z:"ㄓㄡ ㄇㄛˋ ㄑㄩˋ ㄧㄤˊ ㄇㄧㄥˊ ㄕㄢ ㄆㄚˊ ㄕㄢ ㄉㄜ˙ ㄕˊ ㄏㄡˋ ㄨㄛˇ ㄖㄣˋ ㄕˋ ㄌㄜ˙ ㄐㄧˇ ㄍㄜ˙ ㄆㄥˊ ㄧㄡˇ",e:"I made a few friends hiking on Yangming Mountain on the weekend.",v:"Cuối tuần đi leo núi Dương Minh, mình quen được mấy người bạn."},
+{h:"坐捷運的時候，我也會看廣告學新的字。",p:"Zuò jiéyùn de shíhòu, wǒ yě huì kàn guǎnggào xué xīn de zì.",y:"zuò jié yùn de shí hòu wǒ yě huì kàn guǎng gào xué xīn de zì",z:"ㄗㄨㄛˋ ㄐㄧㄝˊ ㄩㄣˋ ㄉㄜ˙ ㄕˊ ㄏㄡˋ ㄨㄛˇ ㄧㄝˇ ㄏㄨㄟˋ ㄎㄢˋ ㄍㄨㄤˇ ㄍㄠˋ ㄒㄩㄝˊ ㄒㄧㄣ ㄉㄜ˙ ㄗˋ",e:"On the MRT I also read the ads to learn new characters.",v:"Lúc đi MRT mình cũng đọc quảng cáo để học chữ mới."},
+{h:"學語言嘛，慢慢來就好，高興最重要。",p:"Xué yǔyán ma, mànmàn lái jiù hǎo, gāoxìng zuì zhòngyào.",y:"xué yǔ yán ma màn màn lái jiù hǎo gāo xìng zuì zhòng yào",z:"ㄒㄩㄝˊ ㄩˇ ㄧㄢˊ ㄇㄚ˙ ㄇㄢˋ ㄇㄢˋ ㄌㄞˊ ㄐㄧㄡˋ ㄏㄠˇ ㄍㄠ ㄒㄧㄥˋ ㄗㄨㄟˋ ㄓㄨㄥˋ ㄧㄠˋ",e:"With languages, just take it slow. Enjoying it matters most.",v:"Học ngôn ngữ mà, cứ từ từ, vui là quan trọng nhất."}]},
+4:{tip:"差點…",te:"“Almost …” as in 差點忘了 (almost forgot) or 差點遲到 (almost late).",tv:"“Suýt nữa…”: 差點忘了 (suýt quên), 差點遲到 (suýt trễ).",s:[
+{h:"我最近找到一份工作，在語言中心教法文。",p:"Wǒ zuìjìn zhǎodào yí fèn gōngzuò, zài yǔyán zhōngxīn jiāo Fǎwén.",y:"wǒ zuì jìn zhǎo dào yí fèn gōng zuò zài yǔ yán zhōng xīn jiāo fǎ wén",z:"ㄨㄛˇ ㄗㄨㄟˋ ㄐㄧㄣˋ ㄓㄠˇ ㄉㄠˋ ㄧˊ ㄈㄣˋ ㄍㄨㄥ ㄗㄨㄛˋ ㄗㄞˋ ㄩˇ ㄧㄢˊ ㄓㄨㄥ ㄒㄧㄣ ㄐㄧㄠ ㄈㄚˇ ㄨㄣˊ",e:"I recently found a job teaching French at a language centre.",v:"Dạo này mình tìm được việc dạy tiếng Pháp ở trung tâm ngôn ngữ."},
+{h:"面談那天我超緊張，履歷表還差點忘了帶。",p:"Miàntán nà tiān wǒ chāo jǐnzhāng, lǚlìbiǎo hái chā diǎn wàng le dài.",y:"miàn tán nà tiān wǒ chāo jǐn zhāng lǚ lì biǎo hái chā diǎn wàng le dài",z:"ㄇㄧㄢˋ ㄊㄢˊ ㄋㄚˋ ㄊㄧㄢ ㄨㄛˇ ㄔㄠ ㄐㄧㄣˇ ㄓㄤ ㄌㄩˇ ㄌㄧˋ ㄅㄧㄠˇ ㄏㄞˊ ㄔㄚ ㄉㄧㄢˇ ㄨㄤˋ ㄌㄜ˙ ㄉㄞˋ",e:"I was so nervous on the day of the interview that I almost forgot my resume.",v:"Hôm phỏng vấn mình căng thẳng kinh khủng, suýt quên mang CV."},
+{h:"主任先問我有沒有經驗，然後跟我說明工作的情形。",p:"Zhǔrèn xiān wèn wǒ yǒu méi yǒu jīngyàn, ránhòu gēn wǒ shuōmíng gōngzuò de qíngxíng.",y:"zhǔ rèn xiān wèn wǒ yǒu méi yǒu jīng yàn rán hòu gēn wǒ shuō míng gōng zuò de qíng xíng",z:"ㄓㄨˇ ㄖㄣˋ ㄒㄧㄢ ㄨㄣˋ ㄨㄛˇ ㄧㄡˇ ㄇㄟˊ ㄧㄡˇ ㄐㄧㄥ ㄧㄢˋ ㄖㄢˊ ㄏㄡˋ ㄍㄣ ㄨㄛˇ ㄕㄨㄛ ㄇㄧㄥˊ ㄍㄨㄥ ㄗㄨㄛˋ ㄉㄜ˙ ㄑㄧㄥˊ ㄒㄧㄥˊ",e:"The director first asked if I had experience, then explained what the job is like.",v:"Chủ nhiệm hỏi mình có kinh nghiệm không trước, rồi giải thích tình hình công việc."},
+{h:"薪水按照鐘點算，一個小時五百塊，還不錯吧？",p:"Xīnshuǐ ànzhào zhōngdiǎn suàn, yí ge xiǎoshí wǔbǎi kuài, hái búcuò ba?",y:"xīn shuǐ àn zhào zhōng diǎn suàn yí ge xiǎo shí wǔ bǎi kuài hái bú cuò ba",z:"ㄒㄧㄣ ㄕㄨㄟˇ ㄢˋ ㄓㄠˋ ㄓㄨㄥ ㄉㄧㄢˇ ㄙㄨㄢˋ ㄧˊ ㄍㄜ˙ ㄒㄧㄠˇ ㄕˊ ㄨˇ ㄅㄞˇ ㄎㄨㄞˋ ㄏㄞˊ ㄅㄨˊ ㄘㄨㄛˋ ㄅㄚ˙",e:"The pay is hourly, five hundred an hour. Not bad, right?",v:"Lương tính theo giờ, năm trăm một tiếng, cũng được ha?"},
+{h:"沒想到他馬上就答應了，叫我下個月開始上班！",p:"Méi xiǎngdào tā mǎshàng jiù dāyìng le, jiào wǒ xià ge yuè kāishǐ shàngbān!",y:"méi xiǎng dào tā mǎ shàng jiù dā yìng le jiào wǒ xià ge yuè kāi shǐ shàng bān",z:"ㄇㄟˊ ㄒㄧㄤˇ ㄉㄠˋ ㄊㄚ ㄇㄚˇ ㄕㄤˋ ㄐㄧㄡˋ ㄉㄚ ㄧㄥˋ ㄌㄜ˙ ㄐㄧㄠˋ ㄨㄛˇ ㄒㄧㄚˋ ㄍㄜ˙ ㄩㄝˋ ㄎㄞ ㄕˇ ㄕㄤˋ ㄅㄢ",e:"I didn’t expect him to say yes right away. He told me to start next month!",v:"Không ngờ chủ nhiệm đồng ý liền, kêu tháng sau mình bắt đầu đi làm!"},
+{h:"除了賺錢，還可以認識新朋友，很適合我。",p:"Chúle zhuànqián, hái kěyǐ rènshì xīn péngyǒu, hěn shìhé wǒ.",y:"chú le zhuàn qián hái kě yǐ rèn shì xīn péng yǒu hěn shì hé wǒ",z:"ㄔㄨˊ ㄌㄜ˙ ㄓㄨㄢˋ ㄑㄧㄢˊ ㄏㄞˊ ㄎㄜˇ ㄧˇ ㄖㄣˋ ㄕˋ ㄒㄧㄣ ㄆㄥˊ ㄧㄡˇ ㄏㄣˇ ㄕˋ ㄏㄜˊ ㄨㄛˇ",e:"Besides earning money, I can meet new people too. It suits me perfectly.",v:"Ngoài kiếm tiền còn được quen bạn mới, rất hợp với mình."},
+{h:"好啦，月底發薪水，我請你喝飲料！",p:"Hǎo la, yuèdǐ fā xīnshuǐ, wǒ qǐng nǐ hē yǐnliào!",y:"hǎo la yuè dǐ fā xīn shuǐ wǒ qǐng nǐ hē yǐn liào",z:"ㄏㄠˇ ㄌㄚ˙ ㄩㄝˋ ㄉㄧˇ ㄈㄚ ㄒㄧㄣ ㄕㄨㄟˇ ㄨㄛˇ ㄑㄧㄥˇ ㄋㄧˇ ㄏㄜ ㄧㄣˇ ㄌㄧㄠˋ",e:"All right, when I get paid at the end of the month, drinks are on me!",v:"Rồi rồi, cuối tháng lãnh lương mình mời bạn uống nước!"}]},
+5:{tip:"不得了",te:"“Like crazy”: 熱鬧得不得了 means incredibly lively, 好吃得不得了 means insanely good.",tv:"“Khủng khiếp”: 熱鬧得不得了 = náo nhiệt kinh khủng.",s:[
+{h:"上個星期六，我第一次在台灣吃喜酒，超有趣的！",p:"Shàng ge xīngqíliù, wǒ dì yí cì zài Táiwān chī xǐjiǔ, chāo yǒuqù de!",y:"shàng ge xīng qí liù wǒ dì yí cì zài tái wān chī xǐ jiǔ chāo yǒu qù de",z:"ㄕㄤˋ ㄍㄜ˙ ㄒㄧㄥ ㄑㄧˊ ㄌㄧㄡˋ ㄨㄛˇ ㄉㄧˋ ㄧˊ ㄘˋ ㄗㄞˋ ㄊㄞˊ ㄨㄢ ㄔ ㄒㄧˇ ㄐㄧㄡˇ ㄔㄠ ㄧㄡˇ ㄑㄩˋ ㄉㄜ˙",e:"Last Saturday I went to my first wedding banquet in Taiwan. It was so fun!",v:"Thứ Bảy tuần trước, lần đầu mình đi ăn cưới ở Đài Loan, vui cực!"},
+{h:"要包紅包，我還特別問同學包多少才好。",p:"Yào bāo hóngbāo, wǒ hái tèbié wèn tóngxué bāo duōshǎo cái hǎo.",y:"yào bāo hóng bāo wǒ hái tè bié wèn tóng xué bāo duō shǎo cái hǎo",z:"ㄧㄠˋ ㄅㄠ ㄏㄨㄥˊ ㄅㄠ ㄨㄛˇ ㄏㄞˊ ㄊㄜˋ ㄅㄧㄝˊ ㄨㄣˋ ㄊㄨㄥˊ ㄒㄩㄝˊ ㄅㄠ ㄉㄨㄛ ㄕㄠˇ ㄘㄞˊ ㄏㄠˇ",e:"You have to give a red envelope, so I asked my classmate how much would be right.",v:"Phải đi phong bì mừng, mình còn hỏi bạn học đi bao nhiêu thì được."},
+{h:"新郎穿西裝很帥，新娘換了三件禮服，每一件都好美。",p:"Xīnláng chuān xīzhuāng hěn shuài, xīnniáng huàn le sān jiàn lǐfú, měi yí jiàn dōu hǎo měi.",y:"xīn láng chuān xī zhuāng hěn shuài xīn niáng huàn le sān jiàn lǐ fú měi yí jiàn dōu hǎo měi",z:"ㄒㄧㄣ ㄌㄤˊ ㄔㄨㄢ ㄒㄧ ㄓㄨㄤ ㄏㄣˇ ㄕㄨㄞˋ ㄒㄧㄣ ㄋㄧㄤˊ ㄏㄨㄢˋ ㄌㄜ˙ ㄙㄢ ㄐㄧㄢˋ ㄌㄧˇ ㄈㄨˊ ㄇㄟˇ ㄧˊ ㄐㄧㄢˋ ㄉㄡ ㄏㄠˇ ㄇㄟˇ",e:"The groom looked great in his suit, and the bride changed into three gowns, each one beautiful.",v:"Chú rể mặc vest đẹp trai lắm, cô dâu thay ba bộ váy, bộ nào cũng đẹp."},
+{h:"喜宴熱鬧得不得了，菜多到吃不完。",p:"Xǐyàn rènào de bùdéliǎo, cài duō dào chī bù wán.",y:"xǐ yàn rè nào de bù dé liǎo cài duō dào chī bù wán",z:"ㄒㄧˇ ㄧㄢˋ ㄖㄜˋ ㄋㄠˋ ㄉㄜ˙ ㄅㄨˋ ㄉㄜˊ ㄌㄧㄠˇ ㄘㄞˋ ㄉㄨㄛ ㄉㄠˋ ㄔ ㄅㄨˋ ㄨㄢˊ",e:"The banquet was incredibly lively, with more food than we could finish.",v:"Tiệc náo nhiệt kinh khủng, đồ ăn nhiều tới ăn không hết."},
+{h:"新人來敬酒的時候，大家都站起來說：「恭喜恭喜！」",p:"Xīnrén lái jìngjiǔ de shíhòu, dàjiā dōu zhàn qǐlái shuō: “Gōngxǐ gōngxǐ!”",y:"xīn rén lái jìng jiǔ de shí hòu dà jiā dōu zhàn qǐ lái shuō gōng xǐ gōng xǐ",z:"ㄒㄧㄣ ㄖㄣˊ ㄌㄞˊ ㄐㄧㄥˋ ㄐㄧㄡˇ ㄉㄜ˙ ㄕˊ ㄏㄡˋ ㄉㄚˋ ㄐㄧㄚ ㄉㄡ ㄓㄢˋ ㄑㄧˇ ㄌㄞˊ ㄕㄨㄛ ㄍㄨㄥ ㄒㄧˇ ㄍㄨㄥ ㄒㄧˇ",e:"When the newlyweds came to toast, everyone stood up and said, “Congratulations!”",v:"Lúc cô dâu chú rể tới mời rượu, ai cũng đứng dậy nói: “Chúc mừng chúc mừng!”"},
+{h:"旁邊的阿姨一直問我：「你什麼時候要結婚啊？」",p:"Pángbiān de āyí yìzhí wèn wǒ: “Nǐ shénme shíhòu yào jiéhūn a?”",y:"páng biān de ā yí yì zhí wèn wǒ nǐ shén me shí hòu yào jié hūn a",z:"ㄆㄤˊ ㄅㄧㄢ ㄉㄜ˙ ㄚ ㄧˊ ㄧˋ ㄓˊ ㄨㄣˋ ㄨㄛˇ ㄋㄧˇ ㄕㄣˊ ㄇㄜ˙ ㄕˊ ㄏㄡˋ ㄧㄠˋ ㄐㄧㄝˊ ㄏㄨㄣ ㄚ˙",e:"The auntie next to me kept asking, “So when are you getting married?”",v:"Cô ngồi cạnh cứ hỏi mình: “Chừng nào con cưới đây?”"},
+{h:"我真的不知道要說什麼，只好一直吃糖，哈哈。",p:"Wǒ zhēn de bù zhīdào yào shuō shénme, zhǐhǎo yìzhí chī táng, hāhā.",y:"wǒ zhēn de bù zhī dào yào shuō shén me zhǐ hǎo yì zhí chī táng hā hā",z:"ㄨㄛˇ ㄓㄣ ㄉㄜ˙ ㄅㄨˋ ㄓ ㄉㄠˋ ㄧㄠˋ ㄕㄨㄛ ㄕㄣˊ ㄇㄜ˙ ㄓˇ ㄏㄠˇ ㄧˋ ㄓˊ ㄔ ㄊㄤˊ ㄏㄚ ㄏㄚ",e:"I had no idea what to say, so I just kept eating candy, haha.",v:"Mình không biết nói gì, đành ngồi ăn kẹo hoài, haha."}]},
+6:{tip:"累死我了",te:"“It wore me out!” The pattern 〔adj.〕死我了 also gives 笑死我了 and 氣死我了.",tv:"“Mệt chết mình!”. Tương tự: 笑死我了, 氣死我了.",s:[
+{h:"我最近在找房子，打算搬到學校附近。",p:"Wǒ zuìjìn zài zhǎo fángzi, dǎsuàn bān dào xuéxiào fùjìn.",y:"wǒ zuì jìn zài zhǎo fáng zi dǎ suàn bān dào xué xiào fù jìn",z:"ㄨㄛˇ ㄗㄨㄟˋ ㄐㄧㄣˋ ㄗㄞˋ ㄓㄠˇ ㄈㄤˊ ㄗ˙ ㄉㄚˇ ㄙㄨㄢˋ ㄅㄢ ㄉㄠˋ ㄒㄩㄝˊ ㄒㄧㄠˋ ㄈㄨˋ ㄐㄧㄣˋ",e:"I’ve been looking for a place lately. I plan to move closer to school.",v:"Dạo này mình đang tìm nhà, tính dọn tới gần trường."},
+{h:"現在住得相當遠，每天騎腳踏車，累死我了。",p:"Xiànzài zhù de xiāngdāng yuǎn, měitiān qí jiǎotàchē, lèi sǐ wǒ le.",y:"xiàn zài zhù de xiāng dāng yuǎn měi tiān qí jiǎo tà chē lèi sǐ wǒ le",z:"ㄒㄧㄢˋ ㄗㄞˋ ㄓㄨˋ ㄉㄜ˙ ㄒㄧㄤ ㄉㄤ ㄩㄢˇ ㄇㄟˇ ㄊㄧㄢ ㄑㄧˊ ㄐㄧㄠˇ ㄊㄚˋ ㄔㄜ ㄌㄟˋ ㄙˇ ㄨㄛˇ ㄌㄜ˙",e:"I live pretty far away now, and cycling every day is killing me.",v:"Giờ ở khá xa, ngày nào cũng đạp xe, mệt chết mình."},
+{h:"昨天看了一間，光線很好，床跟桌子都有。",p:"Zuótiān kàn le yì jiān, guāngxiàn hěn hǎo, chuáng gēn zhuōzi dōu yǒu.",y:"zuó tiān kàn le yì jiān guāng xiàn hěn hǎo chuáng gēn zhuō zi dōu yǒu",z:"ㄗㄨㄛˊ ㄊㄧㄢ ㄎㄢˋ ㄌㄜ˙ ㄧˋ ㄐㄧㄢ ㄍㄨㄤ ㄒㄧㄢˋ ㄏㄣˇ ㄏㄠˇ ㄔㄨㄤˊ ㄍㄣ ㄓㄨㄛ ㄗ˙ ㄉㄡ ㄧㄡˇ",e:"Yesterday I saw one with great light, and it comes with a bed and a desk.",v:"Hôm qua xem một phòng, ánh sáng tốt lắm, giường với bàn đều có sẵn."},
+{h:"可惜樓下就是夜市，晚上有點吵。",p:"Kěxí lóuxià jiù shì yèshì, wǎnshàng yǒudiǎn chǎo.",y:"kě xí lóu xià jiù shì yè shì wǎn shàng yǒu diǎn chǎo",z:"ㄎㄜˇ ㄒㄧˊ ㄌㄡˊ ㄒㄧㄚˋ ㄐㄧㄡˋ ㄕˋ ㄧㄝˋ ㄕˋ ㄨㄢˇ ㄕㄤˋ ㄧㄡˇ ㄉㄧㄢˇ ㄔㄠˇ",e:"Too bad there’s a night market right downstairs, so it’s a bit noisy at night.",v:"Tiếc là ngay dưới lầu là chợ đêm, tối hơi ồn."},
+{h:"不過也不錯啦，肚子餓了馬上就有東西吃。",p:"Búguò yě búcuò la, dùzi è le mǎshàng jiù yǒu dōngxī chī.",y:"bú guò yě bú cuò la dù zi è le mǎ shàng jiù yǒu dōng xī chī",z:"ㄅㄨˊ ㄍㄨㄛˋ ㄧㄝˇ ㄅㄨˊ ㄘㄨㄛˋ ㄌㄚ˙ ㄉㄨˋ ㄗ˙ ㄜˋ ㄌㄜ˙ ㄇㄚˇ ㄕㄤˋ ㄐㄧㄡˋ ㄧㄡˇ ㄉㄨㄥ ㄒㄧ ㄔ",e:"That’s not so bad, though. If I’m hungry, there’s food right there.",v:"Mà cũng được, đói bụng là có đồ ăn liền."},
+{h:"如果合約沒問題，我下個月就搬家。",p:"Rúguǒ héyuē méi wèntí, wǒ xià ge yuè jiù bānjiā.",y:"rú guǒ hé yuē méi wèn tí wǒ xià ge yuè jiù bān jiā",z:"ㄖㄨˊ ㄍㄨㄛˇ ㄏㄜˊ ㄩㄝ ㄇㄟˊ ㄨㄣˋ ㄊㄧˊ ㄨㄛˇ ㄒㄧㄚˋ ㄍㄜ˙ ㄩㄝˋ ㄐㄧㄡˋ ㄅㄢ ㄐㄧㄚ",e:"If the contract looks fine, I’ll move next month.",v:"Nếu hợp đồng không có vấn đề gì thì tháng sau mình dọn."},
+{h:"你願意來幫我嗎？放心，我東西不多！",p:"Nǐ yuànyì lái bāng wǒ ma? Fàngxīn, wǒ dōngxī bù duō!",y:"nǐ yuàn yì lái bāng wǒ ma fàng xīn wǒ dōng xī bù duō",z:"ㄋㄧˇ ㄩㄢˋ ㄧˋ ㄌㄞˊ ㄅㄤ ㄨㄛˇ ㄇㄚ˙ ㄈㄤˋ ㄒㄧㄣ ㄨㄛˇ ㄉㄨㄥ ㄒㄧ ㄅㄨˋ ㄉㄨㄛ",e:"Would you be willing to help? Don’t worry, I don’t have much stuff!",v:"Bạn chịu qua giúp mình không? Yên tâm, đồ mình không nhiều đâu!"}]},
+7:{tip:"笑死",te:"“LOL”. Taiwanese people say it out loud and type it constantly.",tv:"“Cười chết”, giống LOL. Người Đài vừa nói vừa nhắn suốt ngày.",s:[
+{h:"我剛來台灣的時候，忽然聽見外面有音樂。",p:"Wǒ gāng lái Táiwān de shíhòu, hūrán tīngjiàn wàimiàn yǒu yīnyuè.",y:"wǒ gāng lái tái wān de shí hòu hū rán tīng jiàn wài miàn yǒu yīn yuè",z:"ㄨㄛˇ ㄍㄤ ㄌㄞˊ ㄊㄞˊ ㄨㄢ ㄉㄜ˙ ㄕˊ ㄏㄡˋ ㄏㄨ ㄖㄢˊ ㄊㄧㄥ ㄐㄧㄢˋ ㄨㄞˋ ㄇㄧㄢˋ ㄧㄡˇ ㄧㄣ ㄩㄝˋ",e:"When I first came to Taiwan, I suddenly heard music outside.",v:"Hồi mới qua Đài Loan, tự nhiên mình nghe bên ngoài có nhạc."},
+{h:"我以為是賣冰淇淋的，結果是垃圾車，笑死！",p:"Wǒ yǐwéi shì mài bīngqílín de, jiéguǒ shì lèsè chē, xiào sǐ!",y:"wǒ yǐ wéi shì mài bīng qí lín de jié guǒ shì lè sè chē xiào sǐ",z:"ㄨㄛˇ ㄧˇ ㄨㄟˊ ㄕˋ ㄇㄞˋ ㄅㄧㄥ ㄑㄧˊ ㄌㄧㄣˊ ㄉㄜ˙ ㄐㄧㄝˊ ㄍㄨㄛˇ ㄕˋ ㄌㄜˋ ㄙㄜˋ ㄔㄜ ㄒㄧㄠˋ ㄙˇ",e:"I thought it was an ice cream truck, but it was the garbage truck, LOL!",v:"Mình tưởng xe bán kem, ai dè là xe rác, cười chết!"},
+{h:"在台灣，大家都拿著袋子在路上等垃圾車。",p:"Zài Táiwān, dàjiā dōu ná zhe dàizi zài lùshàng děng lèsè chē.",y:"zài tái wān dà jiā dōu ná zhe dài zi zài lù shàng děng lè sè chē",z:"ㄗㄞˋ ㄊㄞˊ ㄨㄢ ㄉㄚˋ ㄐㄧㄚ ㄉㄡ ㄋㄚˊ ㄓㄜ˙ ㄉㄞˋ ㄗ˙ ㄗㄞˋ ㄌㄨˋ ㄕㄤˋ ㄉㄥˇ ㄌㄜˋ ㄙㄜˋ ㄔㄜ",e:"In Taiwan, everyone waits on the street for the garbage truck, bags in hand.",v:"Ở Đài Loan, ai cũng cầm túi đứng ngoài đường đợi xe rác."},
+{h:"一邊等一邊跟鄰居聊天，其實蠻有趣的。",p:"Yìbiān děng yìbiān gēn línjū liáotiān, qíshí mán yǒuqù de.",y:"yì biān děng yì biān gēn lín jū liáo tiān qí shí mán yǒu qù de",z:"ㄧˋ ㄅㄧㄢ ㄉㄥˇ ㄧˋ ㄅㄧㄢ ㄍㄣ ㄌㄧㄣˊ ㄐㄩ ㄌㄧㄠˊ ㄊㄧㄢ ㄑㄧˊ ㄕˊ ㄇㄢˊ ㄧㄡˇ ㄑㄩˋ ㄉㄜ˙",e:"You chat with your neighbours while you wait. It’s actually pretty fun.",v:"Vừa đợi vừa tám với hàng xóm, thật ra cũng khá vui."},
+{h:"紙跟瓶子要分類回收，不能亂丟，這是規定喔。",p:"Zhǐ gēn píngzi yào fēnlèi huíshōu, bù néng luàn diū, zhè shì guīdìng ō.",y:"zhǐ gēn píng zi yào fēn lèi huí shōu bù néng luàn diū zhè shì guī dìng ō",z:"ㄓˇ ㄍㄣ ㄆㄧㄥˊ ㄗ˙ ㄧㄠˋ ㄈㄣ ㄌㄟˋ ㄏㄨㄟˊ ㄕㄡ ㄅㄨˋ ㄋㄥˊ ㄌㄨㄢˋ ㄉㄧㄡ ㄓㄜˋ ㄕˋ ㄍㄨㄟ ㄉㄧㄥˋ ㄛ",e:"Paper and bottles have to be sorted for recycling. You can’t just toss them anywhere, that’s the rule.",v:"Giấy với chai phải phân loại tái chế, không được vứt bừa, quy định đó nha."},
+{h:"有一次我太晚出來，只好追著垃圾車跑，超糗的！",p:"Yǒu yí cì wǒ tài wǎn chūlái, zhǐhǎo zhuī zhe lèsè chē pǎo, chāo qiǔ de!",y:"yǒu yí cì wǒ tài wǎn chū lái zhǐ hǎo zhuī zhe lè sè chē pǎo chāo qiǔ de",z:"ㄧㄡˇ ㄧˊ ㄘˋ ㄨㄛˇ ㄊㄞˋ ㄨㄢˇ ㄔㄨ ㄌㄞˊ ㄓˇ ㄏㄠˇ ㄓㄨㄟ ㄓㄜ˙ ㄌㄜˋ ㄙㄜˋ ㄔㄜ ㄆㄠˇ ㄔㄠ ㄑㄧㄡˇ ㄉㄜ˙",e:"Once I came out too late and had to run after the truck. So embarrassing!",v:"Có lần mình ra trễ, phải chạy đuổi theo xe rác, quê hết sức!"},
+{h:"雖然有點麻煩，可是為了保護環境，還是要做啦。",p:"Suīrán yǒudiǎn máfán, kěshì wèile bǎohù huánjìng, háishì yào zuò la.",y:"suī rán yǒu diǎn má fán kě shì wèi le bǎo hù huán jìng hái shì yào zuò la",z:"ㄙㄨㄟ ㄖㄢˊ ㄧㄡˇ ㄉㄧㄢˇ ㄇㄚˊ ㄈㄢˊ ㄎㄜˇ ㄕˋ ㄨㄟˋ ㄌㄜ˙ ㄅㄠˇ ㄏㄨˋ ㄏㄨㄢˊ ㄐㄧㄥˋ ㄏㄞˊ ㄕˋ ㄧㄠˋ ㄗㄨㄛˋ ㄌㄚ˙",e:"It’s a bit of a hassle, but it’s for the environment, so we still have to do it.",v:"Tuy hơi phiền nhưng để bảo vệ môi trường thì vẫn phải làm thôi."}]},
+8:{tip:"滑手機",te:"“Scroll on your phone”. Say 滑 (to slide), not 看, for mindless scrolling.",tv:"“Lướt điện thoại”. Dùng 滑 (trượt), không dùng 看.",s:[
+{h:"我對功夫很有興趣，所以來台灣就開始學太極拳。",p:"Wǒ duì gōngfū hěn yǒu xìngqù, suǒyǐ lái Táiwān jiù kāishǐ xué tàijíquán.",y:"wǒ duì gōng fū hěn yǒu xìng qù suǒ yǐ lái tái wān jiù kāi shǐ xué tài jí quán",z:"ㄨㄛˇ ㄉㄨㄟˋ ㄍㄨㄥ ㄈㄨ ㄏㄣˇ ㄧㄡˇ ㄒㄧㄥˋ ㄑㄩˋ ㄙㄨㄛˇ ㄧˇ ㄌㄞˊ ㄊㄞˊ ㄨㄢ ㄐㄧㄡˋ ㄎㄞ ㄕˇ ㄒㄩㄝˊ ㄊㄞˋ ㄐㄧˊ ㄑㄩㄢˊ",e:"I’m really into kungfu, so I started learning Tai Chi when I came to Taiwan.",v:"Mình rất mê võ nên qua Đài Loan là bắt đầu học Thái Cực Quyền."},
+{h:"師父說我很有天分，我覺得他只是人很好啦。",p:"Shīfù shuō wǒ hěn yǒu tiānfèn, wǒ juéde tā zhǐshì rén hěn hǎo la.",y:"shī fù shuō wǒ hěn yǒu tiān fèn wǒ jué de tā zhǐ shì rén hěn hǎo la",z:"ㄕ ㄈㄨˋ ㄕㄨㄛ ㄨㄛˇ ㄏㄣˇ ㄧㄡˇ ㄊㄧㄢ ㄈㄣˋ ㄨㄛˇ ㄐㄩㄝˊ ㄉㄜ˙ ㄊㄚ ㄓˇ ㄕˋ ㄖㄣˊ ㄏㄣˇ ㄏㄠˇ ㄌㄚ˙",e:"My master says I’m talented. I think he’s just being nice.",v:"Sư phụ nói mình có năng khiếu, mình nghĩ thầy chỉ tốt bụng thôi."},
+{h:"動作看起來很輕，可是練完以後腿超酸的。",p:"Dòngzuò kàn qǐlái hěn qīng, kěshì liànwán yǐhòu tuǐ chāo suān de.",y:"dòng zuò kàn qǐ lái hěn qīng kě shì liàn wán yǐ hòu tuǐ chāo suān de",z:"ㄉㄨㄥˋ ㄗㄨㄛˋ ㄎㄢˋ ㄑㄧˇ ㄌㄞˊ ㄏㄣˇ ㄑㄧㄥ ㄎㄜˇ ㄕˋ ㄌㄧㄢˋ ㄨㄢˊ ㄧˇ ㄏㄡˋ ㄊㄨㄟˇ ㄔㄠ ㄙㄨㄢ ㄉㄜ˙",e:"The movements look gentle, but my legs are so sore after practice.",v:"Động tác nhìn nhẹ nhàng, mà tập xong chân mỏi kinh khủng."},
+{h:"第二天早上我根本起不來，差一點走不了路。",p:"Dì èr tiān zǎoshàng wǒ gēnběn qǐ bù lái, chā yìdiǎn zǒu bù liǎo lù.",y:"dì èr tiān zǎo shàng wǒ gēn běn qǐ bù lái chā yì diǎn zǒu bù liǎo lù",z:"ㄉㄧˋ ㄦˋ ㄊㄧㄢ ㄗㄠˇ ㄕㄤˋ ㄨㄛˇ ㄍㄣ ㄅㄣˇ ㄑㄧˇ ㄅㄨˋ ㄌㄞˊ ㄔㄚ ㄧˋ ㄉㄧㄢˇ ㄗㄡˇ ㄅㄨˋ ㄌㄧㄠˇ ㄌㄨˋ",e:"The next morning I couldn’t get up at all and could barely walk.",v:"Sáng hôm sau mình dậy không nổi luôn, suýt đi không được."},
+{h:"本來我總是抱怨，後來發現好處真的很多。",p:"Běnlái wǒ zǒngshì bàoyuàn, hòulái fāxiàn hǎochù zhēn de hěn duō.",y:"běn lái wǒ zǒng shì bào yuàn hòu lái fā xiàn hǎo chù zhēn de hěn duō",z:"ㄅㄣˇ ㄌㄞˊ ㄨㄛˇ ㄗㄨㄥˇ ㄕˋ ㄅㄠˋ ㄩㄢˋ ㄏㄡˋ ㄌㄞˊ ㄈㄚ ㄒㄧㄢˋ ㄏㄠˇ ㄔㄨˋ ㄓㄣ ㄉㄜ˙ ㄏㄣˇ ㄉㄨㄛ",e:"I used to complain all the time, but then I realised it has a lot of benefits.",v:"Lúc đầu mình cứ than hoài, sau mới thấy lợi ích nhiều thật."},
+{h:"現在體力變好了，上了整天的課也很有精神。",p:"Xiànzài tǐlì biàn hǎo le, shàng le zhěngtiān de kè yě hěn yǒu jīngshén.",y:"xiàn zài tǐ lì biàn hǎo le shàng le zhěng tiān de kè yě hěn yǒu jīng shén",z:"ㄒㄧㄢˋ ㄗㄞˋ ㄊㄧˇ ㄌㄧˋ ㄅㄧㄢˋ ㄏㄠˇ ㄌㄜ˙ ㄕㄤˋ ㄌㄜ˙ ㄓㄥˇ ㄊㄧㄢ ㄉㄜ˙ ㄎㄜˋ ㄧㄝˇ ㄏㄣˇ ㄧㄡˇ ㄐㄧㄥ ㄕㄣˊ",e:"I’m fitter now, and I still have energy after a whole day of classes.",v:"Giờ thể lực tốt hơn, học cả ngày vẫn còn tỉnh táo."},
+{h:"你要不要一起來？不要再滑手機了啦！",p:"Nǐ yào bú yào yìqǐ lái? Bú yào zài huá shǒujī le la!",y:"nǐ yào bú yào yì qǐ lái bú yào zài huá shǒu jī le la",z:"ㄋㄧˇ ㄧㄠˋ ㄅㄨˊ ㄧㄠˋ ㄧˋ ㄑㄧˇ ㄌㄞˊ ㄅㄨˊ ㄧㄠˋ ㄗㄞˋ ㄏㄨㄚˊ ㄕㄡˇ ㄐㄧ ㄌㄜ˙ ㄌㄚ˙",e:"Want to join? Stop scrolling on your phone already!",v:"Bạn đi chung không? Đừng lướt điện thoại nữa mà!"}]},
+9:{tip:"聊半天",te:"“Chat for ages”. 半天 literally means half a day, but here it’s just “a long time”.",tv:"“Tám cả buổi”. 半天 ở đây chỉ là “rất lâu”.",s:[
+{h:"春假的時候我去了高雄，那個城市好漂亮！",p:"Chūnjià de shíhòu wǒ qù le Gāoxióng, nàge chéngshì hǎo piàoliàng!",y:"chūn jià de shí hòu wǒ qù le gāo xióng nà ge chéng shì hǎo piào liàng",z:"ㄔㄨㄣ ㄐㄧㄚˋ ㄉㄜ˙ ㄕˊ ㄏㄡˋ ㄨㄛˇ ㄑㄩˋ ㄌㄜ˙ ㄍㄠ ㄒㄩㄥˊ ㄋㄚˋ ㄍㄜ˙ ㄔㄥˊ ㄕˋ ㄏㄠˇ ㄆㄧㄠˋ ㄌㄧㄤˋ",e:"I went to Kaohsiung over spring break. That city is so beautiful!",v:"Kỳ nghỉ xuân mình đi Cao Hùng, thành phố đó đẹp quá!"},
+{h:"馬路很寬，也沒有台北那麼擠，感覺很輕鬆。",p:"Mǎlù hěn kuān, yě méi yǒu Táiběi nàme jǐ, gǎnjué hěn qīngsōng.",y:"mǎ lù hěn kuān yě méi yǒu tái běi nà me jǐ gǎn jué hěn qīng sōng",z:"ㄇㄚˇ ㄌㄨˋ ㄏㄣˇ ㄎㄨㄢ ㄧㄝˇ ㄇㄟˊ ㄧㄡˇ ㄊㄞˊ ㄅㄟˇ ㄋㄚˋ ㄇㄜ˙ ㄐㄧˇ ㄍㄢˇ ㄐㄩㄝˊ ㄏㄣˇ ㄑㄧㄥ ㄙㄨㄥ",e:"The streets are wide and it’s not as crowded as Taipei. It feels so relaxed.",v:"Đường rộng, không chen chúc như Đài Bắc, cảm giác thoải mái lắm."},
+{h:"南部人超熱情的，問個路都可以聊半天。",p:"Nánbù rén chāo rèqíng de, wèn ge lù dōu kěyǐ liáo bàntiān.",y:"nán bù rén chāo rè qíng de wèn ge lù dōu kě yǐ liáo bàn tiān",z:"ㄋㄢˊ ㄅㄨˋ ㄖㄣˊ ㄔㄠ ㄖㄜˋ ㄑㄧㄥˊ ㄉㄜ˙ ㄨㄣˋ ㄍㄜ˙ ㄌㄨˋ ㄉㄡ ㄎㄜˇ ㄧˇ ㄌㄧㄠˊ ㄅㄢˋ ㄊㄧㄢ",e:"People in the south are super friendly. Even asking for directions can turn into a long chat.",v:"Người miền Nam siêu nhiệt tình, hỏi đường thôi cũng tám được cả buổi."},
+{h:"我們看了很多老房子，每間廟都很有特色。",p:"Wǒmen kàn le hěn duō lǎo fángzi, měi jiān miào dōu hěn yǒu tèsè.",y:"wǒ men kàn le hěn duō lǎo fáng zi měi jiān miào dōu hěn yǒu tè sè",z:"ㄨㄛˇ ㄇㄣ˙ ㄎㄢˋ ㄌㄜ˙ ㄏㄣˇ ㄉㄨㄛ ㄌㄠˇ ㄈㄤˊ ㄗ˙ ㄇㄟˇ ㄐㄧㄢ ㄇㄧㄠˋ ㄉㄡ ㄏㄣˇ ㄧㄡˇ ㄊㄜˋ ㄙㄜˋ",e:"We saw lots of old houses, and every temple had its own character.",v:"Tụi mình xem nhiều nhà cổ, ngôi miếu nào cũng có nét riêng."},
+{h:"那邊的魚很新鮮，加一點檸檬，味道好極了。",p:"Nàbiān de yú hěn xīnxiān, jiā yìdiǎn níngméng, wèidào hǎo jíle.",y:"nà biān de yú hěn xīn xiān jiā yì diǎn níng méng wèi dào hǎo jí le",z:"ㄋㄚˋ ㄅㄧㄢ ㄉㄜ˙ ㄩˊ ㄏㄣˇ ㄒㄧㄣ ㄒㄧㄢ ㄐㄧㄚ ㄧˋ ㄉㄧㄢˇ ㄋㄧㄥˊ ㄇㄥˊ ㄨㄟˋ ㄉㄠˋ ㄏㄠˇ ㄐㄧˊ ㄌㄜ˙",e:"The fish there is really fresh. Add a little lemon and it tastes fantastic.",v:"Cá ở đó tươi lắm, thêm chút chanh thì ngon tuyệt."},
+{h:"比起來，台北比較現代，但是氣氛很不同。",p:"Bǐ qǐlái, Táiběi bǐjiào xiàndài, dànshì qìfēn hěn bùtóng.",y:"bǐ qǐ lái tái běi bǐ jiào xiàn dài dàn shì qì fēn hěn bù tóng",z:"ㄅㄧˇ ㄑㄧˇ ㄌㄞˊ ㄊㄞˊ ㄅㄟˇ ㄅㄧˇ ㄐㄧㄠˋ ㄒㄧㄢˋ ㄉㄞˋ ㄉㄢˋ ㄕˋ ㄑㄧˋ ㄈㄣ ㄏㄣˇ ㄅㄨˋ ㄊㄨㄥˊ",e:"Taipei is more modern in comparison, but the vibe is very different.",v:"So ra thì Đài Bắc hiện đại hơn, nhưng không khí khác hẳn."},
+{h:"說真的，我越來越想搬去南部了！",p:"Shuō zhēn de, wǒ yuèláiyuè xiǎng bān qù nánbù le!",y:"shuō zhēn de wǒ yuè lái yuè xiǎng bān qù nán bù le",z:"ㄕㄨㄛ ㄓㄣ ㄉㄜ˙ ㄨㄛˇ ㄩㄝˋ ㄌㄞˊ ㄩㄝˋ ㄒㄧㄤˇ ㄅㄢ ㄑㄩˋ ㄋㄢˊ ㄅㄨˋ ㄌㄜ˙",e:"Honestly, I want to move down south more and more!",v:"Nói thật, mình càng ngày càng muốn dọn xuống miền Nam!"}]},
+10:{tip:"破光光",te:"“All broken, every last one”. Doubling 光 (used up) is cute and casual: 吃光光, 花光光.",tv:"“Vỡ sạch sành sanh”. Lặp 光 nghe dễ thương: 吃光光, 花光光.",s:[
+{h:"這個星期天來我家包餃子吧，人多比較好玩！",p:"Zhège xīngqítiān lái wǒ jiā bāo jiǎozi ba, rén duō bǐjiào hǎowán!",y:"zhè ge xīng qí tiān lái wǒ jiā bāo jiǎo zi ba rén duō bǐ jiào hǎo wán",z:"ㄓㄜˋ ㄍㄜ˙ ㄒㄧㄥ ㄑㄧˊ ㄊㄧㄢ ㄌㄞˊ ㄨㄛˇ ㄐㄧㄚ ㄅㄠ ㄐㄧㄠˇ ㄗ˙ ㄅㄚ˙ ㄖㄣˊ ㄉㄨㄛ ㄅㄧˇ ㄐㄧㄠˋ ㄏㄠˇ ㄨㄢˊ",e:"Come make dumplings at my place this Sunday. The more the merrier!",v:"Chủ nhật này qua nhà mình gói sủi cảo đi, đông người mới vui!"},
+{h:"進門的時候記得脫鞋喔。",p:"Jìnmén de shíhòu jìde tuō xié ō.",y:"jìn mén de shí hòu jì de tuō xié ō",z:"ㄐㄧㄣˋ ㄇㄣˊ ㄉㄜ˙ ㄕˊ ㄏㄡˋ ㄐㄧˋ ㄉㄜ˙ ㄊㄨㄛ ㄒㄧㄝˊ ㄛ",e:"Remember to take off your shoes when you come in.",v:"Vào nhà nhớ cởi giày nha."},
+{h:"材料跟餡兒我都會先準備好，你們人來就好。",p:"Cáiliào gēn xiànr wǒ dōu huì xiān zhǔnbèi hǎo, nǐmen rén lái jiù hǎo.",y:"cái liào gēn xiàn r wǒ dōu huì xiān zhǔn bèi hǎo nǐ men rén lái jiù hǎo",z:"ㄘㄞˊ ㄌㄧㄠˋ ㄍㄣ ㄒㄧㄢˋ ㄦ ㄨㄛˇ ㄉㄡ ㄏㄨㄟˋ ㄒㄧㄢ ㄓㄨㄣˇ ㄅㄟˋ ㄏㄠˇ ㄋㄧˇ ㄇㄣ˙ ㄖㄣˊ ㄌㄞˊ ㄐㄧㄡˋ ㄏㄠˇ",e:"I’ll have the ingredients and filling ready. Just bring yourselves.",v:"Nguyên liệu với nhân mình chuẩn bị sẵn hết, mọi người tới là được."},
+{h:"我第一次包的時候包得超醜，一煮就破光光。",p:"Wǒ dì yí cì bāo de shíhòu bāo de chāo chǒu, yì zhǔ jiù pò guāngguāng.",y:"wǒ dì yí cì bāo de shí hòu bāo de chāo chǒu yì zhǔ jiù pò guāng guāng",z:"ㄨㄛˇ ㄉㄧˋ ㄧˊ ㄘˋ ㄅㄠ ㄉㄜ˙ ㄕˊ ㄏㄡˋ ㄅㄠ ㄉㄜ˙ ㄔㄠ ㄔㄡˇ ㄧˋ ㄓㄨˇ ㄐㄧㄡˋ ㄆㄛˋ ㄍㄨㄤ ㄍㄨㄤ",e:"My first ones were so ugly, and every one of them broke as soon as I boiled them.",v:"Lần đầu mình gói xấu hoắc, vừa luộc là vỡ sạch."},
+{h:"韓國同學會帶泡菜來，他做的真的有夠好吃。",p:"Hánguó tóngxué huì dài pàocài lái, tā zuò de zhēn de yǒu gòu hǎochī.",y:"hán guó tóng xué huì dài pào cài lái tā zuò de zhēn de yǒu gòu hǎo chī",z:"ㄏㄢˊ ㄍㄨㄛˊ ㄊㄨㄥˊ ㄒㄩㄝˊ ㄏㄨㄟˋ ㄉㄞˋ ㄆㄠˋ ㄘㄞˋ ㄌㄞˊ ㄊㄚ ㄗㄨㄛˋ ㄉㄜ˙ ㄓㄣ ㄉㄜ˙ ㄧㄡˇ ㄍㄡˋ ㄏㄠˇ ㄔ",e:"Our Korean classmate is bringing kimchi. His is seriously good.",v:"Bạn Hàn Quốc sẽ mang kim chi tới, bạn ấy làm ngon dữ luôn."},
+{h:"越南同學要教我們做春捲，聽說做起來不難。",p:"Yuènán tóngxué yào jiāo wǒmen zuò chūnjuǎn, tīngshuō zuò qǐlái bù nán.",y:"yuè nán tóng xué yào jiāo wǒ men zuò chūn juǎn tīng shuō zuò qǐ lái bù nán",z:"ㄩㄝˋ ㄋㄢˊ ㄊㄨㄥˊ ㄒㄩㄝˊ ㄧㄠˋ ㄐㄧㄠ ㄨㄛˇ ㄇㄣ˙ ㄗㄨㄛˋ ㄔㄨㄣ ㄐㄩㄢˇ ㄊㄧㄥ ㄕㄨㄛ ㄗㄨㄛˋ ㄑㄧˇ ㄌㄞˊ ㄅㄨˋ ㄋㄢˊ",e:"Our Vietnamese classmate will teach us to make spring rolls. I hear it’s not hard.",v:"Bạn Việt Nam sẽ dạy tụi mình làm chả giò, nghe nói làm cũng không khó."},
+{h:"還有酸辣湯，一定讓你們吃飽再回家！",p:"Hái yǒu suānlà tāng, yídìng ràng nǐmen chībǎo zài huíjiā!",y:"hái yǒu suān là tāng yí dìng ràng nǐ men chī bǎo zài huí jiā",z:"ㄏㄞˊ ㄧㄡˇ ㄙㄨㄢ ㄌㄚˋ ㄊㄤ ㄧˊ ㄉㄧㄥˋ ㄖㄤˋ ㄋㄧˇ ㄇㄣ˙ ㄔ ㄅㄠˇ ㄗㄞˋ ㄏㄨㄟˊ ㄐㄧㄚ",e:"There’s hot and sour soup too. Nobody’s going home hungry!",v:"Còn có canh chua cay nữa, đảm bảo mọi người ăn no rồi mới về!"}]},
+11:{tip:"超爽的",te:"“It felt awesome!” Very casual slang, for friends only, never for teachers or your boss.",tv:"“Sướng quá trời!”. Tiếng lóng, chỉ nói với bạn bè, không nói với thầy cô hay sếp.",s:[
+{h:"這個假期我跟朋友去墾丁玩了三天，超爽的！",p:"Zhège jiàqí wǒ gēn péngyǒu qù Kěndīng wán le sān tiān, chāo shuǎng de!",y:"zhè ge jià qí wǒ gēn péng yǒu qù kěn dīng wán le sān tiān chāo shuǎng de",z:"ㄓㄜˋ ㄍㄜ˙ ㄐㄧㄚˋ ㄑㄧˊ ㄨㄛˇ ㄍㄣ ㄆㄥˊ ㄧㄡˇ ㄑㄩˋ ㄎㄣˇ ㄉㄧㄥ ㄨㄢˊ ㄌㄜ˙ ㄙㄢ ㄊㄧㄢ ㄔㄠ ㄕㄨㄤˇ ㄉㄜ˙",e:"I spent three days in Kenting with friends this holiday. It was awesome!",v:"Kỳ nghỉ này mình đi Khẩn Đinh ba ngày với bạn, sướng quá trời!"},
+{h:"我們住的民宿就在沙灘旁邊，風景比照片還漂亮。",p:"Wǒmen zhù de mínsù jiù zài shātān pángbiān, fēngjǐng bǐ zhàopiàn hái piàoliàng.",y:"wǒ men zhù de mín sù jiù zài shā tān páng biān fēng jǐng bǐ zhào piàn hái piào liàng",z:"ㄨㄛˇ ㄇㄣ˙ ㄓㄨˋ ㄉㄜ˙ ㄇㄧㄣˊ ㄙㄨˋ ㄐㄧㄡˋ ㄗㄞˋ ㄕㄚ ㄊㄢ ㄆㄤˊ ㄅㄧㄢ ㄈㄥ ㄐㄧㄥˇ ㄅㄧˇ ㄓㄠˋ ㄆㄧㄢˋ ㄏㄞˊ ㄆㄧㄠˋ ㄌㄧㄤˋ",e:"Our B&B was right by the beach, and the view was even prettier than the photos.",v:"Homestay tụi mình ở ngay cạnh bãi biển, cảnh còn đẹp hơn ảnh."},
+{h:"白天躺著曬太陽，黃昏去街上喝啤酒，好浪漫喔。",p:"Báitiān tǎng zhe shài tàiyáng, huánghūn qù jiēshàng hē píjiǔ, hǎo làngmàn ō.",y:"bái tiān tǎng zhe shài tài yáng huáng hūn qù jiē shàng hē pí jiǔ hǎo làng màn ō",z:"ㄅㄞˊ ㄊㄧㄢ ㄊㄤˇ ㄓㄜ˙ ㄕㄞˋ ㄊㄞˋ ㄧㄤˊ ㄏㄨㄤˊ ㄏㄨㄣ ㄑㄩˋ ㄐㄧㄝ ㄕㄤˋ ㄏㄜ ㄆㄧˊ ㄐㄧㄡˇ ㄏㄠˇ ㄌㄤˋ ㄇㄢˋ ㄛ",e:"We lay in the sun all day and had beers on the main street at dusk. So romantic.",v:"Ban ngày nằm phơi nắng, hoàng hôn ra phố uống bia, lãng mạn ghê."},
+{h:"後來我的錢包不見了，我還以為被偷了。",p:"Hòulái wǒ de qiánbāo bú jiàn le, wǒ hái yǐwéi bèi tōu le.",y:"hòu lái wǒ de qián bāo bú jiàn le wǒ hái yǐ wéi bèi tōu le",z:"ㄏㄡˋ ㄌㄞˊ ㄨㄛˇ ㄉㄜ˙ ㄑㄧㄢˊ ㄅㄠ ㄅㄨˊ ㄐㄧㄢˋ ㄌㄜ˙ ㄨㄛˇ ㄏㄞˊ ㄧˇ ㄨㄟˊ ㄅㄟˋ ㄊㄡ ㄌㄜ˙",e:"Then my wallet went missing, and I thought it had been stolen.",v:"Sau đó ví mình biến mất, mình cứ tưởng bị trộm."},
+{h:"結果是我忘在民宿，老闆還打電話給我，運氣真好！",p:"Jiéguǒ shì wǒ wàng zài mínsù, lǎobǎn hái dǎ diànhuà gěi wǒ, yùnqì zhēn hǎo!",y:"jié guǒ shì wǒ wàng zài mín sù lǎo bǎn hái dǎ diàn huà gěi wǒ yùn qì zhēn hǎo",z:"ㄐㄧㄝˊ ㄍㄨㄛˇ ㄕˋ ㄨㄛˇ ㄨㄤˋ ㄗㄞˋ ㄇㄧㄣˊ ㄙㄨˋ ㄌㄠˇ ㄅㄢˇ ㄏㄞˊ ㄉㄚˇ ㄉㄧㄢˋ ㄏㄨㄚˋ ㄍㄟˇ ㄨㄛˇ ㄩㄣˋ ㄑㄧˋ ㄓㄣ ㄏㄠˇ",e:"It turned out I’d left it at the B&B, and the owner even called me. So lucky!",v:"Ai dè mình để quên ở homestay, chủ còn gọi điện cho mình, hên thật!"},
+{h:"這一趟真的很值得，我已經愛上台灣了。",p:"Zhè yí tàng zhēn de hěn zhíde, wǒ yǐjīng àishàng Táiwān le.",y:"zhè yí tàng zhēn de hěn zhí de wǒ yǐ jīng ài shàng tái wān le",z:"ㄓㄜˋ ㄧˊ ㄊㄤˋ ㄓㄣ ㄉㄜ˙ ㄏㄣˇ ㄓˊ ㄉㄜ˙ ㄨㄛˇ ㄧˇ ㄐㄧㄥ ㄞˋ ㄕㄤˋ ㄊㄞˊ ㄨㄢ ㄌㄜ˙",e:"The trip was totally worth it. I’ve fallen in love with Taiwan.",v:"Chuyến này đáng thật sự, mình yêu Đài Loan mất rồi."},
+{h:"下次想去日月潭，順便泡溫泉，你有什麼建議嗎？",p:"Xiàcì xiǎng qù Rìyuè Tán, shùnbiàn pào wēnquán, nǐ yǒu shénme jiànyì ma?",y:"xià cì xiǎng qù rì yuè tán shùn biàn pào wēn quán nǐ yǒu shén me jiàn yì ma",z:"ㄒㄧㄚˋ ㄘˋ ㄒㄧㄤˇ ㄑㄩˋ ㄖˋ ㄩㄝˋ ㄊㄢˊ ㄕㄨㄣˋ ㄅㄧㄢˋ ㄆㄠˋ ㄨㄣ ㄑㄩㄢˊ ㄋㄧˇ ㄧㄡˇ ㄕㄣˊ ㄇㄜ˙ ㄐㄧㄢˋ ㄧˋ ㄇㄚ˙",e:"Next time I want to go to Sun Moon Lake and visit a hot spring while I’m at it. Any suggestions?",v:"Lần sau mình muốn đi hồ Nhật Nguyệt, tiện thể ngâm suối nước nóng, bạn có gợi ý gì không?"}]},
+12:{tip:"半糖少冰",te:"“Half sugar, less ice”. The bubble tea order you’ll use every day in Taiwan.",tv:"“Nửa đường, ít đá”. Câu gọi trà sữa dùng mỗi ngày ở Đài Loan.",s:[
+{h:"我最近變胖了，都是因為太常吃速食。",p:"Wǒ zuìjìn biàn pàng le, dōu shì yīnwèi tài cháng chī sùshí.",y:"wǒ zuì jìn biàn pàng le dōu shì yīn wèi tài cháng chī sù shí",z:"ㄨㄛˇ ㄗㄨㄟˋ ㄐㄧㄣˋ ㄅㄧㄢˋ ㄆㄤˋ ㄌㄜ˙ ㄉㄡ ㄕˋ ㄧㄣ ㄨㄟˋ ㄊㄞˋ ㄔㄤˊ ㄔ ㄙㄨˋ ㄕˊ",e:"I’ve put on weight lately, all because I eat fast food too often.",v:"Dạo này mình mập lên, tại ăn đồ ăn nhanh nhiều quá."},
+{h:"漢堡、薯條什麼的，真的很難不吃啊。",p:"Hànbǎo, shǔtiáo shénmede, zhēn de hěn nán bù chī a.",y:"hàn bǎo shǔ tiáo shén me de zhēn de hěn nán bù chī a",z:"ㄏㄢˋ ㄅㄠˇ ㄕㄨˇ ㄊㄧㄠˊ ㄕㄣˊ ㄇㄜ˙ ㄉㄜ˙ ㄓㄣ ㄉㄜ˙ ㄏㄣˇ ㄋㄢˊ ㄅㄨˋ ㄔ ㄚ˙",e:"Burgers, fries, all that stuff, it’s just so hard to say no.",v:"Hamburger, khoai tây chiên các kiểu, khó mà nhịn được."},
+{h:"室友看不下去，就叫我跟她一起吃素。",p:"Shìyǒu kàn bú xiàqù, jiù jiào wǒ gēn tā yìqǐ chīsù.",y:"shì yǒu kàn bú xià qù jiù jiào wǒ gēn tā yì qǐ chī sù",z:"ㄕˋ ㄧㄡˇ ㄎㄢˋ ㄅㄨˊ ㄒㄧㄚˋ ㄑㄩˋ ㄐㄧㄡˋ ㄐㄧㄠˋ ㄨㄛˇ ㄍㄣ ㄊㄚ ㄧˋ ㄑㄧˇ ㄔ ㄙㄨˋ",e:"My roommate couldn’t stand watching it any more and told me to go vegetarian with her.",v:"Bạn cùng phòng nhìn không nổi nữa, kêu mình ăn chay chung."},
+{h:"我以為素菜都很無聊，沒想到還蠻好吃的。",p:"Wǒ yǐwéi sùcài dōu hěn wúliáo, méi xiǎngdào hái mán hǎochī de.",y:"wǒ yǐ wéi sù cài dōu hěn wú liáo méi xiǎng dào hái mán hǎo chī de",z:"ㄨㄛˇ ㄧˇ ㄨㄟˊ ㄙㄨˋ ㄘㄞˋ ㄉㄡ ㄏㄣˇ ㄨˊ ㄌㄧㄠˊ ㄇㄟˊ ㄒㄧㄤˇ ㄉㄠˋ ㄏㄞˊ ㄇㄢˊ ㄏㄠˇ ㄔ ㄉㄜ˙",e:"I thought vegetarian food was boring, but it’s surprisingly tasty.",v:"Mình cứ nghĩ món chay chán lắm, ai ngờ cũng khá ngon."},
+{h:"她說外面的菜太油膩、太鹹，蒸的比較健康。",p:"Tā shuō wàimiàn de cài tài yóunì, tài xián, zhēng de bǐjiào jiànkāng.",y:"tā shuō wài miàn de cài tài yóu nì tài xián zhēng de bǐ jiào jiàn kāng",z:"ㄊㄚ ㄕㄨㄛ ㄨㄞˋ ㄇㄧㄢˋ ㄉㄜ˙ ㄘㄞˋ ㄊㄞˋ ㄧㄡˊ ㄋㄧˋ ㄊㄞˋ ㄒㄧㄢˊ ㄓㄥ ㄉㄜ˙ ㄅㄧˇ ㄐㄧㄠˋ ㄐㄧㄢˋ ㄎㄤ",e:"She says restaurant food is too greasy and salty, and steamed food is healthier.",v:"Bạn ấy nói đồ ăn ngoài dầu mỡ với mặn quá, đồ hấp tốt cho sức khỏe hơn."},
+{h:"好啦，我會努力，可是不能不喝珍珠奶茶！",p:"Hǎo la, wǒ huì nǔlì, kěshì bù néng bù hē zhēnzhū nǎichá!",y:"hǎo la wǒ huì nǔ lì kě shì bù néng bù hē zhēn zhū nǎi chá",z:"ㄏㄠˇ ㄌㄚ˙ ㄨㄛˇ ㄏㄨㄟˋ ㄋㄨˇ ㄌㄧˋ ㄎㄜˇ ㄕˋ ㄅㄨˋ ㄋㄥˊ ㄅㄨˋ ㄏㄜ ㄓㄣ ㄓㄨ ㄋㄞˇ ㄔㄚˊ",e:"Fine, I’ll try, but I can’t give up bubble tea!",v:"Rồi rồi, mình sẽ cố, nhưng không thể không uống trà sữa trân châu!"},
+{h:"那我喝半糖少冰，這樣總可以了吧？",p:"Nà wǒ hē bàn táng shǎo bīng, zhèyàng zǒng kěyǐ le ba?",y:"nà wǒ hē bàn táng shǎo bīng zhè yàng zǒng kě yǐ le ba",z:"ㄋㄚˋ ㄨㄛˇ ㄏㄜ ㄅㄢˋ ㄊㄤˊ ㄕㄠˇ ㄅㄧㄥ ㄓㄜˋ ㄧㄤˋ ㄗㄨㄥˇ ㄎㄜˇ ㄧˇ ㄌㄜ˙ ㄅㄚ˙",e:"I’ll get half sugar and less ice, then. That’s OK, right?",v:"Vậy mình uống nửa đường ít đá, vậy được rồi chứ?"}]},
+13:{tip:"完了完了",te:"“Oh no, I’m doomed!” What everyone says when something goes wrong.",tv:"“Chết rồi chết rồi!”. Ai cũng kêu vậy khi gặp chuyện.",s:[
+{h:"完了完了，我的手機掉了！",p:"Wán le wán le, wǒ de shǒujī diào le!",y:"wán le wán le wǒ de shǒu jī diào le",z:"ㄨㄢˊ ㄌㄜ˙ ㄨㄢˊ ㄌㄜ˙ ㄨㄛˇ ㄉㄜ˙ ㄕㄡˇ ㄐㄧ ㄉㄧㄠˋ ㄌㄜ˙",e:"Oh no, oh no, I’ve lost my phone!",v:"Chết rồi chết rồi, mình làm mất điện thoại rồi!"},
+{h:"我剛剛還在健身房傳簡訊，怎麼一出來就不見了？",p:"Wǒ gānggāng hái zài jiànshēnfáng chuán jiǎnxùn, zěnme yì chūlái jiù bú jiàn le?",y:"wǒ gāng gāng hái zài jiàn shēn fáng chuán jiǎn xùn zěn me yì chū lái jiù bú jiàn le",z:"ㄨㄛˇ ㄍㄤ ㄍㄤ ㄏㄞˊ ㄗㄞˋ ㄐㄧㄢˋ ㄕㄣ ㄈㄤˊ ㄔㄨㄢˊ ㄐㄧㄢˇ ㄒㄩㄣˋ ㄗㄣˇ ㄇㄜ˙ ㄧˋ ㄔㄨ ㄌㄞˊ ㄐㄧㄡˋ ㄅㄨˊ ㄐㄧㄢˋ ㄌㄜ˙",e:"I was just texting at the gym. How did it vanish the moment I walked out?",v:"Mới nãy còn nhắn tin ở phòng gym, sao vừa ra đã mất tiêu?"},
+{h:"朋友叫我不要急，先打電話過去看看。",p:"Péngyǒu jiào wǒ bú yào jí, xiān dǎ diànhuà guòqù kànkàn.",y:"péng yǒu jiào wǒ bú yào jí xiān dǎ diàn huà guò qù kàn kàn",z:"ㄆㄥˊ ㄧㄡˇ ㄐㄧㄠˋ ㄨㄛˇ ㄅㄨˊ ㄧㄠˋ ㄐㄧˊ ㄒㄧㄢ ㄉㄚˇ ㄉㄧㄢˋ ㄏㄨㄚˋ ㄍㄨㄛˋ ㄑㄩˋ ㄎㄢˋ ㄎㄢˋ",e:"My friend told me not to panic and to try calling it first.",v:"Bạn mình kêu đừng cuống, gọi thử vào máy trước xem sao."},
+{h:"接電話的是一個阿姨，她說在捷運站撿到的。",p:"Jiē diànhuà de shì yí ge āyí, tā shuō zài jiéyùn zhàn jiǎndào de.",y:"jiē diàn huà de shì yí ge ā yí tā shuō zài jié yùn zhàn jiǎn dào de",z:"ㄐㄧㄝ ㄉㄧㄢˋ ㄏㄨㄚˋ ㄉㄜ˙ ㄕˋ ㄧˊ ㄍㄜ˙ ㄚ ㄧˊ ㄊㄚ ㄕㄨㄛ ㄗㄞˋ ㄐㄧㄝˊ ㄩㄣˋ ㄓㄢˋ ㄐㄧㄢˇ ㄉㄠˋ ㄉㄜ˙",e:"A lady answered and said she’d found it at the MRT station.",v:"Người nghe máy là một cô, cô nói nhặt được ở trạm MRT."},
+{h:"我真的很糊塗，每次都低頭看手機，什麼都沒注意。",p:"Wǒ zhēn de hěn hútú, měi cì dōu dītóu kàn shǒujī, shénme dōu méi zhùyì.",y:"wǒ zhēn de hěn hú tú měi cì dōu dī tóu kàn shǒu jī shén me dōu méi zhù yì",z:"ㄨㄛˇ ㄓㄣ ㄉㄜ˙ ㄏㄣˇ ㄏㄨˊ ㄊㄨˊ ㄇㄟˇ ㄘˋ ㄉㄡ ㄉㄧ ㄊㄡˊ ㄎㄢˋ ㄕㄡˇ ㄐㄧ ㄕㄣˊ ㄇㄜ˙ ㄉㄡ ㄇㄟˊ ㄓㄨˋ ㄧˋ",e:"I’m so scatterbrained. I’m always looking down at my phone and never notice anything.",v:"Mình lơ ngơ thật, lúc nào cũng cúi đầu nhìn điện thoại, chẳng để ý gì."},
+{h:"不過沒有網路的那半天，感覺世界都安靜了。",p:"Búguò méi yǒu wǎnglù de nà bàntiān, gǎnjué shìjiè dōu ānjìng le.",y:"bú guò méi yǒu wǎng lù de nà bàn tiān gǎn jué shì jiè dōu ān jìng le",z:"ㄅㄨˊ ㄍㄨㄛˋ ㄇㄟˊ ㄧㄡˇ ㄨㄤˇ ㄌㄨˋ ㄉㄜ˙ ㄋㄚˋ ㄅㄢˋ ㄊㄧㄢ ㄍㄢˇ ㄐㄩㄝˊ ㄕˋ ㄐㄧㄝˋ ㄉㄡ ㄢ ㄐㄧㄥˋ ㄌㄜ˙",e:"But for those few hours without the internet, the whole world felt quiet.",v:"Nhưng nửa ngày không có mạng đó, cảm giác cả thế giới yên tĩnh hẳn."},
+{h:"也許我們應該多跟朋友面對面聊天，你說對不對？",p:"Yěxǔ wǒmen yīnggāi duō gēn péngyǒu miàn duì miàn liáotiān, nǐ shuō duì bú duì?",y:"yě xǔ wǒ men yīng gāi duō gēn péng yǒu miàn duì miàn liáo tiān nǐ shuō duì bú duì",z:"ㄧㄝˇ ㄒㄩˇ ㄨㄛˇ ㄇㄣ˙ ㄧㄥ ㄍㄞ ㄉㄨㄛ ㄍㄣ ㄆㄥˊ ㄧㄡˇ ㄇㄧㄢˋ ㄉㄨㄟˋ ㄇㄧㄢˋ ㄌㄧㄠˊ ㄊㄧㄢ ㄋㄧˇ ㄕㄨㄛ ㄉㄨㄟˋ ㄅㄨˊ ㄉㄨㄟˋ",e:"Maybe we should talk to our friends face-to-face more often, don’t you think?",v:"Có lẽ tụi mình nên trò chuyện trực tiếp với bạn bè nhiều hơn, bạn thấy đúng không?"}]},
+14:{tip:"船到橋頭自然直",te:"A proverb: “When the boat reaches the bridge, it straightens itself.” Things will work out.",tv:"Tục ngữ: “Thuyền đến đầu cầu tự nhiên thẳng”, tức là rồi mọi chuyện sẽ ổn.",s:[
+{h:"我快要畢業了，可是還不知道將來要做什麼。",p:"Wǒ kuài yào bìyè le, kěshì hái bù zhīdào jiānglái yào zuò shénme.",y:"wǒ kuài yào bì yè le kě shì hái bù zhī dào jiāng lái yào zuò shén me",z:"ㄨㄛˇ ㄎㄨㄞˋ ㄧㄠˋ ㄅㄧˋ ㄧㄝˋ ㄌㄜ˙ ㄎㄜˇ ㄕˋ ㄏㄞˊ ㄅㄨˋ ㄓ ㄉㄠˋ ㄐㄧㄤ ㄌㄞˊ ㄧㄠˋ ㄗㄨㄛˋ ㄕㄣˊ ㄇㄜ˙",e:"I’m about to graduate, but I still don’t know what I want to do.",v:"Mình sắp tốt nghiệp rồi mà vẫn chưa biết tương lai làm gì."},
+{h:"我念的是國際關係，本來想當翻譯，後來覺得外交也不錯。",p:"Wǒ niàn de shì guójì guānxì, běnlái xiǎng dāng fānyì, hòulái juéde wàijiāo yě búcuò.",y:"wǒ niàn de shì guó jì guān xì běn lái xiǎng dāng fān yì hòu lái jué de wài jiāo yě bú cuò",z:"ㄨㄛˇ ㄋㄧㄢˋ ㄉㄜ˙ ㄕˋ ㄍㄨㄛˊ ㄐㄧˋ ㄍㄨㄢ ㄒㄧˋ ㄅㄣˇ ㄌㄞˊ ㄒㄧㄤˇ ㄉㄤ ㄈㄢ ㄧˋ ㄏㄡˋ ㄌㄞˊ ㄐㄩㄝˊ ㄉㄜ˙ ㄨㄞˋ ㄐㄧㄠ ㄧㄝˇ ㄅㄨˊ ㄘㄨㄛˋ",e:"I study international relations. I wanted to be a translator at first, then I thought diplomacy sounds good too.",v:"Mình học quan hệ quốc tế, lúc đầu muốn làm phiên dịch, sau thấy ngoại giao cũng hay."},
+{h:"同學有的要念研究所，有的已經找到工作了，壓力超大。",p:"Tóngxué yǒu de yào niàn yánjiùsuǒ, yǒu de yǐjīng zhǎodào gōngzuò le, yālì chāo dà.",y:"tóng xué yǒu de yào niàn yán jiù suǒ yǒu de yǐ jīng zhǎo dào gōng zuò le yā lì chāo dà",z:"ㄊㄨㄥˊ ㄒㄩㄝˊ ㄧㄡˇ ㄉㄜ˙ ㄧㄠˋ ㄋㄧㄢˋ ㄧㄢˊ ㄐㄧㄡˋ ㄙㄨㄛˇ ㄧㄡˇ ㄉㄜ˙ ㄧˇ ㄐㄧㄥ ㄓㄠˇ ㄉㄠˋ ㄍㄨㄥ ㄗㄨㄛˋ ㄌㄜ˙ ㄧㄚ ㄌㄧˋ ㄔㄠ ㄉㄚˋ",e:"Some classmates are going to grad school and some already have jobs. The pressure is huge.",v:"Bạn học người thì học cao học, người đã có việc rồi, áp lực kinh khủng."},
+{h:"我的想法是先去公司上班，充實自己的能力。",p:"Wǒ de xiǎngfǎ shì xiān qù gōngsī shàngbān, chōngshí zìjǐ de nénglì.",y:"wǒ de xiǎng fǎ shì xiān qù gōng sī shàng bān chōng shí zì jǐ de néng lì",z:"ㄨㄛˇ ㄉㄜ˙ ㄒㄧㄤˇ ㄈㄚˇ ㄕˋ ㄒㄧㄢ ㄑㄩˋ ㄍㄨㄥ ㄙ ㄕㄤˋ ㄅㄢ ㄔㄨㄥ ㄕˊ ㄗˋ ㄐㄧˇ ㄉㄜ˙ ㄋㄥˊ ㄌㄧˋ",e:"My idea is to work at a company first and build up my skills.",v:"Mình nghĩ là đi làm công ty trước, trau dồi năng lực bản thân."},
+{h:"教授說中文好對找工作很有幫助，叫我繼續加油。",p:"Jiàoshòu shuō Zhōngwén hǎo duì zhǎo gōngzuò hěn yǒu bāngzhù, jiào wǒ jìxù jiāyóu.",y:"jiào shòu shuō zhōng wén hǎo duì zhǎo gōng zuò hěn yǒu bāng zhù jiào wǒ jì xù jiā yóu",z:"ㄐㄧㄠˋ ㄕㄡˋ ㄕㄨㄛ ㄓㄨㄥ ㄨㄣˊ ㄏㄠˇ ㄉㄨㄟˋ ㄓㄠˇ ㄍㄨㄥ ㄗㄨㄛˋ ㄏㄣˇ ㄧㄡˇ ㄅㄤ ㄓㄨˋ ㄐㄧㄠˋ ㄨㄛˇ ㄐㄧˋ ㄒㄩˋ ㄐㄧㄚ ㄧㄡˊ",e:"My professor says good Chinese really helps with finding a job, and told me to keep at it.",v:"Giáo sư nói giỏi tiếng Trung rất có ích khi tìm việc, bảo mình tiếp tục cố gắng."},
+{h:"真的很捨不得大家，畢業以前一定要再聚一聚！",p:"Zhēn de hěn shěbùde dàjiā, bìyè yǐqián yídìng yào zài jù yí jù!",y:"zhēn de hěn shě bù de dà jiā bì yè yǐ qián yí dìng yào zài jù yí jù",z:"ㄓㄣ ㄉㄜ˙ ㄏㄣˇ ㄕㄜˇ ㄅㄨˋ ㄉㄜ˙ ㄉㄚˋ ㄐㄧㄚ ㄅㄧˋ ㄧㄝˋ ㄧˇ ㄑㄧㄢˊ ㄧˊ ㄉㄧㄥˋ ㄧㄠˋ ㄗㄞˋ ㄐㄩˋ ㄧˊ ㄐㄩˋ",e:"I’m really going to miss everyone. We have to get together again before we graduate!",v:"Thật sự không nỡ xa mọi người, trước khi tốt nghiệp nhất định phải tụ tập nữa!"},
+{h:"不要想太多，船到橋頭自然直啦！",p:"Bú yào xiǎng tài duō, chuán dào qiáotóu zìrán zhí la!",y:"bú yào xiǎng tài duō chuán dào qiáo tóu zì rán zhí la",z:"ㄅㄨˊ ㄧㄠˋ ㄒㄧㄤˇ ㄊㄞˋ ㄉㄨㄛ ㄔㄨㄢˊ ㄉㄠˋ ㄑㄧㄠˊ ㄊㄡˊ ㄗˋ ㄖㄢˊ ㄓˊ ㄌㄚ˙",e:"Don’t overthink it, things will work out!",v:"Đừng nghĩ nhiều quá, rồi đâu sẽ vào đó thôi!"}]},
+15:{tip:"恭喜發財，紅包拿來",te:"“Happy New Year, now hand over the red envelope!” A joke everyone says at New Year.",tv:"“Cung hỷ phát tài, lì xì đây nào!”. Câu đùa ai cũng nói dịp Tết.",s:[
+{h:"今年春節我去台灣朋友家過年，熱鬧極了！",p:"Jīnnián Chūnjié wǒ qù Táiwān péngyǒu jiā guò nián, rènào jíle!",y:"jīn nián chūn jié wǒ qù tái wān péng yǒu jiā guò nián rè nào jí le",z:"ㄐㄧㄣ ㄋㄧㄢˊ ㄔㄨㄣ ㄐㄧㄝˊ ㄨㄛˇ ㄑㄩˋ ㄊㄞˊ ㄨㄢ ㄆㄥˊ ㄧㄡˇ ㄐㄧㄚ ㄍㄨㄛˋ ㄋㄧㄢˊ ㄖㄜˋ ㄋㄠˋ ㄐㄧˊ ㄌㄜ˙",e:"I spent Lunar New Year at a Taiwanese friend’s home this year. It was so lively!",v:"Tết năm nay mình ăn Tết ở nhà bạn người Đài, náo nhiệt cực kỳ!"},
+{h:"過年以前要先打掃，還要在門口貼上春聯。",p:"Guò nián yǐqián yào xiān dǎsǎo, hái yào zài ménkǒu tiēshàng chūnlián.",y:"guò nián yǐ qián yào xiān dǎ sǎo hái yào zài mén kǒu tiē shàng chūn lián",z:"ㄍㄨㄛˋ ㄋㄧㄢˊ ㄧˇ ㄑㄧㄢˊ ㄧㄠˋ ㄒㄧㄢ ㄉㄚˇ ㄙㄠˇ ㄏㄞˊ ㄧㄠˋ ㄗㄞˋ ㄇㄣˊ ㄎㄡˇ ㄊㄧㄝ ㄕㄤˋ ㄔㄨㄣ ㄌㄧㄢˊ",e:"Before New Year you have to clean the house and put up spring couplets at the door.",v:"Trước Tết phải quét dọn, còn phải dán câu đối ở cửa."},
+{h:"除夕那天全家一起圍爐，桌上一定要有魚。",p:"Chúxì nà tiān quánjiā yìqǐ wéilú, zhuō shàng yídìng yào yǒu yú.",y:"chú xì nà tiān quán jiā yì qǐ wéi lú zhuō shàng yí dìng yào yǒu yú",z:"ㄔㄨˊ ㄒㄧˋ ㄋㄚˋ ㄊㄧㄢ ㄑㄩㄢˊ ㄐㄧㄚ ㄧˋ ㄑㄧˇ ㄨㄟˊ ㄌㄨˊ ㄓㄨㄛ ㄕㄤˋ ㄧˊ ㄉㄧㄥˋ ㄧㄠˋ ㄧㄡˇ ㄩˊ",e:"On New Year’s Eve the whole family gathers for dinner, and there has to be fish on the table.",v:"Đêm giao thừa cả nhà quây quần ăn cơm, trên bàn nhất định phải có cá."},
+{h:"不過魚不能吃光喔，要留一點，這樣才會年年有餘。",p:"Búguò yú bù néng chīguāng ō, yào liú yìdiǎn, zhèyàng cái huì niánnián yǒuyú.",y:"bú guò yú bù néng chī guāng ō yào liú yì diǎn zhè yàng cái huì nián nián yǒu yú",z:"ㄅㄨˊ ㄍㄨㄛˋ ㄩˊ ㄅㄨˋ ㄋㄥˊ ㄔ ㄍㄨㄤ ㄛ ㄧㄠˋ ㄌㄧㄡˊ ㄧˋ ㄉㄧㄢˇ ㄓㄜˋ ㄧㄤˋ ㄘㄞˊ ㄏㄨㄟˋ ㄋㄧㄢˊ ㄋㄧㄢˊ ㄧㄡˇ ㄩˊ",e:"But you can’t finish the fish. You leave some, so there will be plenty every year.",v:"Nhưng cá không được ăn hết nha, phải chừa lại chút, vậy mới năm nào cũng dư dả."},
+{h:"伯伯還給我壓歲錢，我都是大人了，真不好意思！",p:"Bóbo hái gěi wǒ yāsuìqián, wǒ dōu shì dàrén le, zhēn bù hǎo yìsi!",y:"bó bo hái gěi wǒ yā suì qián wǒ dōu shì dà rén le zhēn bù hǎo yì si",z:"ㄅㄛˊ ㄅㄛ˙ ㄏㄞˊ ㄍㄟˇ ㄨㄛˇ ㄧㄚ ㄙㄨㄟˋ ㄑㄧㄢˊ ㄨㄛˇ ㄉㄡ ㄕˋ ㄉㄚˋ ㄖㄣˊ ㄌㄜ˙ ㄓㄣ ㄅㄨˋ ㄏㄠˇ ㄧˋ ㄙ˙",e:"My friend’s uncle even gave me New Year’s money. I’m an adult already, how embarrassing!",v:"Bác còn lì xì cho mình, mình lớn rồi mà, ngại ghê!"},
+{h:"吃完年夜飯，大家一邊聊天一邊守歲，十二點就放鞭炮。",p:"Chīwán niányèfàn, dàjiā yìbiān liáotiān yìbiān shǒusuì, shí’èr diǎn jiù fàng biānpào.",y:"chī wán nián yè fàn dà jiā yì biān liáo tiān yì biān shǒu suì shí èr diǎn jiù fàng biān pào",z:"ㄔ ㄨㄢˊ ㄋㄧㄢˊ ㄧㄝˋ ㄈㄢˋ ㄉㄚˋ ㄐㄧㄚ ㄧˋ ㄅㄧㄢ ㄌㄧㄠˊ ㄊㄧㄢ ㄧˋ ㄅㄧㄢ ㄕㄡˇ ㄙㄨㄟˋ ㄕˊ ㄦˋ ㄉㄧㄢˇ ㄐㄧㄡˋ ㄈㄤˋ ㄅㄧㄢ ㄆㄠˋ",e:"After dinner everyone stayed up chatting, and at midnight we set off firecrackers.",v:"Ăn cơm tất niên xong, mọi người vừa trò chuyện vừa thức đón giao thừa, 12 giờ thì đốt pháo."},
+{h:"新年快樂，恭喜發財，紅包拿來！",p:"Xīnnián kuàilè, gōngxǐ fācái, hóngbāo nálái!",y:"xīn nián kuài lè gōng xǐ fā cái hóng bāo ná lái",z:"ㄒㄧㄣ ㄋㄧㄢˊ ㄎㄨㄞˋ ㄌㄜˋ ㄍㄨㄥ ㄒㄧˇ ㄈㄚ ㄘㄞˊ ㄏㄨㄥˊ ㄅㄠ ㄋㄚˊ ㄌㄞˊ",e:"Happy New Year, wishing you wealth, now hand over the red envelope!",v:"Chúc mừng năm mới, cung hỷ phát tài, lì xì đây nào!"}]}}};
 /* ================= book metadata ================= */
 const META = {
   tw1:{
@@ -2060,18 +2328,23 @@ function zhVoice(){
 function speak(text, btn){
   if(!synth || !text) return;
   try{ synth.cancel(); }catch(e){}
-  const u = new SpeechSynthesisUtterance(text);
   const v = zhVoice();
-  u.lang = BOOK ? BOOK.lang : 'zh-CN';
-  if(v) u.voice = v;
-  u.rate = slow ? 0.45 : 0.8;
+  // one utterance per sentence: some browsers cut long ones off
+  const us = (text.match(/[^。！？]+[。！？」]*/g) || [text]).map(t => {
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = BOOK ? BOOK.lang : 'zh-CN';
+    if(v) u.voice = v;
+    u.rate = slow ? 0.45 : 0.8;
+    return u;
+  });
   if(btn){
     document.querySelectorAll('.playing').forEach(b => b.classList.remove('playing'));
     btn.classList.add('playing');
     const off = () => btn.classList.remove('playing');
-    u.onend = off; u.onerror = off;
+    us[us.length - 1].onend = off;
+    us.forEach(u => { u.onerror = off; });
   }
-  synth.speak(u);
+  us.forEach(u => synth.speak(u));
 }
 function checkVoice(){
   const bar = $('#novoice');
@@ -2086,6 +2359,8 @@ function checkVoice(){
   if(!v) bar.innerHTML = 'No Chinese voice found on this device yet — speaker buttons will be silent. On iPad add one under Settings → Accessibility → Spoken Content → Voices → Chinese; on Android install a Chinese voice in Google Text-to-speech.';
 }
 if(synth) synth.addEventListener?.('voiceschanged', checkVoice);
+// lesson jumps stop just below the sticky toolbar, whatever its height
+if(window.ResizeObserver) new ResizeObserver(() => document.documentElement.style.setProperty('--bar', $('.sticky').offsetHeight + 'px')).observe($('.sticky'));
 document.addEventListener('click', e => {
   const s = e.target.closest('[data-say]');
   if(s){ e.preventDefault(); speak(s.dataset.say, s); }
@@ -2107,6 +2382,10 @@ async function openBook(id){
   learned = new Set(); total = 0;
   $('#choose').hidden = true;
   $('#app').hidden = false;
+  document.body.classList.remove('only-para');
+  $('#t-para').setAttribute('aria-pressed', 'false');
+  $('#t-para').hidden = !PARAS[id];
+  $('#q').value = ''; $('#empty').hidden = true;
   buildMast(id, m);
   render(m);
   $('#foot').innerHTML = esc(m.foot) + ' Stroke animations come from the open Hanzi Writer character data and need a connection the first time each character is drawn; the vocabulary works offline. Audio uses your device\'s own Chinese voice. Print this page for a paper copy.';
@@ -2178,6 +2457,54 @@ function cardHTML(w, key, dual){
     ${ex}
   </article>`;
 }
+const drafts = {
+  key:n => 'workbook3:' + BOOK.id + ':para' + n,
+  get(n){ try{ return localStorage.getItem(this.key(n)) || ''; }catch(e){ return ''; } },
+  set(n, t){ try{ localStorage.setItem(this.key(n), t); }catch(e){} }
+};
+// wrap each character so it opens the practice square; underline this lesson's words
+function paraText(P, ui){
+  const same = t => t.replace(/台/g, '臺');
+  const words = UNITS[ui].parts.flatMap(p => p.w.map(w => same(w.h))).sort((a, b) => b.length - a.length);
+  return P.s.map((s, si) => {
+    const h = same(s.h);
+    let out = '', ci = 0, i = 0;
+    const one = c => cjk(c).length ? `<span class="pc" data-k="p${ui}-${si}-${ci++}" data-c="${esc(c)}">${esc(c)}</span>` : esc(c);
+    while(i < s.h.length){
+      const w = words.find(x => h.startsWith(x, i));
+      const seg = s.h.slice(i, i + (w ? w.length : 1));
+      const inner = [...seg].map(one).join('');
+      out += w ? `<span class="lw">${inner}</span>` : inner;
+      i += seg.length;
+    }
+    return out;
+  }).join('');
+}
+function paraHTML(u, ui){
+  const P = (PARAS[BOOK.id] || {})[u.n];
+  if(!P) return '';
+  const all = P.s.map(s => s.h).join('');
+  const search = (all + ' ' + P.tip + ' ' + P.s.map(s => s.p + ' ' + s.e + ' ' + s.v).join(' ')).toLowerCase();
+  return `<div class="part para" data-s="${esc(search)}">
+    <div class="part-bar"><span class="label">說說看 · Say it like a local</span><span class="line"></span></div>
+    <div class="para-box">
+      <div class="para-acts">
+        <button class="toggle" data-say="${esc(all)}">${SPK} Hear the paragraph</button>
+        <button class="toggle" data-recall aria-pressed="false"><span class="box"></span>Hide the Chinese</button>
+      </div>
+      <p class="para-text">${paraText(P, ui)}</p>
+      <p class="para-key">Underlined words are from this lesson. Tap any character to practise its strokes.</p>
+      <ol class="sens">${P.s.map(s => `<li class="sen">
+        <button class="spk sm" data-say="${esc(s.h)}" aria-label="Hear this sentence">${SPK}</button>
+        <div class="sen-b"><div class="sen-h">${esc(s.h)}</div><div class="sen-z">${esc(s.z)}</div><div class="sen-p">${esc(s.p)}</div>
+        <div class="sen-e">${esc(s.e)}</div><div class="gl-vi">${esc(s.v)}</div>
+        <button class="show-me">Show the Chinese</button></div></li>`).join('')}</ol>
+      <div class="tip"><b>${esc(P.tip)}</b><div class="gl-en">${esc(P.te)}</div><div class="gl-vi">${esc(P.tv)}</div></div>
+      <label for="draft${u.n}">Your turn: hide the Chinese and write it from the meaning, or change it to your own story. Your text stays in this browser.</label>
+      <textarea id="draft${u.n}" data-draft="${u.n}" placeholder="寫寫看…" spellcheck="false">${esc(drafts.get(u.n))}</textarea>
+    </div>
+  </div>`;
+}
 function render(m){
   const main = $('#main'), rail = $('#rail');
   main.innerHTML = ''; rail.innerHTML = '';
@@ -2196,7 +2523,7 @@ function render(m){
         <h2>${esc(u.t)} <button class="spk sm" data-say="${esc(u.t)}" aria-label="Hear the lesson title">${SPK}</button></h2>
         <div class="tp">${esc(u.tp)}</div>
         <div class="gl">${esc(u.te)}</div>
-      </div>${parts}`;
+      </div>${parts}${paraHTML(u, ui)}`;
     main.appendChild(sec);
     const chip = document.createElement('button');
     chip.className = 'chip'; chip.dataset.u = u.n;
@@ -2251,11 +2578,31 @@ $('#main').addEventListener('click', e => {
     refreshCounts();
     return;
   }
-  const sq = e.target.closest('.sq');
+  const recall = e.target.closest('[data-recall]');
+  if(recall){
+    const box = recall.closest('.para'), on = box.classList.toggle('recall');
+    recall.setAttribute('aria-pressed', on ? 'true' : 'false');
+    box.querySelectorAll('.shown').forEach(x => x.classList.remove('shown'));
+    return;
+  }
+  const showMe = e.target.closest('.show-me');
+  if(showMe){ showMe.closest('.sen').classList.add('shown'); return; }
+  const sq = e.target.closest('.sq, .pc');
   if(sq) openSheet(sq.dataset.k, sq.dataset.c);
 });
 
+$('#main').addEventListener('input', e => {
+  if(e.target.dataset.draft) drafts.set(e.target.dataset.draft, e.target.value);
+});
+
 /* ================= toggles & search ================= */
+$('#t-para').addEventListener('click', () => {
+  const at = document.querySelector('.chip[aria-current="true"]');
+  const on = document.body.classList.toggle('only-para');
+  $('#t-para').setAttribute('aria-pressed', on ? 'true' : 'false');
+  $('#q').dispatchEvent(new Event('input'));
+  if(at) document.getElementById('u' + at.dataset.u).scrollIntoView({block:'start'});
+});
 [['#t-zy','hide-zy'],['#t-py','hide-py'],['#t-en','hide-en'],['#t-vi','hide-vi'],['#t-ex','hide-ex']].forEach(([sel, cls]) => {
   $(sel).addEventListener('click', () => {
     const btn = $(sel), on = btn.getAttribute('aria-pressed') === 'true';
@@ -2270,17 +2617,23 @@ $('#t-slow').addEventListener('click', () => {
 });
 $('#q').addEventListener('input', e => {
   const q = e.target.value.trim().toLowerCase();
+  const only = document.body.classList.contains('only-para');
   let hits = 0;
   document.querySelectorAll('.card').forEach(c => {
     const show = !q || c.dataset.s.includes(q);
     c.style.display = show ? '' : 'none';
+    if(show && !only) hits++;
+  });
+  document.querySelectorAll('.para').forEach(p => {
+    const show = !q || p.dataset.s.includes(q);
+    p.style.display = show ? '' : 'none';
     if(show) hits++;
   });
-  document.querySelectorAll('.part').forEach(p => {
+  document.querySelectorAll('.part:not(.para)').forEach(p => {
     p.style.display = [...p.querySelectorAll('.card')].some(c => c.style.display !== 'none') ? '' : 'none';
   });
   document.querySelectorAll('.unit').forEach(u => {
-    u.style.display = [...u.querySelectorAll('.part')].some(p => p.style.display !== 'none') ? '' : 'none';
+    u.style.display = [...u.querySelectorAll(only ? '.para' : '.part')].some(p => p.style.display !== 'none') ? '' : 'none';
   });
   $('#empty').hidden = !(q && hits === 0);
 });
@@ -2295,6 +2648,10 @@ const sheet = $('#sheet'), stage = $('#stage'), ghost = $('#ghost'), meta = $('#
 let writer = null, curWord = null, curChars = [], curZy = [], curChar = '', strokeNote = '';
 function wordFromKey(k){
   const [ui, pi, wi] = k.slice(1).split('-').map(Number);
+  if(k[0] === 'p'){ // a character inside a paragraph
+    const s = PARAS[BOOK.id][UNITS[ui].n].s[pi];
+    return {h:cjk(s.h)[wi], p:s.y.split(' ')[wi], z:s.z.split(' ')[wi], e:'', sh:s.h, sz:s.z, sp:s.p, se:s.e};
+  }
   return UNITS[ui].parts[pi].w[wi];
 }
 function mount(ch, sayIt){
