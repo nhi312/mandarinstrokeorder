@@ -219,7 +219,38 @@ body.hide-zy .stage-zy{visibility:hidden}
 .para label{display:block;font-size:14px;color:var(--ink-soft);margin-bottom:6px}
 .para textarea{display:block;width:100%;min-height:120px;resize:vertical;padding:10px 12px;border:1px solid var(--rule);background:#fff;border-radius:2px;font-family:var(--hz);font-size:19px;line-height:1.7;color:var(--ink)}
 body.hide-zy .sen-z,body.hide-py .sen-p,body.hide-en .sen-e,body.hide-vi .sen .gl-vi,body.hide-en .tip .gl-en,body.hide-vi .tip .gl-vi{display:none}
-body.only-para .part:not(.para){display:none}
+body.only-para .part:not(.para),body.only-quiz .part:not(.quiz){display:none}
+
+/* ---------- graded activities ---------- */
+.quiz .para-box+.para-box{margin-top:12px}
+.qz-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:4px}
+.qz-top h3{font-size:18px;font-weight:600;margin:0;flex:1 1 auto}
+.qz-score{font-size:14px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.qz-list{list-style:none;margin:0;padding:0}
+.qx{border-top:1px dotted var(--rule);padding:14px 0}
+.qz-list .qx:first-child{border-top:0}
+.qx-c{font-family:var(--hz);font-size:19px;line-height:1.75;background:#fff;border:1px solid var(--rule);padding:10px 14px;margin:0 0 10px;border-radius:2px;max-width:38em}
+.qx-q{font-family:var(--hz);font-size:20px;line-height:1.6;margin:0 0 10px;display:flex;gap:10px;align-items:flex-start}
+.qx-q .n{color:var(--vermilion);font-family:var(--tx);min-width:1.2em}
+.qx-q .en{font-family:var(--tx);font-size:17px}
+.qx-o{display:flex;flex-wrap:wrap;gap:8px;padding-left:calc(1.2em + 14px)}
+.opt{min-height:var(--tap);padding:6px 14px;border:1px solid var(--rule);background:#fff;border-radius:2px;font-family:var(--hz);font-size:18px;color:var(--ink);cursor:pointer;text-align:left}
+.opt.en{font-family:var(--tx);font-size:16px}
+.opt:hover:enabled{border-color:var(--jade)}
+.opt:disabled{cursor:default;color:var(--ink-soft)}
+.opt.right{border-color:var(--jade);background:#E6F0EA;color:var(--ink)}
+.opt.wrong{border-color:var(--vermilion);background:#FCF3F1;color:var(--ink)}
+.opt.right::before{content:"✓ ";color:var(--jade)}
+.opt.wrong::before{content:"✗ ";color:var(--vermilion)}
+.typed{flex:1 1 180px;max-width:280px;min-height:var(--tap);padding:6px 12px;border:1px solid var(--rule);background:#fff;border-radius:2px;font-family:var(--hz);font-size:19px;color:var(--ink)}
+.qx-x{margin:12px 0 0 calc(1.2em + 14px);padding:8px 14px 10px;background:#fff;border:1px solid var(--rule);border-radius:2px;font-size:15.5px;max-width:44em}
+.qx-x .res{font-weight:600}
+.qx-x .res.ok{color:var(--jade)}
+.qx-x .res.no{color:var(--vermilion)}
+.qx-x .full{font-family:var(--hz);font-size:18px;display:flex;gap:8px;align-items:flex-start;margin-top:4px}
+.qx-x .sen-e,.qx-x .gl-vi{font-size:15.5px;margin-top:5px}
+body.hide-vi .qx-x .gl-vi,body.hide-en .qx-x .sen-e{display:none}
+@media (max-width:560px){.qx-o{padding-left:0}.qx-x{margin-left:0}}
 
 footer{margin:46px 0 0;border-top:1px solid var(--rule);background:var(--card)}
 footer .wrap{padding:20px 18px 40px;color:var(--ink-soft);font-size:14px}
@@ -237,7 +268,7 @@ footer .wrap{padding:20px 18px 40px;color:var(--ink-soft);font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{
-  .para-acts,.para textarea,.para label,.show-me,.sticky,.sheet,.seal,.spk,.mast p,details.fold,.choose{display:none!important}
+  .quiz,.para-acts,.para textarea,.para label,.show-me,.sticky,.sheet,.seal,.spk,.mast p,details.fold,.choose{display:none!important}
   body{background:#fff;font-size:11pt}
   .card{break-inside:avoid;box-shadow:none}
   .grid{grid-template-columns:1fr 1fr}
@@ -262,7 +293,7 @@ footer .wrap{padding:20px 18px 40px;color:var(--ink-soft);font-size:14px}
         </span>
         <span class="t1">當代中文課程 第一冊</span>
         <span class="t2">A Course in Contemporary Chinese, Book 1</span>
-        <span class="t3">臺灣師大國語教學中心 (NTNU) · Taiwan · <b>Traditional + Simplified</b> shown together · 注音 + pinyin · real 生詞 index, 15 課 · one 說說看 paragraph per lesson</span>
+        <span class="t3">臺灣師大國語教學中心 (NTNU) · Taiwan · <b>Traditional + Simplified</b> shown together · 注音 + pinyin · real 生詞 index, 15 課 · one 說說看 paragraph and graded activities per lesson</span>
         <span class="go">Open Book 1 →</span>
       </button>
       <button class="pick" data-book="tw2">
@@ -272,8 +303,18 @@ footer .wrap{padding:20px 18px 40px;color:var(--ink-soft);font-size:14px}
         </span>
         <span class="t1">當代中文課程 第二冊</span>
         <span class="t2">A Course in Contemporary Chinese, Book 2</span>
-        <span class="t3">臺灣師大國語教學中心 (NTNU) · Taiwan · <b>Traditional + Simplified</b> shown together · 注音 + pinyin · all 659 生詞, 15 課 · one 說說看 paragraph per lesson</span>
+        <span class="t3">臺灣師大國語教學中心 (NTNU) · Taiwan · <b>Traditional + Simplified</b> shown together · 注音 + pinyin · all 659 生詞, 15 課 · one 說說看 paragraph and graded activities per lesson</span>
         <span class="go">Open Book 2 →</span>
+      </button>
+      <button class="pick" data-book="tocfl1">
+        <span class="pick-glyphs">
+          <span class="pick-sq"><b style="font-family:'Noto Serif TC',serif">測</b><i>繁體</i></span>
+          <span class="pick-sq"><b style="font-family:'Noto Serif SC',serif">测</b><i>简体</i></span>
+        </span>
+        <span class="t1">TOCFL 華語文能力測驗</span>
+        <span class="t2">Novice &amp; Level 1 vocabulary</span>
+        <span class="t3">Taiwan · <b>Traditional + Simplified</b> shown together · 注音 + pinyin · 328 生詞, 11 units · 88 graded questions with explanations</span>
+        <span class="go">Open TOCFL Level 1 →</span>
       </button>
       <button class="pick" data-book="cn">
         <span class="pick-glyphs">
@@ -306,6 +347,7 @@ footer .wrap{padding:20px 18px 40px;color:var(--ink-soft);font-size:14px}
     <button class="toggle" id="t-vi" aria-pressed="true"><span class="box"></span>Tiếng Việt</button>
     <button class="toggle" id="t-ex" aria-pressed="true"><span class="box"></span>Examples</button>
     <button class="toggle" id="t-para" aria-pressed="false"><span class="box"></span>Paragraphs only</button>
+    <button class="toggle" id="t-quiz" aria-pressed="false"><span class="box"></span>Activities only</button>
     <button class="toggle" id="t-slow" aria-pressed="false"><span class="box"></span>Slow audio</button>
     <button class="switch-book" id="switch">Change book</button>
     <span class="count" id="total"></span>
@@ -351,6 +393,381 @@ footer .wrap{padding:20px 18px 40px;color:var(--ink-soft);font-size:14px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hanzi-writer/3.5.0/hanzi-writer.min.js" onerror="window.__hwFail=1"></script>
 <script>
 const BOOKS=[
+{id:"tocfl1",units:
+[
+{n:1,lab:"1",t:"自我介紹",tp:"Zìwǒ jièshào",te:"Basic Introductions",parts:[
+{n:"生詞",w:[
+{h:"中文",hs:"中文",p:"Zhōngwén",z:"ㄓㄨㄥ ㄨㄣˊ",e:"Chinese (language)",v:"tiếng Trung"},
+{h:"英文",hs:"英文",p:"Yīngwén",z:"ㄧㄥ ㄨㄣˊ",e:"English (language)",v:"tiếng Anh"},
+{h:"喜歡",hs:"喜欢",p:"xǐhuān",z:"ㄒㄧˇ ㄏㄨㄢ",e:"to like",v:"thích"},
+{h:"台灣",hs:"台湾",p:"Táiwān",z:"ㄊㄞˊ ㄨㄢ",e:"Taiwan",v:"Đài Loan"},
+{h:"中國",hs:"中国",p:"Zhōngguó",z:"ㄓㄨㄥ ㄍㄨㄛˊ",e:"China",v:"Trung Quốc"},
+{h:"日本",hs:"日本",p:"Rìběn",z:"ㄖˋ ㄅㄣˇ",e:"Japan",v:"Nhật Bản"},
+{h:"姓",hs:"姓",p:"xìng",z:"ㄒㄧㄥˋ",e:"to be surnamed; surname",v:"họ"},
+{h:"叫",hs:"叫",p:"jiào",z:"ㄐㄧㄠˋ",e:"to be called; to call",v:"tên là; gọi"},
+{h:"美國",hs:"美国",p:"Měiguó",z:"ㄇㄟˇ ㄍㄨㄛˊ",e:"the United States",v:"nước Mỹ"},
+{h:"名字",hs:"名字",p:"míngzi",z:"ㄇㄧㄥˊ ㄗ˙",e:"name",v:"tên"},
+{h:"先生",hs:"先生",p:"xiānshēng",z:"ㄒㄧㄢ ㄕㄥ",e:"Mr.; husband",v:"ông; chồng"},
+{h:"老師",hs:"老师",p:"lǎoshī",z:"ㄌㄠˇ ㄕ",e:"teacher",v:"giáo viên"},
+{h:"工作",hs:"工作",p:"gōngzuò",z:"ㄍㄨㄥ ㄗㄨㄛˋ",e:"job; to work",v:"công việc; làm việc"},
+{h:"呢",hs:"呢",p:"ne",z:"ㄋㄜ˙",e:"(particle: “and what about …?”)",v:"còn … thì sao? (trợ từ)"},
+{h:"在",hs:"在",p:"zài",z:"ㄗㄞˋ",e:"to be at; in the middle of doing",v:"ở; đang"},
+{h:"也",hs:"也",p:"yě",z:"ㄧㄝˇ",e:"also",v:"cũng"},
+{h:"都",hs:"都",p:"dōu",z:"ㄉㄡ",e:"all; both",v:"đều"},
+]},
+]},
+{n:2,lab:"2",t:"介紹他人",tp:"Jièshào tārén",te:"Friendly Introductions",parts:[
+{n:"生詞",w:[
+{h:"這",hs:"这",p:"zhè",z:"ㄓㄜˋ",e:"this",v:"này, đây"},
+{h:"那",hs:"那",p:"nà",z:"ㄋㄚˋ",e:"that",v:"kia, đó"},
+{h:"記得",hs:"记得",p:"jìdé",z:"ㄐㄧˋ ㄉㄜˊ",e:"to remember",v:"nhớ"},
+{h:"什麼",hs:"什么",p:"shénme",z:"ㄕㄣˊ ㄇㄜ˙",e:"what",v:"cái gì"},
+{h:"照片",hs:"照片",p:"zhàopiàn",z:"ㄓㄠˋ ㄆㄧㄢˋ",e:"photo",v:"ảnh"},
+{h:"誰",hs:"谁",p:"shéi",z:"ㄕㄟˊ",e:"who",v:"ai"},
+{h:"爸爸",hs:"爸爸",p:"bàba",z:"ㄅㄚˋ ㄅㄚ˙",e:"dad",v:"ba, bố"},
+{h:"媽媽",hs:"妈妈",p:"māma",z:"ㄇㄚ ㄇㄚ˙",e:"mom",v:"mẹ"},
+{h:"哥哥",hs:"哥哥",p:"gēge",z:"ㄍㄜ ㄍㄜ˙",e:"older brother",v:"anh trai"},
+{h:"姐姐",hs:"姐姐",p:"jiějie",z:"ㄐㄧㄝˇ ㄐㄧㄝ˙",e:"older sister",v:"chị gái"},
+{h:"弟弟",hs:"弟弟",p:"dìdi",z:"ㄉㄧˋ ㄉㄧ˙",e:"younger brother",v:"em trai"},
+{h:"妹妹",hs:"妹妹",p:"mèimei",z:"ㄇㄟˋ ㄇㄟ˙",e:"younger sister",v:"em gái"},
+{h:"家",hs:"家",p:"jiā",z:"ㄐㄧㄚ",e:"home; family",v:"nhà; gia đình"},
+{h:"女",hs:"女",p:"nǚ",z:"ㄋㄩˇ",e:"female",v:"nữ"},
+{h:"高",hs:"高",p:"gāo",z:"ㄍㄠ",e:"tall; high",v:"cao"},
+{h:"有",hs:"有",p:"yǒu",z:"ㄧㄡˇ",e:"to have; there is",v:"có"},
+{h:"沒",hs:"没",p:"méi",z:"ㄇㄟˊ",e:"not (have)",v:"không (có), chưa"},
+{h:"家人",hs:"家人",p:"jiārén",z:"ㄐㄧㄚ ㄖㄣˊ",e:"family members",v:"người nhà"},
+{h:"朋友",hs:"朋友",p:"péngyǒu",z:"ㄆㄥˊ ㄧㄡˇ",e:"friend",v:"bạn bè"},
+{h:"男",hs:"男",p:"nán",z:"ㄋㄢˊ",e:"male",v:"nam"},
+{h:"漂亮",hs:"漂亮",p:"piàoliàng",z:"ㄆㄧㄠˋ ㄌㄧㄤˋ",e:"pretty",v:"đẹp"},
+{h:"兒子",hs:"儿子",p:"érzi",z:"ㄦˊ ㄗ˙",e:"son",v:"con trai"},
+{h:"女兒",hs:"女儿",p:"nǚ’ér",z:"ㄋㄩˇ ㄦˊ",e:"daughter",v:"con gái"},
+{h:"小孩",hs:"小孩",p:"xiǎohái",z:"ㄒㄧㄠˇ ㄏㄞˊ",e:"child",v:"trẻ con"},
+{h:"好",hs:"好",p:"hǎo",z:"ㄏㄠˇ",e:"good",v:"tốt"},
+{h:"認識",hs:"认识",p:"rènshì",z:"ㄖㄣˋ ㄕˋ",e:"to know (a person)",v:"quen biết"},
+{h:"和",hs:"和",p:"hé",z:"ㄏㄜˊ",e:"and; with (in Taiwan also read hàn)",v:"và; với (ở Đài Loan còn đọc hàn)"},
+{h:"介紹",hs:"介绍",p:"jièshào",z:"ㄐㄧㄝˋ ㄕㄠˋ",e:"to introduce",v:"giới thiệu"},
+{h:"小姐",hs:"小姐",p:"xiǎojiě",z:"ㄒㄧㄠˇ ㄐㄧㄝˇ",e:"Miss; young lady",v:"cô"},
+{h:"學生",hs:"学生",p:"xuéshēng",z:"ㄒㄩㄝˊ ㄕㄥ",e:"student",v:"học sinh"},
+{h:"大學生",hs:"大学生",p:"dàxuéshēng",z:"ㄉㄚˋ ㄒㄩㄝˊ ㄕㄥ",e:"university student",v:"sinh viên"},
+{h:"年級",hs:"年级",p:"niánjí",z:"ㄋㄧㄢˊ ㄐㄧˊ",e:"grade; year (in school)",v:"lớp; năm học"},
+]},
+]},
+{n:3,lab:"3",t:"日常生活",tp:"Rìcháng shēnghuó",te:"Daily Life",parts:[
+{n:"生詞",w:[
+{h:"月",hs:"月",p:"yuè",z:"ㄩㄝˋ",e:"month",v:"tháng"},
+{h:"日",hs:"日",p:"rì",z:"ㄖˋ",e:"day; date",v:"ngày"},
+{h:"今天",hs:"今天",p:"jīntiān",z:"ㄐㄧㄣ ㄊㄧㄢ",e:"today",v:"hôm nay"},
+{h:"昨天",hs:"昨天",p:"zuótiān",z:"ㄗㄨㄛˊ ㄊㄧㄢ",e:"yesterday",v:"hôm qua"},
+{h:"星期",hs:"星期",p:"xīngqí",z:"ㄒㄧㄥ ㄑㄧˊ",e:"week",v:"tuần; thứ"},
+{h:"禮拜",hs:"礼拜",p:"lǐbài",z:"ㄌㄧˇ ㄅㄞˋ",e:"week (same as 星期, more casual)",v:"tuần (như 星期, thân mật hơn)"},
+{h:"點",hs:"点",p:"diǎn",z:"ㄉㄧㄢˇ",e:"o’clock",v:"giờ"},
+{h:"分",hs:"分",p:"fēn",z:"ㄈㄣ",e:"minute (on the clock)",v:"phút"},
+{h:"小時",hs:"小时",p:"xiǎoshí",z:"ㄒㄧㄠˇ ㄕˊ",e:"hour",v:"tiếng đồng hồ"},
+{h:"鐘頭",hs:"钟头",p:"zhōngtóu",z:"ㄓㄨㄥ ㄊㄡˊ",e:"hour (same as 小時, more casual)",v:"tiếng (như 小時, thân mật hơn)"},
+{h:"早上",hs:"早上",p:"zǎoshàng",z:"ㄗㄠˇ ㄕㄤˋ",e:"morning",v:"buổi sáng"},
+{h:"中午",hs:"中午",p:"zhōngwǔ",z:"ㄓㄨㄥ ㄨˇ",e:"noon",v:"buổi trưa"},
+{h:"下午",hs:"下午",p:"xiàwǔ",z:"ㄒㄧㄚˋ ㄨˇ",e:"afternoon",v:"buổi chiều"},
+{h:"晚上",hs:"晚上",p:"wǎnshàng",z:"ㄨㄢˇ ㄕㄤˋ",e:"evening; night",v:"buổi tối"},
+{h:"現在",hs:"现在",p:"xiànzài",z:"ㄒㄧㄢˋ ㄗㄞˋ",e:"now",v:"bây giờ"},
+{h:"好吃",hs:"好吃",p:"hǎochī",z:"ㄏㄠˇ ㄔ",e:"delicious",v:"ngon"},
+{h:"吃",hs:"吃",p:"chī",z:"ㄔ",e:"to eat",v:"ăn"},
+{h:"每",hs:"每",p:"měi",z:"ㄇㄟˇ",e:"every",v:"mỗi"},
+{h:"洗澡",hs:"洗澡",p:"xǐzǎo",z:"ㄒㄧˇ ㄗㄠˇ",e:"to take a bath or shower",v:"tắm"},
+{h:"分鐘",hs:"分钟",p:"fēnzhōng",z:"ㄈㄣ ㄓㄨㄥ",e:"minute (length of time)",v:"phút (khoảng thời gian)"},
+{h:"打電話",hs:"打电话",p:"dǎ diànhuà",z:"ㄉㄚˇ ㄉㄧㄢˋ ㄏㄨㄚˋ",e:"to make a phone call",v:"gọi điện thoại"},
+{h:"心情",hs:"心情",p:"xīnqíng",z:"ㄒㄧㄣ ㄑㄧㄥˊ",e:"mood",v:"tâm trạng"},
+{h:"生活",hs:"生活",p:"shēnghuó",z:"ㄕㄥ ㄏㄨㄛˊ",e:"life; daily life",v:"cuộc sống"},
+{h:"起床",hs:"起床",p:"qǐchuáng",z:"ㄑㄧˇ ㄔㄨㄤˊ",e:"to get up",v:"thức dậy"},
+{h:"喝",hs:"喝",p:"hē",z:"ㄏㄜ",e:"to drink",v:"uống"},
+{h:"咖啡",hs:"咖啡",p:"kāfēi",z:"ㄎㄚ ㄈㄟ",e:"coffee",v:"cà phê"},
+{h:"穿",hs:"穿",p:"chuān",z:"ㄔㄨㄢ",e:"to wear",v:"mặc"},
+{h:"常常",hs:"常常",p:"chángcháng",z:"ㄔㄤˊ ㄔㄤˊ",e:"often",v:"thường xuyên"},
+{h:"常",hs:"常",p:"cháng",z:"ㄔㄤˊ",e:"often (short for 常常)",v:"thường"},
+{h:"有時候",hs:"有时候",p:"yǒushíhòu",z:"ㄧㄡˇ ㄕˊ ㄏㄡˋ",e:"sometimes",v:"đôi khi"},
+{h:"報紙",hs:"报纸",p:"bàozhǐ",z:"ㄅㄠˋ ㄓˇ",e:"newspaper",v:"báo"},
+{h:"腳踏車",hs:"脚踏车",p:"jiǎotàchē",z:"ㄐㄧㄠˇ ㄊㄚˋ ㄔㄜ",e:"bicycle",v:"xe đạp"},
+{h:"騎",hs:"骑",p:"qí",z:"ㄑㄧˊ",e:"to ride",v:"cưỡi; đi (xe)"},
+{h:"表演",hs:"表演",p:"biǎoyǎn",z:"ㄅㄧㄠˇ ㄧㄢˇ",e:"performance; to perform",v:"biểu diễn"},
+{h:"上網",hs:"上网",p:"shàngwǎng",z:"ㄕㄤˋ ㄨㄤˇ",e:"to go online",v:"lên mạng"},
+{h:"去",hs:"去",p:"qù",z:"ㄑㄩˋ",e:"to go",v:"đi"},
+{h:"來",hs:"来",p:"lái",z:"ㄌㄞˊ",e:"to come",v:"đến"},
+{h:"睡覺",hs:"睡觉",p:"shuìjiào",z:"ㄕㄨㄟˋ ㄐㄧㄠˋ",e:"to sleep",v:"ngủ"},
+{h:"晚",hs:"晚",p:"wǎn",z:"ㄨㄢˇ",e:"late",v:"muộn, trễ"},
+{h:"早",hs:"早",p:"zǎo",z:"ㄗㄠˇ",e:"early",v:"sớm"},
+{h:"只",hs:"只",p:"zhǐ",z:"ㄓˇ",e:"only",v:"chỉ"},
+{h:"累",hs:"累",p:"lèi",z:"ㄌㄟˋ",e:"tired",v:"mệt"},
+{h:"因為",hs:"因为",p:"yīnwèi",z:"ㄧㄣ ㄨㄟˋ",e:"because",v:"bởi vì"},
+{h:"所以",hs:"所以",p:"suǒyǐ",z:"ㄙㄨㄛˇ ㄧˇ",e:"so; therefore",v:"cho nên"},
+{h:"回",hs:"回",p:"huí",z:"ㄏㄨㄟˊ",e:"to return",v:"về"},
+]},
+]},
+{n:4,lab:"4",t:"休閒活動",tp:"Xiūxián huódòng",te:"Leisure Activities",parts:[
+{n:"生詞",w:[
+{h:"杯子",hs:"杯子",p:"bēizi",z:"ㄅㄟ ㄗ˙",e:"cup; glass",v:"cái ly"},
+{h:"茶",hs:"茶",p:"chá",z:"ㄔㄚˊ",e:"tea",v:"trà"},
+{h:"最",hs:"最",p:"zuì",z:"ㄗㄨㄟˋ",e:"most",v:"nhất"},
+{h:"看",hs:"看",p:"kàn",z:"ㄎㄢˋ",e:"to look at; to watch; to read",v:"xem; đọc"},
+{h:"書",hs:"书",p:"shū",z:"ㄕㄨ",e:"book",v:"sách"},
+{h:"電影",hs:"电影",p:"diànyǐng",z:"ㄉㄧㄢˋ ㄧㄥˇ",e:"movie",v:"phim"},
+{h:"好看",hs:"好看",p:"hǎokàn",z:"ㄏㄠˇ ㄎㄢˋ",e:"good-looking; good to watch",v:"đẹp; hay"},
+{h:"怎麼樣",hs:"怎么样",p:"zěnmeyàng",z:"ㄗㄣˇ ㄇㄜ˙ ㄧㄤˋ",e:"how is it?",v:"thế nào"},
+{h:"票",hs:"票",p:"piào",z:"ㄆㄧㄠˋ",e:"ticket",v:"vé"},
+{h:"電影院",hs:"电影院",p:"diànyǐngyuàn",z:"ㄉㄧㄢˋ ㄧㄥˇ ㄩㄢˋ",e:"movie theater",v:"rạp chiếu phim"},
+{h:"開始",hs:"开始",p:"kāishǐ",z:"ㄎㄞ ㄕˇ",e:"to start",v:"bắt đầu"},
+{h:"以前",hs:"以前",p:"yǐqián",z:"ㄧˇ ㄑㄧㄢˊ",e:"before; in the past",v:"trước đây; trước khi"},
+{h:"請",hs:"请",p:"qǐng",z:"ㄑㄧㄥˇ",e:"please; to invite, to treat",v:"mời; xin; đãi"},
+{h:"方便",hs:"方便",p:"fāngbiàn",z:"ㄈㄤ ㄅㄧㄢˋ",e:"convenient",v:"tiện lợi"},
+{h:"附近",hs:"附近",p:"fùjìn",z:"ㄈㄨˋ ㄐㄧㄣˋ",e:"nearby",v:"gần đây"},
+{h:"以後",hs:"以后",p:"yǐhòu",z:"ㄧˇ ㄏㄡˋ",e:"after; in the future",v:"sau khi; sau này"},
+{h:"謝謝",hs:"谢谢",p:"xièxie",z:"ㄒㄧㄝˋ ㄒㄧㄝ˙",e:"thank you",v:"cảm ơn"},
+{h:"週末",hs:"周末",p:"zhōumò",z:"ㄓㄡ ㄇㄛˋ",e:"weekend",v:"cuối tuần"},
+{h:"跟",hs:"跟",p:"gēn",z:"ㄍㄣ",e:"with; and",v:"với; và"},
+{h:"一起",hs:"一起",p:"yìqǐ",z:"ㄧˋ ㄑㄧˇ",e:"together",v:"cùng nhau"},
+{h:"運動",hs:"运动",p:"yùndòng",z:"ㄩㄣˋ ㄉㄨㄥˋ",e:"to exercise; sports",v:"vận động; thể thao"},
+{h:"游泳",hs:"游泳",p:"yóuyǒng",z:"ㄧㄡˊ ㄩㄥˇ",e:"to swim",v:"bơi"},
+{h:"得",hs:"得",p:"de",z:"ㄉㄜ˙",e:"(particle after a verb: how it is done)",v:"(trợ từ sau động từ, chỉ mức độ)"},
+{h:"跑步",hs:"跑步",p:"pǎobù",z:"ㄆㄠˇ ㄅㄨˋ",e:"to run; to jog",v:"chạy bộ"},
+{h:"次",hs:"次",p:"cì",z:"ㄘˋ",e:"time (how many times)",v:"lần"},
+{h:"中心",hs:"中心",p:"zhōngxīn",z:"ㄓㄨㄥ ㄒㄧㄣ",e:"center",v:"trung tâm"},
+{h:"比賽",hs:"比赛",p:"bǐsài",z:"ㄅㄧˇ ㄙㄞˋ",e:"match; to compete",v:"trận đấu; thi đấu"},
+{h:"籃球",hs:"篮球",p:"lánqiú",z:"ㄌㄢˊ ㄑㄧㄡˊ",e:"basketball",v:"bóng rổ"},
+{h:"贏",hs:"赢",p:"yíng",z:"ㄧㄥˊ",e:"to win",v:"thắng"},
+{h:"輸",hs:"输",p:"shū",z:"ㄕㄨ",e:"to lose (a game)",v:"thua"},
+{h:"打",hs:"打",p:"dǎ",z:"ㄉㄚˇ",e:"to hit; to play (ball games)",v:"đánh; chơi (bóng)"},
+{h:"而且",hs:"而且",p:"érqiě",z:"ㄦˊ ㄑㄧㄝˇ",e:"and also; moreover",v:"hơn nữa"},
+{h:"足球",hs:"足球",p:"zúqiú",z:"ㄗㄨˊ ㄑㄧㄡˊ",e:"soccer",v:"bóng đá"},
+{h:"踢",hs:"踢",p:"tī",z:"ㄊㄧ",e:"to kick; to play (soccer)",v:"đá"},
+{h:"棒球",hs:"棒球",p:"bàngqiú",z:"ㄅㄤˋ ㄑㄧㄡˊ",e:"baseball",v:"bóng chày"},
+{h:"啤酒",hs:"啤酒",p:"píjiǔ",z:"ㄆㄧˊ ㄐㄧㄡˇ",e:"beer",v:"bia"},
+{h:"走路",hs:"走路",p:"zǒulù",z:"ㄗㄡˇ ㄌㄨˋ",e:"to walk",v:"đi bộ"},
+{h:"網球",hs:"网球",p:"wǎngqiú",z:"ㄨㄤˇ ㄑㄧㄡˊ",e:"tennis",v:"quần vợt"},
+{h:"會",hs:"会",p:"huì",z:"ㄏㄨㄟˋ",e:"to know how to; will",v:"biết (làm); sẽ"},
+{h:"吧",hs:"吧",p:"ba",z:"ㄅㄚ˙",e:"(particle: suggestion or guess)",v:"nhé; chắc là (trợ từ)"},
+{h:"教",hs:"教",p:"jiāo",z:"ㄐㄧㄠ",e:"to teach",v:"dạy"},
+{h:"真",hs:"真",p:"zhēn",z:"ㄓㄣ",e:"really",v:"thật"},
+{h:"時間",hs:"时间",p:"shíjiān",z:"ㄕˊ ㄐㄧㄢ",e:"time",v:"thời gian"},
+{h:"有空",hs:"有空",p:"yǒukòng",z:"ㄧㄡˇ ㄎㄨㄥˋ",e:"to have free time",v:"rảnh"},
+{h:"車子",hs:"车子",p:"chēzi",z:"ㄔㄜ ㄗ˙",e:"car; vehicle",v:"xe"},
+{h:"開車",hs:"开车",p:"kāichē",z:"ㄎㄞ ㄔㄜ",e:"to drive",v:"lái xe"},
+{h:"舞會",hs:"舞会",p:"wǔhuì",z:"ㄨˇ ㄏㄨㄟˋ",e:"dance party",v:"tiệc khiêu vũ"},
+{h:"跳舞",hs:"跳舞",p:"tiàowǔ",z:"ㄊㄧㄠˋ ㄨˇ",e:"to dance",v:"nhảy múa"},
+{h:"生日",hs:"生日",p:"shēngrì",z:"ㄕㄥ ㄖˋ",e:"birthday",v:"sinh nhật"},
+{h:"歲",hs:"岁",p:"suì",z:"ㄙㄨㄟˋ",e:"years old",v:"tuổi"},
+{h:"聽",hs:"听",p:"tīng",z:"ㄊㄧㄥ",e:"to listen",v:"nghe"},
+{h:"音樂",hs:"音乐",p:"yīnyuè",z:"ㄧㄣ ㄩㄝˋ",e:"music",v:"âm nhạc"},
+{h:"唱歌",hs:"唱歌",p:"chànggē",z:"ㄔㄤˋ ㄍㄜ",e:"to sing",v:"hát"},
+{h:"有趣",hs:"有趣",p:"yǒuqù",z:"ㄧㄡˇ ㄑㄩˋ",e:"interesting; fun",v:"thú vị"},
+{h:"聊天",hs:"聊天",p:"liáotiān",z:"ㄌㄧㄠˊ ㄊㄧㄢ",e:"to chat",v:"trò chuyện"},
+]},
+]},
+{n:5,lab:"5",t:"日常簡單任務",tp:"Rìcháng jiǎndān rènwù",te:"Simple Daily Tasks",parts:[
+{n:"生詞",w:[
+{h:"信",hs:"信",p:"xìn",z:"ㄒㄧㄣˋ",e:"letter",v:"thư"},
+{h:"給",hs:"给",p:"gěi",z:"ㄍㄟˇ",e:"to give; to, for",v:"cho"},
+{h:"寄",hs:"寄",p:"jì",z:"ㄐㄧˋ",e:"to mail; to send",v:"gửi"},
+{h:"從",hs:"从",p:"cóng",z:"ㄘㄨㄥˊ",e:"from",v:"từ"},
+{h:"郵局",hs:"邮局",p:"yóujú",z:"ㄧㄡˊ ㄐㄩˊ",e:"post office",v:"bưu điện"},
+{h:"前面",hs:"前面",p:"qiánmiàn",z:"ㄑㄧㄢˊ ㄇㄧㄢˋ",e:"front; ahead",v:"phía trước"},
+{h:"圖書館",hs:"图书馆",p:"túshūguǎn",z:"ㄊㄨˊ ㄕㄨ ㄍㄨㄢˇ",e:"library",v:"thư viện"},
+{h:"走",hs:"走",p:"zǒu",z:"ㄗㄡˇ",e:"to walk; to leave",v:"đi; rời đi"},
+{h:"對面",hs:"对面",p:"duìmiàn",z:"ㄉㄨㄟˋ ㄇㄧㄢˋ",e:"across from; opposite",v:"đối diện"},
+{h:"就",hs:"就",p:"jiù",z:"ㄐㄧㄡˋ",e:"then; right away",v:"thì; liền"},
+{h:"裡面",hs:"里面",p:"lǐmiàn",z:"ㄌㄧˇ ㄇㄧㄢˋ",e:"inside",v:"bên trong"},
+{h:"這裡",hs:"这里",p:"zhèlǐ",z:"ㄓㄜˋ ㄌㄧˇ",e:"here",v:"ở đây"},
+{h:"借",hs:"借",p:"jiè",z:"ㄐㄧㄝˋ",e:"to borrow; to lend",v:"mượn; cho mượn"},
+{h:"哪裡",hs:"哪里",p:"nǎlǐ",z:"ㄋㄚˇ ㄌㄧˇ",e:"where",v:"ở đâu"},
+{h:"請問",hs:"请问",p:"qǐngwèn",z:"ㄑㄧㄥˇ ㄨㄣˋ",e:"excuse me, may I ask …",v:"xin hỏi"},
+{h:"銀行",hs:"银行",p:"yínháng",z:"ㄧㄣˊ ㄏㄤˊ",e:"bank",v:"ngân hàng"},
+]},
+]},
+{n:6,lab:"6",t:"拜訪與作客",tp:"Bàifǎng yǔ zuòkè",te:"Visiting and Being a Guest",parts:[
+{n:"生詞",w:[
+{h:"開會",hs:"开会",p:"kāihuì",z:"ㄎㄞ ㄏㄨㄟˋ",e:"to have a meeting",v:"họp"},
+{h:"等",hs:"等",p:"děng",z:"ㄉㄥˇ",e:"to wait",v:"đợi"},
+{h:"半",hs:"半",p:"bàn",z:"ㄅㄢˋ",e:"half",v:"nửa, rưỡi"},
+{h:"喂",hs:"喂",p:"wéi",z:"ㄨㄟˊ",e:"hello (on the phone)",v:"a lô"},
+{h:"找",hs:"找",p:"zhǎo",z:"ㄓㄠˇ",e:"to look for",v:"tìm"},
+{h:"電子郵件",hs:"电子邮件",p:"diànzǐ yóujiàn",z:"ㄉㄧㄢˋ ㄗˇ ㄧㄡˊ ㄐㄧㄢˋ",e:"email",v:"thư điện tử"},
+{h:"接",hs:"接",p:"jiē",z:"ㄐㄧㄝ",e:"to pick up; to answer (a call)",v:"đón; nghe (điện thoại)"},
+{h:"到",hs:"到",p:"dào",z:"ㄉㄠˋ",e:"to arrive; to",v:"đến"},
+{h:"歡迎",hs:"欢迎",p:"huānyíng",z:"ㄏㄨㄢ ㄧㄥˊ",e:"to welcome",v:"chào mừng"},
+{h:"大",hs:"大",p:"dà",z:"ㄉㄚˋ",e:"big",v:"to, lớn"},
+{h:"桌子",hs:"桌子",p:"zhuōzi",z:"ㄓㄨㄛ ㄗ˙",e:"table; desk",v:"cái bàn"},
+{h:"上面",hs:"上面",p:"shàngmiàn",z:"ㄕㄤˋ ㄇㄧㄢˋ",e:"on top; above",v:"bên trên"},
+{h:"下面",hs:"下面",p:"xiàmiàn",z:"ㄒㄧㄚˋ ㄇㄧㄢˋ",e:"under; below",v:"bên dưới"},
+{h:"飲料",hs:"饮料",p:"yǐnliào",z:"ㄧㄣˇ ㄌㄧㄠˋ",e:"drink; beverage",v:"đồ uống"},
+{h:"水",hs:"水",p:"shuǐ",z:"ㄕㄨㄟˇ",e:"water",v:"nước"},
+{h:"已經",hs:"已经",p:"yǐjīng",z:"ㄧˇ ㄐㄧㄥ",e:"already",v:"đã"},
+{h:"香",hs:"香",p:"xiāng",z:"ㄒㄧㄤ",e:"to smell good",v:"thơm"},
+{h:"餓",hs:"饿",p:"è",z:"ㄜˋ",e:"hungry",v:"đói"},
+{h:"飯",hs:"饭",p:"fàn",z:"ㄈㄢˋ",e:"cooked rice; meal",v:"cơm"},
+{h:"飽",hs:"饱",p:"bǎo",z:"ㄅㄠˇ",e:"full (after eating)",v:"no"},
+{h:"大家",hs:"大家",p:"dàjiā",z:"ㄉㄚˋ ㄐㄧㄚ",e:"everyone",v:"mọi người"},
+{h:"冰淇淋",hs:"冰淇淋",p:"bīngqílín",z:"ㄅㄧㄥ ㄑㄧˊ ㄌㄧㄣˊ",e:"ice cream",v:"kem"},
+{h:"酒",hs:"酒",p:"jiǔ",z:"ㄐㄧㄡˇ",e:"alcohol",v:"rượu"},
+{h:"一些",hs:"一些",p:"yìxiē",z:"ㄧˋ ㄒㄧㄝ",e:"some; a few",v:"một ít"},
+{h:"洗",hs:"洗",p:"xǐ",z:"ㄒㄧˇ",e:"to wash",v:"rửa, giặt"},
+{h:"水果",hs:"水果",p:"shuǐguǒ",z:"ㄕㄨㄟˇ ㄍㄨㄛˇ",e:"fruit",v:"trái cây"},
+{h:"蘋果",hs:"苹果",p:"píngguǒ",z:"ㄆㄧㄥˊ ㄍㄨㄛˇ",e:"apple",v:"táo"},
+{h:"甜",hs:"甜",p:"tián",z:"ㄊㄧㄢˊ",e:"sweet",v:"ngọt"},
+{h:"香蕉",hs:"香蕉",p:"xiāngjiāo",z:"ㄒㄧㄤ ㄐㄧㄠ",e:"banana",v:"chuối"},
+{h:"用",hs:"用",p:"yòng",z:"ㄩㄥˋ",e:"to use",v:"dùng"},
+{h:"幫忙",hs:"帮忙",p:"bāngmáng",z:"ㄅㄤ ㄇㄤˊ",e:"to help",v:"giúp đỡ"},
+{h:"玩",hs:"玩",p:"wán",z:"ㄨㄢˊ",e:"to play; to have fun",v:"chơi"},
+]},
+]},
+{n:7,lab:"7",t:"逛街",tp:"Guàngjiē",te:"Shopping",parts:[
+{n:"生詞",w:[
+{h:"百",hs:"百",p:"bǎi",z:"ㄅㄞˇ",e:"hundred",v:"trăm"},
+{h:"萬",hs:"万",p:"wàn",z:"ㄨㄢˋ",e:"ten thousand",v:"mười nghìn, vạn"},
+{h:"照相機",hs:"照相机",p:"zhàoxiàngjī",z:"ㄓㄠˋ ㄒㄧㄤˋ ㄐㄧ",e:"camera",v:"máy ảnh"},
+{h:"錢",hs:"钱",p:"qián",z:"ㄑㄧㄢˊ",e:"money",v:"tiền"},
+{h:"多少",hs:"多少",p:"duōshǎo",z:"ㄉㄨㄛ ㄕㄠˇ",e:"how much; how many",v:"bao nhiêu"},
+{h:"貴",hs:"贵",p:"guì",z:"ㄍㄨㄟˋ",e:"expensive",v:"đắt, mắc"},
+{h:"便宜",hs:"便宜",p:"piányí",z:"ㄆㄧㄢˊ ㄧˊ",e:"cheap",v:"rẻ"},
+{h:"一樣",hs:"一样",p:"yíyàng",z:"ㄧˊ ㄧㄤˋ",e:"the same",v:"giống nhau"},
+{h:"還是",hs:"还是",p:"háishì",z:"ㄏㄞˊ ㄕˋ",e:"or (in questions); still",v:"hay là; vẫn"},
+{h:"要",hs:"要",p:"yào",z:"ㄧㄠˋ",e:"to want; to need",v:"muốn; cần"},
+{h:"商店",hs:"商店",p:"shāngdiàn",z:"ㄕㄤ ㄉㄧㄢˋ",e:"shop",v:"cửa hàng"},
+{h:"衣服",hs:"衣服",p:"yīfú",z:"ㄧ ㄈㄨˊ",e:"clothes",v:"quần áo"},
+{h:"比",hs:"比",p:"bǐ",z:"ㄅㄧˇ",e:"than; to compare",v:"so với; hơn"},
+{h:"裙子",hs:"裙子",p:"qúnzi",z:"ㄑㄩㄣˊ ㄗ˙",e:"skirt",v:"váy"},
+{h:"褲子",hs:"裤子",p:"kùzi",z:"ㄎㄨˋ ㄗ˙",e:"pants",v:"quần"},
+{h:"賣",hs:"卖",p:"mài",z:"ㄇㄞˋ",e:"to sell",v:"bán"},
+{h:"長",hs:"长",p:"cháng",z:"ㄔㄤˊ",e:"long",v:"dài"},
+{h:"短",hs:"短",p:"duǎn",z:"ㄉㄨㄢˇ",e:"short (in length)",v:"ngắn"},
+{h:"襪子",hs:"袜子",p:"wàzi",z:"ㄨㄚˋ ㄗ˙",e:"socks",v:"vớ, tất"},
+{h:"鞋子",hs:"鞋子",p:"xiézi",z:"ㄒㄧㄝˊ ㄗ˙",e:"shoes",v:"giày"},
+{h:"小",hs:"小",p:"xiǎo",z:"ㄒㄧㄠˇ",e:"small",v:"nhỏ"},
+{h:"一點",hs:"一点",p:"yìdiǎn",z:"ㄧˋ ㄉㄧㄢˇ",e:"a little",v:"một chút"},
+{h:"一共",hs:"一共",p:"yígòng",z:"ㄧˊ ㄍㄨㄥˋ",e:"altogether",v:"tổng cộng"},
+{h:"新",hs:"新",p:"xīn",z:"ㄒㄧㄣ",e:"new",v:"mới"},
+]},
+]},
+{n:8,lab:"8-1",t:"學校生活（一）",tp:"Xuéxiào shēnghuó (yī)",te:"School Life 1",parts:[
+{n:"生詞",w:[
+{h:"大學",hs:"大学",p:"dàxué",z:"ㄉㄚˋ ㄒㄩㄝˊ",e:"university",v:"đại học"},
+{h:"學校",hs:"学校",p:"xuéxiào",z:"ㄒㄩㄝˊ ㄒㄧㄠˋ",e:"school",v:"trường học"},
+{h:"教室",hs:"教室",p:"jiàoshì",z:"ㄐㄧㄠˋ ㄕˋ",e:"classroom",v:"phòng học"},
+{h:"學費",hs:"学费",p:"xuéfèi",z:"ㄒㄩㄝˊ ㄈㄟˋ",e:"tuition",v:"học phí"},
+{h:"電腦",hs:"电脑",p:"diànnǎo",z:"ㄉㄧㄢˋ ㄋㄠˇ",e:"computer",v:"máy tính"},
+{h:"課本",hs:"课本",p:"kèběn",z:"ㄎㄜˋ ㄅㄣˇ",e:"textbook",v:"sách giáo khoa"},
+{h:"忙",hs:"忙",p:"máng",z:"ㄇㄤˊ",e:"busy",v:"bận"},
+{h:"學期",hs:"学期",p:"xuéqí",z:"ㄒㄩㄝˊ ㄑㄧˊ",e:"semester",v:"học kỳ"},
+{h:"課",hs:"课",p:"kè",z:"ㄎㄜˋ",e:"class; lesson",v:"bài học; tiết học"},
+{h:"數學",hs:"数学",p:"shùxué",z:"ㄕㄨˋ ㄒㄩㄝˊ",e:"math",v:"toán"},
+{h:"成績",hs:"成绩",p:"chéngjī",z:"ㄔㄥˊ ㄐㄧ",e:"grades; results",v:"thành tích, điểm số"},
+{h:"上課",hs:"上课",p:"shàngkè",z:"ㄕㄤˋ ㄎㄜˋ",e:"to have class; class starts",v:"vào học, lên lớp"},
+{h:"問",hs:"问",p:"wèn",z:"ㄨㄣˋ",e:"to ask",v:"hỏi"},
+{h:"認真",hs:"认真",p:"rènzhēn",z:"ㄖㄣˋ ㄓㄣ",e:"serious; hard-working",v:"chăm chỉ, nghiêm túc"},
+{h:"可以",hs:"可以",p:"kěyǐ",z:"ㄎㄜˇ ㄧˇ",e:"can; may",v:"có thể; được"},
+{h:"為什麼",hs:"为什么",p:"wèishénme",z:"ㄨㄟˋ ㄕㄣˊ ㄇㄜ˙",e:"why",v:"tại sao"},
+{h:"請假",hs:"请假",p:"qǐngjià",z:"ㄑㄧㄥˇ ㄐㄧㄚˋ",e:"to ask for leave",v:"xin nghỉ"},
+{h:"下課",hs:"下课",p:"xiàkè",z:"ㄒㄧㄚˋ ㄎㄜˋ",e:"class ends",v:"tan học"},
+{h:"辦公室",hs:"办公室",p:"bàngōngshì",z:"ㄅㄢˋ ㄍㄨㄥ ㄕˋ",e:"office",v:"văn phòng"},
+{h:"問題",hs:"问题",p:"wèntí",z:"ㄨㄣˋ ㄊㄧˊ",e:"question; problem",v:"câu hỏi; vấn đề"},
+{h:"懂",hs:"懂",p:"dǒng",z:"ㄉㄨㄥˇ",e:"to understand",v:"hiểu"},
+{h:"意思",hs:"意思",p:"yìsi",z:"ㄧˋ ㄙ˙",e:"meaning",v:"ý nghĩa"},
+{h:"考試",hs:"考试",p:"kǎoshì",z:"ㄎㄠˇ ㄕˋ",e:"exam; to take an exam",v:"kỳ thi; thi"},
+{h:"準備",hs:"准备",p:"zhǔnbèi",z:"ㄓㄨㄣˇ ㄅㄟˋ",e:"to prepare",v:"chuẩn bị"},
+]},
+]},
+{n:9,lab:"8-2",t:"學校生活（二）",tp:"Xuéxiào shēnghuó (èr)",te:"School Life 2",parts:[
+{n:"生詞",w:[
+{h:"讀",hs:"读",p:"dú",z:"ㄉㄨˊ",e:"to read; to study",v:"đọc; học"},
+{h:"寫",hs:"写",p:"xiě",z:"ㄒㄧㄝˇ",e:"to write",v:"viết"},
+{h:"字",hs:"字",p:"zì",z:"ㄗˋ",e:"character; word",v:"chữ"},
+{h:"筆",hs:"笔",p:"bǐ",z:"ㄅㄧˇ",e:"pen",v:"bút"},
+{h:"男生",hs:"男生",p:"nánshēng",z:"ㄋㄢˊ ㄕㄥ",e:"boy; guy",v:"con trai; nam sinh"},
+{h:"女生",hs:"女生",p:"nǚshēng",z:"ㄋㄩˇ ㄕㄥ",e:"girl",v:"con gái; nữ sinh"},
+{h:"功課",hs:"功课",p:"gōngkè",z:"ㄍㄨㄥ ㄎㄜˋ",e:"homework",v:"bài tập về nhà"},
+{h:"怎麼",hs:"怎么",p:"zěnme",z:"ㄗㄣˇ ㄇㄜ˙",e:"how; how come",v:"như thế nào; sao"},
+{h:"容易",hs:"容易",p:"róngyì",z:"ㄖㄨㄥˊ ㄧˋ",e:"easy",v:"dễ"},
+{h:"難",hs:"难",p:"nán",z:"ㄋㄢˊ",e:"difficult",v:"khó"},
+{h:"如果",hs:"如果",p:"rúguǒ",z:"ㄖㄨˊ ㄍㄨㄛˇ",e:"if",v:"nếu"},
+{h:"語言",hs:"语言",p:"yǔyán",z:"ㄩˇ ㄧㄢˊ",e:"language",v:"ngôn ngữ"},
+{h:"學",hs:"学",p:"xué",z:"ㄒㄩㄝˊ",e:"to learn",v:"học"},
+{h:"可是",hs:"可是",p:"kěshì",z:"ㄎㄜˇ ㄕˋ",e:"but",v:"nhưng"},
+{h:"中學",hs:"中学",p:"zhōngxué",z:"ㄓㄨㄥ ㄒㄩㄝˊ",e:"middle and high school",v:"trường trung học"},
+{h:"練習",hs:"练习",p:"liànxí",z:"ㄌㄧㄢˋ ㄒㄧˊ",e:"to practice",v:"luyện tập"},
+{h:"漢字",hs:"汉字",p:"Hànzì",z:"ㄏㄢˋ ㄗˋ",e:"Chinese characters",v:"chữ Hán"},
+{h:"語法",hs:"语法",p:"yǔfǎ",z:"ㄩˇ ㄈㄚˇ",e:"grammar",v:"ngữ pháp"},
+{h:"句子",hs:"句子",p:"jùzi",z:"ㄐㄩˋ ㄗ˙",e:"sentence",v:"câu"},
+{h:"緊張",hs:"紧张",p:"jǐnzhāng",z:"ㄐㄧㄣˇ ㄓㄤ",e:"nervous",v:"căng thẳng, hồi hộp"},
+{h:"回答",hs:"回答",p:"huídá",z:"ㄏㄨㄟˊ ㄉㄚˊ",e:"to answer",v:"trả lời"},
+{h:"有用",hs:"有用",p:"yǒuyòng",z:"ㄧㄡˇ ㄩㄥˋ",e:"useful",v:"hữu ích"},
+{h:"快樂",hs:"快乐",p:"kuàilè",z:"ㄎㄨㄞˋ ㄌㄜˋ",e:"happy",v:"vui vẻ"},
+]},
+]},
+{n:10,lab:"9-1",t:"旅行（一）",tp:"Lǚxíng (yī)",te:"Traveling 1",parts:[
+{n:"生詞",w:[
+{h:"旅行",hs:"旅行",p:"lǚxíng",z:"ㄌㄩˇ ㄒㄧㄥˊ",e:"to travel",v:"du lịch"},
+{h:"坐",hs:"坐",p:"zuò",z:"ㄗㄨㄛˋ",e:"to sit; to take (a vehicle)",v:"ngồi; đi (xe)"},
+{h:"飛機",hs:"飞机",p:"fēijī",z:"ㄈㄟ ㄐㄧ",e:"airplane",v:"máy bay"},
+{h:"火車",hs:"火车",p:"huǒchē",z:"ㄏㄨㄛˇ ㄔㄜ",e:"train",v:"tàu hỏa"},
+{h:"公車",hs:"公车",p:"gōngchē",z:"ㄍㄨㄥ ㄔㄜ",e:"bus",v:"xe buýt"},
+{h:"放假",hs:"放假",p:"fàngjià",z:"ㄈㄤˋ ㄐㄧㄚˋ",e:"to be on holiday",v:"nghỉ lễ"},
+{h:"想",hs:"想",p:"xiǎng",z:"ㄒㄧㄤˇ",e:"to want to; to think",v:"muốn; nghĩ"},
+{h:"過",hs:"过",p:"guò",z:"ㄍㄨㄛˋ",e:"to cross; to pass",v:"qua; băng qua"},
+{h:"國家",hs:"国家",p:"guójiā",z:"ㄍㄨㄛˊ ㄐㄧㄚ",e:"country",v:"quốc gia"},
+{h:"寒假",hs:"寒假",p:"hánjià",z:"ㄏㄢˊ ㄐㄧㄚˋ",e:"winter vacation",v:"kỳ nghỉ đông"},
+{h:"華語",hs:"华语",p:"Huáyǔ",z:"ㄏㄨㄚˊ ㄩˇ",e:"Mandarin Chinese",v:"tiếng Hoa"},
+{h:"住",hs:"住",p:"zhù",z:"ㄓㄨˋ",e:"to live; to stay",v:"ở, sống"},
+{h:"快",hs:"快",p:"kuài",z:"ㄎㄨㄞˋ",e:"fast; soon",v:"nhanh; sắp"},
+{h:"慢",hs:"慢",p:"màn",z:"ㄇㄢˋ",e:"slow",v:"chậm"},
+{h:"飛機場",hs:"飞机场",p:"fēijīchǎng",z:"ㄈㄟ ㄐㄧ ㄔㄤˇ",e:"airport",v:"sân bay"},
+{h:"機場",hs:"机场",p:"jīchǎng",z:"ㄐㄧ ㄔㄤˇ",e:"airport (short for 飛機場)",v:"sân bay (nói gọn của 飛機場)"},
+{h:"旁邊",hs:"旁边",p:"pángbiān",z:"ㄆㄤˊ ㄅㄧㄢ",e:"beside",v:"bên cạnh"},
+{h:"旅館",hs:"旅馆",p:"lǚguǎn",z:"ㄌㄩˇ ㄍㄨㄢˇ",e:"hotel",v:"khách sạn"},
+{h:"地鐵",hs:"地铁",p:"dìtiě",z:"ㄉㄧˋ ㄊㄧㄝˇ",e:"subway (Taipei people say 捷運)",v:"tàu điện ngầm (người Đài Bắc nói 捷運)"},
+{h:"中間",hs:"中间",p:"zhōngjiān",z:"ㄓㄨㄥ ㄐㄧㄢ",e:"middle; between",v:"ở giữa"},
+{h:"洗手間",hs:"洗手间",p:"xǐshǒujiān",z:"ㄒㄧˇ ㄕㄡˇ ㄐㄧㄢ",e:"restroom",v:"nhà vệ sinh"},
+{h:"地圖",hs:"地图",p:"dìtú",z:"ㄉㄧˋ ㄊㄨˊ",e:"map",v:"bản đồ"},
+{h:"街",hs:"街",p:"jiē",z:"ㄐㄧㄝ",e:"street",v:"phố"},
+{h:"十字路口",hs:"十字路口",p:"shízì lùkǒu",z:"ㄕˊ ㄗˋ ㄌㄨˋ ㄎㄡˇ",e:"intersection",v:"ngã tư"},
+{h:"往",hs:"往",p:"wǎng",z:"ㄨㄤˇ",e:"toward",v:"về phía"},
+{h:"馬路",hs:"马路",p:"mǎlù",z:"ㄇㄚˇ ㄌㄨˋ",e:"road",v:"đường cái"},
+{h:"城市",hs:"城市",p:"chéngshì",z:"ㄔㄥˊ ㄕˋ",e:"city",v:"thành phố"},
+]},
+]},
+{n:11,lab:"9-2",t:"旅行（二）",tp:"Lǚxíng (èr)",te:"Traveling 2",parts:[
+{n:"生詞",w:[
+{h:"餐廳",hs:"餐厅",p:"cāntīng",z:"ㄘㄢ ㄊㄧㄥ",e:"restaurant",v:"nhà hàng"},
+{h:"外面",hs:"外面",p:"wàimiàn",z:"ㄨㄞˋ ㄇㄧㄢˋ",e:"outside",v:"bên ngoài"},
+{h:"站",hs:"站",p:"zhàn",z:"ㄓㄢˋ",e:"to stand; station",v:"đứng; trạm"},
+{h:"進",hs:"进",p:"jìn",z:"ㄐㄧㄣˋ",e:"to enter",v:"vào"},
+{h:"菜單",hs:"菜单",p:"càidān",z:"ㄘㄞˋ ㄉㄢ",e:"menu",v:"thực đơn"},
+{h:"湯",hs:"汤",p:"tāng",z:"ㄊㄤ",e:"soup",v:"canh, súp"},
+{h:"麵",hs:"面",p:"miàn",z:"ㄇㄧㄢˋ",e:"noodles",v:"mì"},
+{h:"包子",hs:"包子",p:"bāozi",z:"ㄅㄠ ㄗ˙",e:"steamed bun",v:"bánh bao"},
+{h:"肉",hs:"肉",p:"ròu",z:"ㄖㄡˋ",e:"meat",v:"thịt"},
+{h:"餃子",hs:"饺子",p:"jiǎozi",z:"ㄐㄧㄠˇ ㄗ˙",e:"dumplings",v:"sủi cảo"},
+{h:"菜",hs:"菜",p:"cài",z:"ㄘㄞˋ",e:"dish; vegetable",v:"món ăn; rau"},
+{h:"地方",hs:"地方",p:"dìfāng",z:"ㄉㄧˋ ㄈㄤ",e:"place",v:"nơi, chỗ"},
+{h:"果汁",hs:"果汁",p:"guǒzhī",z:"ㄍㄨㄛˇ ㄓ",e:"fruit juice",v:"nước ép trái cây"},
+{h:"遠",hs:"远",p:"yuǎn",z:"ㄩㄢˇ",e:"far",v:"xa"},
+{h:"離",hs:"离",p:"lí",z:"ㄌㄧˊ",e:"(distance) from",v:"cách"},
+{h:"近",hs:"近",p:"jìn",z:"ㄐㄧㄣˋ",e:"near",v:"gần"},
+{h:"參觀",hs:"参观",p:"cānguān",z:"ㄘㄢ ㄍㄨㄢ",e:"to visit (a place)",v:"tham quan"},
+{h:"畫",hs:"画",p:"huà",z:"ㄏㄨㄚˋ",e:"to draw, to paint; painting",v:"vẽ; bức tranh"},
+{h:"風景",hs:"风景",p:"fēngjǐng",z:"ㄈㄥ ㄐㄧㄥˇ",e:"scenery",v:"phong cảnh"},
+{h:"帶",hs:"带",p:"dài",z:"ㄉㄞˋ",e:"to bring; to take along",v:"mang; dẫn"},
+{h:"照相",hs:"照相",p:"zhàoxiàng",z:"ㄓㄠˋ ㄒㄧㄤˋ",e:"to take photos",v:"chụp ảnh"},
+{h:"手機",hs:"手机",p:"shǒujī",z:"ㄕㄡˇ ㄐㄧ",e:"cell phone",v:"điện thoại di động"},
+{h:"後面",hs:"后面",p:"hòumiàn",z:"ㄏㄡˋ ㄇㄧㄢˋ",e:"behind; back",v:"phía sau"},
+{h:"拿",hs:"拿",p:"ná",z:"ㄋㄚˊ",e:"to take; to hold",v:"cầm, lấy"},
+{h:"希望",hs:"希望",p:"xīwàng",z:"ㄒㄧ ㄨㄤˋ",e:"to hope",v:"hy vọng"},
+{h:"禮物",hs:"礼物",p:"lǐwù",z:"ㄌㄧˇ ㄨˋ",e:"gift",v:"quà"},
+{h:"給",hs:"给",p:"gěi",z:"ㄍㄟˇ",e:"to give; to, for",v:"cho"},
+{h:"不客氣",hs:"不客气",p:"bú kèqì",z:"ㄅㄨˊ ㄎㄜˋ ㄑㄧˋ",e:"you’re welcome",v:"đừng khách sáo"},
+{h:"高興",hs:"高兴",p:"gāoxìng",z:"ㄍㄠ ㄒㄧㄥˋ",e:"happy; glad",v:"vui"},
+{h:"計程車",hs:"计程车",p:"jìchéngchē",z:"ㄐㄧˋ ㄔㄥˊ ㄔㄜ",e:"taxi",v:"taxi"},
+{h:"去年",hs:"去年",p:"qùnián",z:"ㄑㄩˋ ㄋㄧㄢˊ",e:"last year",v:"năm ngoái"},
+{h:"今年",hs:"今年",p:"jīnnián",z:"ㄐㄧㄣ ㄋㄧㄢˊ",e:"this year",v:"năm nay"},
+{h:"明年",hs:"明年",p:"míngnián",z:"ㄇㄧㄥˊ ㄋㄧㄢˊ",e:"next year",v:"năm sau"},
+]},
+]}
+]},
 {id:"tw1",units:
 [
 {n:1,t:"歡迎你來臺灣！",tp:"Huānyíng nǐ lái Táiwān!",te:"Welcome to Taiwan!",parts:[
@@ -2168,7 +2585,7 @@ tw2:{
 {h:"除了賺錢，還可以認識新朋友，很適合我。",p:"Chúle zhuànqián, hái kěyǐ rènshì xīn péngyǒu, hěn shìhé wǒ.",y:"chú le zhuàn qián hái kě yǐ rèn shì xīn péng yǒu hěn shì hé wǒ",z:"ㄔㄨˊ ㄌㄜ˙ ㄓㄨㄢˋ ㄑㄧㄢˊ ㄏㄞˊ ㄎㄜˇ ㄧˇ ㄖㄣˋ ㄕˋ ㄒㄧㄣ ㄆㄥˊ ㄧㄡˇ ㄏㄣˇ ㄕˋ ㄏㄜˊ ㄨㄛˇ",e:"Besides earning money, I can meet new people too. It suits me perfectly.",v:"Ngoài kiếm tiền còn được quen bạn mới, rất hợp với mình."},
 {h:"好啦，月底發薪水，我請你喝飲料！",p:"Hǎo la, yuèdǐ fā xīnshuǐ, wǒ qǐng nǐ hē yǐnliào!",y:"hǎo la yuè dǐ fā xīn shuǐ wǒ qǐng nǐ hē yǐn liào",z:"ㄏㄠˇ ㄌㄚ˙ ㄩㄝˋ ㄉㄧˇ ㄈㄚ ㄒㄧㄣ ㄕㄨㄟˇ ㄨㄛˇ ㄑㄧㄥˇ ㄋㄧˇ ㄏㄜ ㄧㄣˇ ㄌㄧㄠˋ",e:"All right, when I get paid at the end of the month, drinks are on me!",v:"Rồi rồi, cuối tháng lãnh lương mình mời bạn uống nước!"}]},
 5:{tip:"不得了",te:"“Like crazy”: 熱鬧得不得了 means incredibly lively, 好吃得不得了 means insanely good.",tv:"“Khủng khiếp”: 熱鬧得不得了 = náo nhiệt kinh khủng.",s:[
-{h:"上個星期六，我第一次在台灣吃喜酒，超有趣的！",p:"Shàng ge xīngqíliù, wǒ dì yí cì zài Táiwān chī xǐjiǔ, chāo yǒuqù de!",y:"shàng ge xīng qí liù wǒ dì yí cì zài tái wān chī xǐ jiǔ chāo yǒu qù de",z:"ㄕㄤˋ ㄍㄜ˙ ㄒㄧㄥ ㄑㄧˊ ㄌㄧㄡˋ ㄨㄛˇ ㄉㄧˋ ㄧˊ ㄘˋ ㄗㄞˋ ㄊㄞˊ ㄨㄢ ㄔ ㄒㄧˇ ㄐㄧㄡˇ ㄔㄠ ㄧㄡˇ ㄑㄩˋ ㄉㄜ˙",e:"Last Saturday I went to my first wedding banquet in Taiwan. It was so fun!",v:"Thứ Bảy tuần trước, lần đầu mình đi ăn cưới ở Đài Loan, vui cực!"},
+{h:"上個星期六，我第一次在台灣吃喜酒，超有趣的！",p:"Shàng ge xīngqíliù, wǒ dì yī cì zài Táiwān chī xǐjiǔ, chāo yǒuqù de!",y:"shàng ge xīng qí liù wǒ dì yī cì zài tái wān chī xǐ jiǔ chāo yǒu qù de",z:"ㄕㄤˋ ㄍㄜ˙ ㄒㄧㄥ ㄑㄧˊ ㄌㄧㄡˋ ㄨㄛˇ ㄉㄧˋ ㄧ ㄘˋ ㄗㄞˋ ㄊㄞˊ ㄨㄢ ㄔ ㄒㄧˇ ㄐㄧㄡˇ ㄔㄠ ㄧㄡˇ ㄑㄩˋ ㄉㄜ˙",e:"Last Saturday I went to my first wedding banquet in Taiwan. It was so fun!",v:"Thứ Bảy tuần trước, lần đầu mình đi ăn cưới ở Đài Loan, vui cực!"},
 {h:"要包紅包，我還特別問同學包多少才好。",p:"Yào bāo hóngbāo, wǒ hái tèbié wèn tóngxué bāo duōshǎo cái hǎo.",y:"yào bāo hóng bāo wǒ hái tè bié wèn tóng xué bāo duō shǎo cái hǎo",z:"ㄧㄠˋ ㄅㄠ ㄏㄨㄥˊ ㄅㄠ ㄨㄛˇ ㄏㄞˊ ㄊㄜˋ ㄅㄧㄝˊ ㄨㄣˋ ㄊㄨㄥˊ ㄒㄩㄝˊ ㄅㄠ ㄉㄨㄛ ㄕㄠˇ ㄘㄞˊ ㄏㄠˇ",e:"You have to give a red envelope, so I asked my classmate how much would be right.",v:"Phải đi phong bì mừng, mình còn hỏi bạn học đi bao nhiêu thì được."},
 {h:"新郎穿西裝很帥，新娘換了三件禮服，每一件都好美。",p:"Xīnláng chuān xīzhuāng hěn shuài, xīnniáng huàn le sān jiàn lǐfú, měi yí jiàn dōu hǎo měi.",y:"xīn láng chuān xī zhuāng hěn shuài xīn niáng huàn le sān jiàn lǐ fú měi yí jiàn dōu hǎo měi",z:"ㄒㄧㄣ ㄌㄤˊ ㄔㄨㄢ ㄒㄧ ㄓㄨㄤ ㄏㄣˇ ㄕㄨㄞˋ ㄒㄧㄣ ㄋㄧㄤˊ ㄏㄨㄢˋ ㄌㄜ˙ ㄙㄢ ㄐㄧㄢˋ ㄌㄧˇ ㄈㄨˊ ㄇㄟˇ ㄧˊ ㄐㄧㄢˋ ㄉㄡ ㄏㄠˇ ㄇㄟˇ",e:"The groom looked great in his suit, and the bride changed into three gowns, each one beautiful.",v:"Chú rể mặc vest đẹp trai lắm, cô dâu thay ba bộ váy, bộ nào cũng đẹp."},
 {h:"喜宴熱鬧得不得了，菜多到吃不完。",p:"Xǐyàn rènào de bùdéliǎo, cài duō dào chī bù wán.",y:"xǐ yàn rè nào de bù dé liǎo cài duō dào chī bù wán",z:"ㄒㄧˇ ㄧㄢˋ ㄖㄜˋ ㄋㄠˋ ㄉㄜ˙ ㄅㄨˋ ㄉㄜˊ ㄌㄧㄠˇ ㄘㄞˋ ㄉㄨㄛ ㄉㄠˋ ㄔ ㄅㄨˋ ㄨㄢˊ",e:"The banquet was incredibly lively, with more food than we could finish.",v:"Tiệc náo nhiệt kinh khủng, đồ ăn nhiều tới ăn không hết."},
@@ -2211,7 +2628,7 @@ tw2:{
 {h:"這個星期天來我家包餃子吧，人多比較好玩！",p:"Zhège xīngqítiān lái wǒ jiā bāo jiǎozi ba, rén duō bǐjiào hǎowán!",y:"zhè ge xīng qí tiān lái wǒ jiā bāo jiǎo zi ba rén duō bǐ jiào hǎo wán",z:"ㄓㄜˋ ㄍㄜ˙ ㄒㄧㄥ ㄑㄧˊ ㄊㄧㄢ ㄌㄞˊ ㄨㄛˇ ㄐㄧㄚ ㄅㄠ ㄐㄧㄠˇ ㄗ˙ ㄅㄚ˙ ㄖㄣˊ ㄉㄨㄛ ㄅㄧˇ ㄐㄧㄠˋ ㄏㄠˇ ㄨㄢˊ",e:"Come make dumplings at my place this Sunday. The more the merrier!",v:"Chủ nhật này qua nhà mình gói sủi cảo đi, đông người mới vui!"},
 {h:"進門的時候記得脫鞋喔。",p:"Jìnmén de shíhòu jìde tuō xié ō.",y:"jìn mén de shí hòu jì de tuō xié ō",z:"ㄐㄧㄣˋ ㄇㄣˊ ㄉㄜ˙ ㄕˊ ㄏㄡˋ ㄐㄧˋ ㄉㄜ˙ ㄊㄨㄛ ㄒㄧㄝˊ ㄛ",e:"Remember to take off your shoes when you come in.",v:"Vào nhà nhớ cởi giày nha."},
 {h:"材料跟餡兒我都會先準備好，你們人來就好。",p:"Cáiliào gēn xiànr wǒ dōu huì xiān zhǔnbèi hǎo, nǐmen rén lái jiù hǎo.",y:"cái liào gēn xiàn r wǒ dōu huì xiān zhǔn bèi hǎo nǐ men rén lái jiù hǎo",z:"ㄘㄞˊ ㄌㄧㄠˋ ㄍㄣ ㄒㄧㄢˋ ㄦ ㄨㄛˇ ㄉㄡ ㄏㄨㄟˋ ㄒㄧㄢ ㄓㄨㄣˇ ㄅㄟˋ ㄏㄠˇ ㄋㄧˇ ㄇㄣ˙ ㄖㄣˊ ㄌㄞˊ ㄐㄧㄡˋ ㄏㄠˇ",e:"I’ll have the ingredients and filling ready. Just bring yourselves.",v:"Nguyên liệu với nhân mình chuẩn bị sẵn hết, mọi người tới là được."},
-{h:"我第一次包的時候包得超醜，一煮就破光光。",p:"Wǒ dì yí cì bāo de shíhòu bāo de chāo chǒu, yì zhǔ jiù pò guāngguāng.",y:"wǒ dì yí cì bāo de shí hòu bāo de chāo chǒu yì zhǔ jiù pò guāng guāng",z:"ㄨㄛˇ ㄉㄧˋ ㄧˊ ㄘˋ ㄅㄠ ㄉㄜ˙ ㄕˊ ㄏㄡˋ ㄅㄠ ㄉㄜ˙ ㄔㄠ ㄔㄡˇ ㄧˋ ㄓㄨˇ ㄐㄧㄡˋ ㄆㄛˋ ㄍㄨㄤ ㄍㄨㄤ",e:"My first ones were so ugly, and every one of them broke as soon as I boiled them.",v:"Lần đầu mình gói xấu hoắc, vừa luộc là vỡ sạch."},
+{h:"我第一次包的時候包得超醜，一煮就破光光。",p:"Wǒ dì yī cì bāo de shíhòu bāo de chāo chǒu, yì zhǔ jiù pò guāngguāng.",y:"wǒ dì yī cì bāo de shí hòu bāo de chāo chǒu yì zhǔ jiù pò guāng guāng",z:"ㄨㄛˇ ㄉㄧˋ ㄧ ㄘˋ ㄅㄠ ㄉㄜ˙ ㄕˊ ㄏㄡˋ ㄅㄠ ㄉㄜ˙ ㄔㄠ ㄔㄡˇ ㄧˋ ㄓㄨˇ ㄐㄧㄡˋ ㄆㄛˋ ㄍㄨㄤ ㄍㄨㄤ",e:"My first ones were so ugly, and every one of them broke as soon as I boiled them.",v:"Lần đầu mình gói xấu hoắc, vừa luộc là vỡ sạch."},
 {h:"韓國同學會帶泡菜來，他做的真的有夠好吃。",p:"Hánguó tóngxué huì dài pàocài lái, tā zuò de zhēn de yǒu gòu hǎochī.",y:"hán guó tóng xué huì dài pào cài lái tā zuò de zhēn de yǒu gòu hǎo chī",z:"ㄏㄢˊ ㄍㄨㄛˊ ㄊㄨㄥˊ ㄒㄩㄝˊ ㄏㄨㄟˋ ㄉㄞˋ ㄆㄠˋ ㄘㄞˋ ㄌㄞˊ ㄊㄚ ㄗㄨㄛˋ ㄉㄜ˙ ㄓㄣ ㄉㄜ˙ ㄧㄡˇ ㄍㄡˋ ㄏㄠˇ ㄔ",e:"Our Korean classmate is bringing kimchi. His is seriously good.",v:"Bạn Hàn Quốc sẽ mang kim chi tới, bạn ấy làm ngon dữ luôn."},
 {h:"越南同學要教我們做春捲，聽說做起來不難。",p:"Yuènán tóngxué yào jiāo wǒmen zuò chūnjuǎn, tīngshuō zuò qǐlái bù nán.",y:"yuè nán tóng xué yào jiāo wǒ men zuò chūn juǎn tīng shuō zuò qǐ lái bù nán",z:"ㄩㄝˋ ㄋㄢˊ ㄊㄨㄥˊ ㄒㄩㄝˊ ㄧㄠˋ ㄐㄧㄠ ㄨㄛˇ ㄇㄣ˙ ㄗㄨㄛˋ ㄔㄨㄣ ㄐㄩㄢˇ ㄊㄧㄥ ㄕㄨㄛ ㄗㄨㄛˋ ㄑㄧˇ ㄌㄞˊ ㄅㄨˋ ㄋㄢˊ",e:"Our Vietnamese classmate will teach us to make spring rolls. I hear it’s not hard.",v:"Bạn Việt Nam sẽ dạy tụi mình làm chả giò, nghe nói làm cũng không khó."},
 {h:"還有酸辣湯，一定讓你們吃飽再回家！",p:"Hái yǒu suānlà tāng, yídìng ràng nǐmen chībǎo zài huíjiā!",y:"hái yǒu suān là tāng yí dìng ràng nǐ men chī bǎo zài huí jiā",z:"ㄏㄞˊ ㄧㄡˇ ㄙㄨㄢ ㄌㄚˋ ㄊㄤ ㄧˊ ㄉㄧㄥˋ ㄖㄤˋ ㄋㄧˇ ㄇㄣ˙ ㄔ ㄅㄠˇ ㄗㄞˋ ㄏㄨㄟˊ ㄐㄧㄚ",e:"There’s hot and sour soup too. Nobody’s going home hungry!",v:"Còn có canh chua cay nữa, đảm bảo mọi người ăn no rồi mới về!"}]},
@@ -2255,8 +2672,303 @@ tw2:{
 {h:"伯伯還給我壓歲錢，我都是大人了，真不好意思！",p:"Bóbo hái gěi wǒ yāsuìqián, wǒ dōu shì dàrén le, zhēn bù hǎo yìsi!",y:"bó bo hái gěi wǒ yā suì qián wǒ dōu shì dà rén le zhēn bù hǎo yì si",z:"ㄅㄛˊ ㄅㄛ˙ ㄏㄞˊ ㄍㄟˇ ㄨㄛˇ ㄧㄚ ㄙㄨㄟˋ ㄑㄧㄢˊ ㄨㄛˇ ㄉㄡ ㄕˋ ㄉㄚˋ ㄖㄣˊ ㄌㄜ˙ ㄓㄣ ㄅㄨˋ ㄏㄠˇ ㄧˋ ㄙ˙",e:"My friend’s uncle even gave me New Year’s money. I’m an adult already, how embarrassing!",v:"Bác còn lì xì cho mình, mình lớn rồi mà, ngại ghê!"},
 {h:"吃完年夜飯，大家一邊聊天一邊守歲，十二點就放鞭炮。",p:"Chīwán niányèfàn, dàjiā yìbiān liáotiān yìbiān shǒusuì, shí’èr diǎn jiù fàng biānpào.",y:"chī wán nián yè fàn dà jiā yì biān liáo tiān yì biān shǒu suì shí èr diǎn jiù fàng biān pào",z:"ㄔ ㄨㄢˊ ㄋㄧㄢˊ ㄧㄝˋ ㄈㄢˋ ㄉㄚˋ ㄐㄧㄚ ㄧˋ ㄅㄧㄢ ㄌㄧㄠˊ ㄊㄧㄢ ㄧˋ ㄅㄧㄢ ㄕㄡˇ ㄙㄨㄟˋ ㄕˊ ㄦˋ ㄉㄧㄢˇ ㄐㄧㄡˋ ㄈㄤˋ ㄅㄧㄢ ㄆㄠˋ",e:"After dinner everyone stayed up chatting, and at midnight we set off firecrackers.",v:"Ăn cơm tất niên xong, mọi người vừa trò chuyện vừa thức đón giao thừa, 12 giờ thì đốt pháo."},
 {h:"新年快樂，恭喜發財，紅包拿來！",p:"Xīnnián kuàilè, gōngxǐ fācái, hóngbāo nálái!",y:"xīn nián kuài lè gōng xǐ fā cái hóng bāo ná lái",z:"ㄒㄧㄣ ㄋㄧㄢˊ ㄎㄨㄞˋ ㄌㄜˋ ㄍㄨㄥ ㄒㄧˇ ㄈㄚ ㄘㄞˊ ㄏㄨㄥˊ ㄅㄠ ㄋㄚˊ ㄌㄞˊ",e:"Happy New Year, wishing you wealth, now hand over the red envelope!",v:"Chúc mừng năm mới, cung hỷ phát tài, lì xì đây nào!"}]}}};
+/* ================= graded activities (練習) =================
+   Original questions written for this workbook, not from the textbooks or the TOCFL.
+   c passage, q question, o options (the first one is right; shuffled on screen),
+   f completed sentence, p its pinyin, e / v explanation in English / Vietnamese */
+const QUIZ={
+tocfl1:{
+1:[
+{c:"",q:"我＿＿林，叫林美美。",o:["姓","叫","是","在"],f:"我姓林，叫林美美。",p:"Wǒ xìng Lín, jiào Lín Měiměi.",e:"姓 introduces the surname only. 叫 comes before the full name or given name.",v:"姓 dùng để nói họ. 叫 đứng trước tên đầy đủ hoặc tên gọi."},
+{c:"",q:"我是越南人，你＿＿？",o:["呢","嗎","都","也"],f:"我是越南人，你呢？",p:"Wǒ shì Yuènán rén, nǐ ne?",e:"呢 bounces the same question back: “and you?” 嗎 needs a full sentence before it, as in 你是越南人嗎？",v:"呢 dùng để hỏi ngược lại: “còn bạn?”. 嗎 cần một câu đầy đủ phía trước: 你是越南人嗎？"},
+{c:"",q:"王先生是老師，王太太＿＿是老師。",o:["也","都","呢","叫"],f:"王先生是老師，王太太也是老師。",p:"Wáng xiānshēng shì lǎoshī, Wáng tàitai yě shì lǎoshī.",e:"也 means “also” and goes before the verb. 都 needs a plural subject, such as 他們都是老師.",v:"也 = “cũng”, đứng trước động từ. 都 cần chủ ngữ số nhiều: 他們都是老師."},
+{c:"",q:"咖啡、茶，我＿＿喜歡。",o:["都","呢","和","很多"],f:"咖啡、茶，我都喜歡。",p:"Kāfēi, chá, wǒ dōu xǐhuān.",e:"Two things are listed first, so 都 (“both”) sums them up. It always goes before the verb.",v:"Đã liệt kê hai thứ nên dùng 都 (“cả hai”) để gom lại, luôn đứng trước động từ."},
+{c:"",q:"他＿＿日本工作。",o:["在","是","姓","叫"],f:"他在日本工作。",p:"Tā zài Rìběn gōngzuò.",e:"在 + place + verb tells where an action happens: “He works in Japan.”",v:"在 + nơi chốn + động từ cho biết hành động xảy ra ở đâu: “Anh ấy làm việc ở Nhật.”"},
+{c:"",q:"A：你叫什麼名字？　B：＿＿",o:["我叫陳小明。","我是台灣人。","我喜歡中文。","他是陳先生。"],f:"A：你叫什麼名字？　B：我叫陳小明。",p:"A: Nǐ jiào shénme míngzi?  B: Wǒ jiào Chén Xiǎomíng.",e:"The question asks for a name, so answer with 我叫…. The others give nationality, a hobby, or talk about someone else.",v:"Câu hỏi hỏi tên nên trả lời 我叫…. Các câu khác nói quốc tịch, sở thích hoặc nói về người khác."},
+{c:"",q:"你是＿＿國人？",o:["哪","那","什麼","誰"],f:"你是哪國人？",p:"Nǐ shì nǎ guó rén?",e:"Ask nationality with 哪國人 (“which country”). 那 (nà, “that”) looks similar but isn’t a question word.",v:"Hỏi quốc tịch dùng 哪國人 (“nước nào”). 那 (nà, “kia”) nhìn giống nhưng không phải từ để hỏi."},
+{c:"你好！我姓李，是英文老師。我是美國人，現在在台灣工作。我很喜歡台灣。",q:"李老師在哪裡工作？",o:["台灣","美國","英國","日本"],f:"",p:"Nǐ hǎo! Wǒ xìng Lǐ, shì Yīngwén lǎoshī. Wǒ shì Měiguó rén, xiànzài zài Táiwān gōngzuò. Wǒ hěn xǐhuān Táiwān.",e:"The key words are 現在在台灣工作. 美國 is where the teacher comes from, and 英文 is the subject taught.",v:"Từ khóa là 現在在台灣工作. 美國 là quê của thầy/cô, còn 英文 là môn dạy."}],
+2:[
+{c:"",q:"A：這是＿＿？　B：這是我姐姐。",o:["誰","什麼","哪裡","多少"],f:"A：這是誰？　B：這是我姐姐。",p:"A: Zhè shì shéi?  B: Zhè shì wǒ jiějie.",e:"The answer is a person, so ask with 誰 (“who”). Use 什麼 for things.",v:"Câu trả lời là người nên hỏi bằng 誰 (“ai”). 什麼 dùng cho đồ vật."},
+{c:"",q:"我＿＿有哥哥，只有一個弟弟。",o:["沒","不","很","都"],f:"我沒有哥哥，只有一個弟弟。",p:"Wǒ méi yǒu gēge, zhǐyǒu yí ge dìdi.",e:"有 is always negated with 沒, never 不. So it is 沒有, not 不有.",v:"有 luôn phủ định bằng 沒, không bao giờ dùng 不: nói 沒有, không nói 不有."},
+{c:"",q:"你家有＿＿個人？",o:["幾","多","哪","誰"],f:"你家有幾個人？",p:"Nǐ jiā yǒu jǐ ge rén?",e:"Use 幾 + measure word for small numbers. The word 個 after the blank is your clue.",v:"幾 + lượng từ dùng cho số nhỏ. Chữ 個 sau chỗ trống là gợi ý."},
+{c:"",q:"這＿＿照片很漂亮。",o:["張","本","杯","支"],f:"這張照片很漂亮。",p:"Zhè zhāng zhàopiàn hěn piàoliàng.",e:"張 is the measure word for flat things such as photos, tickets and tables. 本 is for books, 杯 for cups of drink, 支 for phones and pens.",v:"張 là lượng từ cho vật phẳng như ảnh, vé, bàn. 本 cho sách, 杯 cho ly nước, 支 cho điện thoại, bút."},
+{c:"",q:"我媽媽的媽媽有兩個小孩：我媽媽和我舅舅。她有一個女兒、一個＿＿。",o:["兒子","弟弟","哥哥","爸爸"],f:"我媽媽的媽媽有兩個小孩：我媽媽和我舅舅。她有一個女兒、一個兒子。",p:"Wǒ māma de māma yǒu liǎng ge xiǎohái: Wǒ māma hé wǒ jiùjiu. Tā yǒu yí ge nǚ’ér, yí ge érzi.",e:"From the grandmother’s point of view, her two children are a daughter (女兒) and a son (兒子). 舅舅 means mother’s brother.",v:"Từ góc nhìn của bà, hai người con là một con gái (女兒) và một con trai (兒子). 舅舅 là cậu."},
+{c:"",q:"我來介紹，這是我的朋友。＿＿",o:["很高興認識你。","我不記得你。","你家有幾個人？","他是二年級。"],f:"我來介紹，這是我的朋友。很高興認識你。",p:"Wǒ lái jièshào, zhè shì wǒ de péngyǒu. Hěn gāoxìng rènshì nǐ.",e:"When someone is introduced to you, say 很高興認識你 (“nice to meet you”). The others don’t respond to an introduction.",v:"Khi được giới thiệu với ai, nói 很高興認識你 (“rất vui được quen bạn”). Các câu còn lại không hợp để đáp lại."},
+{c:"",q:"你＿＿高？",o:["高不","不高","很不","高很"],f:"你高不高？",p:"Nǐ gāo bù gāo?",e:"A-not-A question: 高不高 = “tall or not?” No 嗎 is needed.",v:"Câu hỏi dạng A不A: 高不高 = “có cao không?”. Không cần thêm 嗎."},
+{c:"我家有四個人：爸爸、媽媽、妹妹和我。爸爸很高，媽媽不高。我是大學生，妹妹是高中生。",q:"哪一個是對的？",o:["妹妹不是大學生。","媽媽很高。","我有一個姐姐。","家裡有五個人。"],f:"",p:"Wǒ jiā yǒu sì ge rén: Bàba, māma, mèimei hé wǒ. Bàba hěn gāo, māma bù gāo. Wǒ shì dàxuéshēng, mèimei shì gāozhōngshēng.",e:"妹妹是高中生, so she is not a university student. The text says 媽媽不高, 四個人, and mentions only a younger sister.",v:"妹妹是高中生 nên không phải sinh viên. Bài viết 媽媽不高, 四個人 và chỉ có em gái."}],
+3:[
+{c:"",q:"今天是星期三，昨天是星期＿＿。",o:["二","四","三","一"],f:"今天是星期三，昨天是星期二。",p:"Jīntiān shì xīngqí sān, zuótiān shì xīngqí èr.",e:"昨天 is yesterday, so go one day back from Wednesday: 星期二, Tuesday.",v:"昨天 là hôm qua, lùi một ngày từ thứ Tư: 星期二 (thứ Ba)."},
+{c:"",q:"我每天早上七點＿＿，八點去學校。",o:["起床","睡覺","洗澡完","晚上"],f:"我每天早上七點起床，八點去學校。",p:"Wǒ měitiān zǎoshàng qī diǎn qǐchuáng, bā diǎn qù xuéxiào.",e:"At seven in the morning, before school, you get up (起床). 睡覺 means to sleep.",v:"Bảy giờ sáng trước khi đi học thì thức dậy (起床). 睡覺 là đi ngủ."},
+{c:"",q:"＿＿他很累，所以他不想去。",o:["因為","如果","所以","還是"],f:"因為他很累，所以他不想去。",p:"Yīnwèi tā hěn lèi, suǒyǐ tā bù xiǎng qù.",e:"因為…所以… is a pair: “because … so …”. In Chinese you can use both in one sentence.",v:"因為…所以… đi thành cặp: “vì … nên …”. Tiếng Trung dùng cả hai trong một câu."},
+{c:"",q:"我昨天睡了八＿＿。",o:["個小時","點","點鐘","分"],f:"我昨天睡了八個小時。",p:"Wǒ zuótiān shuì le bā ge xiǎoshí.",e:"小時 counts how long. 八點 is a point in time, eight o’clock.",v:"小時 chỉ khoảng thời gian dài bao lâu. 八點 là thời điểm: tám giờ."},
+{c:"",q:"我每天＿＿腳踏車去學校。",o:["騎","坐","開","走"],f:"我每天騎腳踏車去學校。",p:"Wǒ měitiān qí jiǎotàchē qù xuéxiào.",e:"You 騎 anything you straddle: bikes, scooters, horses. 坐 is for riding as a passenger and 開 is for driving a car.",v:"騎 dùng cho xe phải ngồi dạng chân: xe đạp, xe máy, ngựa. 坐 là đi với tư cách hành khách, 開 là lái ô tô."},
+{c:"",q:"A：現在幾點？　B：＿＿",o:["三點二十分。","三個小時。","星期三。","三月二十日。"],f:"A：現在幾點？　B：三點二十分。",p:"A: Xiànzài jǐ diǎn?  B: Sān diǎn èr shí fēn.",e:"幾點 asks for clock time. 三個小時 is a length of time, and the others are a weekday and a date.",v:"幾點 hỏi giờ trên đồng hồ. 三個小時 là khoảng thời gian, còn lại là thứ và ngày tháng."},
+{c:"",q:"我＿＿喝咖啡，一天喝三杯！",o:["常常","什麼","哪裡","不"],f:"我常常喝咖啡，一天喝三杯！",p:"Wǒ chángcháng hē kāfēi, yì tiān hē sān bēi!",e:"常常 (“often”) fits three cups a day. 不 would contradict the second half.",v:"常常 (“thường xuyên”) hợp với ba ly một ngày. 不 sẽ mâu thuẫn với vế sau."},
+{c:"今天我六點就起床了，早上上課，下午工作，晚上九點回家。現在我想洗澡、睡覺。",q:"他現在覺得怎麼樣？",o:["很累","很餓","很早","很好吃"],f:"",p:"Jīntiān wǒ liù diǎn jiù qǐchuáng le, zǎoshàng shàngkè, xiàwǔ gōngzuò, wǎnshàng jiǔ diǎn huíjiā. Xiànzài wǒ xiǎng xǐzǎo, shuìjiào.",e:"A long day plus wanting to shower and sleep means he is tired. Nothing in the text mentions food.",v:"Một ngày dài, chỉ muốn tắm rồi ngủ nên là mệt. Bài không nhắc gì đến ăn uống."}],
+4:[
+{c:"",q:"他唱歌唱＿＿很好聽。",o:["得","的","了","在"],f:"他唱歌唱得很好聽。",p:"Tā chànggē chàng de hěn hǎotīng.",e:"Verb + 得 + description says how well an action is done. 的 links a noun to its description, as in 我的書.",v:"Động từ + 得 + mô tả cho biết làm việc đó thế nào. 的 nối với danh từ, như 我的書."},
+{c:"",q:"我想＿＿朋友一起去看電影。",o:["跟","給","從","到"],f:"我想跟朋友一起去看電影。",p:"Wǒ xiǎng gēn péngyǒu yìqǐ qù kàn diànyǐng.",e:"跟…一起 means “together with …”. 給 is “to, for” and 從 is “from”.",v:"跟…一起 = “cùng với …”. 給 là “cho”, 從 là “từ”."},
+{c:"",q:"週末我們去＿＿足球吧！",o:["踢","打","跑","玩球"],f:"週末我們去踢足球吧！",p:"Zhōumò wǒmen qù tī zúqiú ba!",e:"Soccer uses the foot, so the verb is 踢 (“kick”). 打 is for ball games played with the hands or a racket: 打籃球, 打網球.",v:"Bóng đá dùng chân nên động từ là 踢. 打 dùng cho môn chơi bằng tay hoặc vợt: 打籃球, 打網球."},
+{c:"",q:"我們的球隊＿＿了，大家都很高興！",o:["贏","輸","走","教"],f:"我們的球隊贏了，大家都很高興！",p:"Wǒmen de qiúduì yíng le, dàjiā dōu hěn gāoxìng!",e:"Everyone is happy, so the team won (贏). 輸 means to lose.",v:"Ai cũng vui nên đội mình thắng (贏). 輸 là thua."},
+{c:"",q:"你＿＿游泳嗎？",o:["會","打","得","比"],f:"你會游泳嗎？",p:"Nǐ huì yóuyǒng ma?",e:"會 is for skills you have learned, like swimming, driving or speaking a language. 打 needs a ball game after it.",v:"會 dùng cho kỹ năng phải học mới biết như bơi, lái xe, nói ngoại ngữ. 打 phải đi với môn bóng."},
+{c:"",q:"電影七點開始，我們六點半見。電影開始＿＿，可以先買飲料。",o:["以前","以後","附近","現在"],f:"電影七點開始，我們六點半見。電影開始以前，可以先買飲料。",p:"Diànyǐng qī diǎn kāishǐ, wǒmen liù diǎn bàn jiàn. Diànyǐng kāishǐ yǐqián, kěyǐ xiān mǎi yǐnliào.",e:"You meet at 6:30 and the film starts at 7:00, so there is time before (以前) it starts. 以後 means after.",v:"Gặp lúc 6:30, phim bắt đầu lúc 7:00 nên có thời gian trước khi (以前) phim bắt đầu. 以後 là sau khi."},
+{c:"",q:"A：明天一起去跑步，好嗎？　B：不好意思，＿＿",o:["我明天沒空。","我去過兩次。","跑得很快。","電影很好看。"],f:"A：明天一起去跑步，好嗎？　B：不好意思，我明天沒空。",p:"A: Míngtiān yìqǐ qù pǎobù, hǎo ma?  B: Bù hǎo yìsi, wǒ míngtiān méi kòng.",e:"不好意思 signals a polite refusal, so give a reason: 我明天沒空 (“I’m not free tomorrow”).",v:"不好意思 báo hiệu từ chối lịch sự, nên nêu lý do: 我明天沒空 (“mai mình không rảnh”)."},
+{c:"小美的生日是星期六。她請朋友到家裡吃飯、聽音樂、唱歌。她不會跳舞，可是她覺得看朋友跳舞很有趣。",q:"小美不會做什麼？",o:["跳舞","唱歌","聽音樂","請朋友"],f:"",p:"Xiǎoměi de shēngrì shì xīngqí liù. Tā qǐng péngyǒu dào jiālǐ chīfàn, tīng yīnyuè, chànggē. Tā bú huì tiàowǔ, kěshì tā juéde kàn péngyǒu tiàowǔ hěn yǒuqù.",e:"The text says 她不會跳舞. She enjoys watching her friends dance, but doesn’t know how to dance herself.",v:"Bài viết 她不會跳舞. Cô ấy thích xem bạn nhảy, nhưng bản thân không biết nhảy."}],
+5:[
+{c:"",q:"我想寫信＿＿媽媽。",o:["給","從","在","跟"],f:"我想寫信給媽媽。",p:"Wǒ xiǎng xiě xìn gěi māma.",e:"Verb + 給 + person marks who receives it: 寫信給媽媽, “write a letter to Mom”.",v:"Động từ + 給 + người chỉ người nhận: 寫信給媽媽, “viết thư cho mẹ”."},
+{c:"",q:"我要去＿＿寄信。",o:["郵局","銀行","圖書館","餐廳"],f:"我要去郵局寄信。",p:"Wǒ yào qù yóujú jì xìn.",e:"You mail (寄) letters at the post office. A bank (銀行) is for money and a library for books.",v:"Gửi (寄) thư ở bưu điện. Ngân hàng (銀行) là để giao dịch tiền, thư viện để mượn sách."},
+{c:"",q:"＿＿我家走到學校要十分鐘。",o:["從","到","在","離"],f:"從我家走到學校要十分鐘。",p:"Cóng wǒ jiā zǒu dào xuéxiào yào shí fēnzhōng.",e:"從 A 到 B means “from A to B”. 離 gives a distance and goes in the middle: 我家離學校很近.",v:"從 A 到 B = “từ A đến B”. 離 nói khoảng cách và đứng giữa: 我家離學校很近."},
+{c:"",q:"A：＿＿，洗手間在哪裡？　B：在前面。",o:["請問","謝謝","不客氣","再見"],f:"A：請問，洗手間在哪裡？　B：在前面。",p:"A: Qǐngwèn, xǐshǒujiān zài nǎlǐ?  B: Zài qiánmiàn.",e:"Start a question to a stranger with 請問 (“excuse me, may I ask”). Save 謝謝 for after the answer.",v:"Hỏi người lạ thì mở đầu bằng 請問 (“cho hỏi”). 謝謝 để nói sau khi được trả lời."},
+{c:"",q:"我沒帶錢，可以跟你＿＿一百塊嗎？",o:["借","給","寄","花"],f:"我沒帶錢，可以跟你借一百塊嗎？",p:"Wǒ méi dài qián, kěyǐ gēn nǐ jiè yì bǎi kuài ma?",e:"跟 + person + 借 means “borrow from”. 給 would mean to give and doesn’t work with 跟你 here.",v:"跟 + người + 借 = “mượn của ai”. 給 là đưa cho, không đi với 跟你 ở đây."},
+{c:"",q:"銀行在郵局的＿＿，過馬路就到了。",o:["對面","裡面","上面","中間"],f:"銀行在郵局的對面，過馬路就到了。",p:"Yínháng zài yóujú de duìmiàn, guò mǎlù jiù dào le.",e:"If you only need to cross the road, it’s on the opposite side: 對面.",v:"Chỉ cần băng qua đường là tới, nên nó ở phía đối diện: 對面."},
+{c:"",q:"我下了課＿＿回家。",o:["就","很","呢","嗎"],f:"我下了課就回家。",p:"Wǒ xià le kè jiù huíjiā.",e:"V了…就… means “as soon as … then …”: after class I go straight home.",v:"V了…就… = “vừa … xong là …”: tan học là mình về nhà ngay."},
+{c:"圖書館在學校裡面，前面有一家咖啡店。我常常先去買咖啡，然後去圖書館看書。圖書館裡面不可以喝咖啡，所以我在外面喝。",q:"他在哪裡喝咖啡？",o:["圖書館外面","圖書館裡面","教室裡面","家裡"],f:"",p:"Túshūguǎn zài xuéxiào lǐmiàn, qiánmiàn yǒu yì jiā kāfēi diàn. Wǒ chángcháng xiān qù mǎi kāfēi, ránhòu qù túshūguǎn kànshū. Túshūguǎn lǐmiàn bù kěyǐ hē kāfēi, suǒyǐ wǒ zài wàimiàn hē.",e:"The rule is 裡面不可以喝咖啡, so the last sentence says 我在外面喝: outside the library.",v:"Quy định là 裡面不可以喝咖啡, nên câu cuối nói 我在外面喝: uống bên ngoài thư viện."}],
+6:[
+{c:"",q:"（打電話）「＿＿，請問王小姐在嗎？」",o:["喂","嗨吧","歡迎","再見"],f:"（打電話）「喂，請問王小姐在嗎？」",p:"(dǎ diànhuà) “Wéi, qǐngwèn Wáng xiǎojiě zài ma?”",e:"喂 is how you answer or open a phone call. In Taiwan it is said wéi.",v:"喂 dùng khi mở đầu cuộc gọi. Ở Đài Loan đọc là wéi."},
+{c:"",q:"我已經吃了三碗飯，很＿＿了！",o:["飽","餓","香","甜"],f:"我已經吃了三碗飯，很飽了！",p:"Wǒ yǐjīng chī le sān wǎn fàn, hěn bǎo le!",e:"After three bowls you are full (飽). 餓 (hungry) is the opposite.",v:"Ăn ba chén rồi thì no (飽). 餓 (đói) là nghĩa ngược lại."},
+{c:"",q:"現在三點半，我等了他半＿＿小時。",o:["個","點","分","次"],f:"現在三點半，我等了他半個小時。",p:"Xiànzài sān diǎn bàn, wǒ děng le tā bàn ge xiǎoshí.",e:"Half an hour is 半個小時. The measure word 個 goes between 半 and 小時.",v:"Nửa tiếng là 半個小時. Lượng từ 個 đứng giữa 半 và 小時."},
+{c:"",q:"A：這是送你的水果。　B：＿＿",o:["謝謝，你太客氣了！","不客氣。","我不認識你。","水果在哪裡？"],f:"A：這是送你的水果。　B：謝謝，你太客氣了！",p:"A: Zhè shì sòng nǐ de shuǐguǒ.  B: Xièxie, nǐ tài kèqì le!",e:"The guest gives you a gift, so thank them and say they’re too kind. 不客氣 (“you’re welcome”) is what the giver says next.",v:"Khách tặng quà thì cảm ơn và nói họ khách sáo quá. 不客氣 là câu người tặng đáp lại sau đó."},
+{c:"",q:"手機在桌子＿＿，你沒看到嗎？",o:["上面","開會","從","已經"],f:"手機在桌子上面，你沒看到嗎？",p:"Shǒujī zài zhuōzi shàngmiàn, nǐ méi kàndào ma?",e:"Noun + 上面 means “on top of”. The other options aren’t positions.",v:"Danh từ + 上面 = “trên”. Các lựa chọn khác không chỉ vị trí."},
+{c:"",q:"他＿＿回家了，你明天再來找他吧。",o:["已經","一些","大家","歡迎"],f:"他已經回家了，你明天再來找他吧。",p:"Tā yǐjīng huíjiā le, nǐ míngtiān zài lái zhǎo tā ba.",e:"已經…了 means “already”. He has gone, so come back tomorrow.",v:"已經…了 = “đã … rồi”. Anh ấy về rồi nên mai quay lại."},
+{c:"",q:"你可以幫我的＿＿嗎？",o:["忙","幫忙","用","玩"],f:"你可以幫我的忙嗎？",p:"Nǐ kěyǐ bāng wǒ de máng ma?",e:"幫忙 is a separable word: 幫我的忙 or 幫我, never 幫忙我.",v:"幫忙 là từ ly hợp: nói 幫我的忙 hoặc 幫我, không nói 幫忙我."},
+{c:"小王今天請朋友到家裡玩。他買了蘋果、香蕉和一些飲料，可是忘了買冰淇淋。朋友說：「沒關係，水果也很甜！」",q:"小王沒買什麼？",o:["冰淇淋","蘋果","香蕉","飲料"],f:"",p:"Xiǎo Wáng jīntiān qǐng péngyǒu dào jiālǐ wán. Tā mǎi le píngguǒ, xiāngjiāo hé yìxiē yǐnliào, kěshì wàng le mǎi bīngqílín. Péngyǒu shuō: “Méiguānxi, shuǐguǒ yě hěn tián!”",e:"忘了買冰淇淋 means he forgot to buy ice cream. The other three are on his shopping list.",v:"忘了買冰淇淋 = quên mua kem. Ba món còn lại đều đã mua."}],
+7:[
+{c:"",q:"這件衣服＿＿錢？",o:["多少","多","幾個","什麼"],f:"這件衣服多少錢？",p:"Zhè jiàn yīfú duōshǎo qián?",e:"多少錢 is the fixed way to ask a price.",v:"多少錢 là cách hỏi giá cố định."},
+{c:"",q:"哥哥＿＿我高。",o:["比","跟","和","一樣"],f:"哥哥比我高。",p:"Gēge bǐ wǒ gāo.",e:"A 比 B + adjective means “A is more … than B”. With 跟 you would need 一樣高 at the end.",v:"A 比 B + tính từ = “A … hơn B”. Nếu dùng 跟 thì cuối câu phải có 一樣高."},
+{c:"",q:"你要咖啡＿＿茶？",o:["還是","和是","或是嗎","也是"],f:"你要咖啡還是茶？",p:"Nǐ yào kāfēi háishì chá?",e:"In a question that offers a choice, “or” is 還是.",v:"Trong câu hỏi lựa chọn, “hay là” là 還是."},
+{c:"",q:"這雙鞋子太貴了，可以＿＿一點嗎？",o:["便宜","貴","新","長"],f:"這雙鞋子太貴了，可以便宜一點嗎？",p:"Zhè shuāng xiézi tài guì le, kěyǐ piányí yìdiǎn ma?",e:"You want a lower price, so ask for 便宜一點 (“a bit cheaper”). It’s handy at night markets.",v:"Muốn giảm giá thì nói 便宜一點 (“rẻ hơn chút”). Rất hữu ích ở chợ đêm."},
+{c:"",q:"我的包包跟你的＿＿，都是黑色的。",o:["一樣","比較","一共","一點"],f:"我的包包跟你的一樣，都是黑色的。",p:"Wǒ de bāobāo gēn nǐ de yíyàng, dōu shì hēisè de.",e:"A 跟 B 一樣 means “A is the same as B”. Both bags are black.",v:"A 跟 B 一樣 = “A giống B”. Cả hai túi đều màu đen."},
+{c:"",q:"褲子八百，襪子一百，＿＿九百塊。",o:["一共","一樣","一點","一起"],f:"褲子八百，襪子一百，一共九百塊。",p:"Kùzi bā bǎi, wàzi yì bǎi, yígòng jiǔ bǎi kuài.",e:"800 + 100 = 900, so you need 一共 (“in total”). 一起 means doing something together.",v:"800 + 100 = 900 nên dùng 一共 (“tổng cộng”). 一起 là cùng nhau làm gì đó."},
+{c:"",q:"這條裙子太＿＿了，有沒有長一點的？",o:["短","長","貴","新"],f:"這條裙子太短了，有沒有長一點的？",p:"Zhè tiáo qúnzi tài duǎn le, yǒu méi yǒu cháng yìdiǎn de?",e:"She asks for a longer one, so this one is too short (短).",v:"Cô ấy hỏi cái dài hơn nên cái này quá ngắn (短)."},
+{c:"小美想買照相機。新的要一萬兩千塊，舊的只要六千塊。她覺得新的太貴，所以買了舊的。",q:"小美花了多少錢？",o:["六千塊","一萬兩千塊","一萬八千塊","兩千塊"],f:"",p:"Xiǎoměi xiǎng mǎi zhàoxiàngjī. Xīn de yào yí wàn liǎng qiān kuài, jiù de zhǐyào liù qiān kuài. Tā juéde xīn de tài guì, suǒyǐ mǎi le jiù de.",e:"She bought the old one (買了舊的), which costs 六千塊. 一萬兩千 is the price of the new one.",v:"Cô ấy mua cái cũ (買了舊的) giá 六千塊. 一萬兩千 là giá cái mới."}],
+8:[
+{c:"",q:"我不＿＿這個字的意思，可以問老師嗎？",o:["懂","問","忙","準備"],f:"我不懂這個字的意思，可以問老師嗎？",p:"Wǒ bù dǒng zhège zì de yìsi, kěyǐ wèn lǎoshī ma?",e:"懂 means to understand, and you ask the teacher because you don’t understand.",v:"懂 là hiểu. Vì không hiểu nên mới hỏi thầy cô."},
+{c:"",q:"明天有考試，今天晚上我要好好＿＿。",o:["準備","請假","下課","休假"],f:"明天有考試，今天晚上我要好好準備。",p:"Míngtiān yǒu kǎoshì, jīntiān wǎnshàng wǒ yào hǎohǎo zhǔnbèi.",e:"You prepare (準備) the night before an exam. 請假 means to ask for time off.",v:"Tối trước ngày thi thì chuẩn bị (準備). 請假 là xin nghỉ."},
+{c:"",q:"我生病了，今天要跟老師＿＿。",o:["請假","上課","考試","問題"],f:"我生病了，今天要跟老師請假。",p:"Wǒ shēngbìng le, jīntiān yào gēn lǎoshī qǐngjià.",e:"When you’re sick, you ask the teacher for leave: 跟老師請假.",v:"Bị bệnh thì xin thầy cô nghỉ: 跟老師請假."},
+{c:"",q:"A：＿＿你沒來上課？　B：因為我生病了。",o:["為什麼","怎麼樣","什麼時候","哪裡"],f:"A：為什麼你沒來上課？　B：因為我生病了。",p:"A: Wèishénme nǐ méi lái shàngkè?  B: Yīnwèi wǒ shēngbìng le.",e:"The answer starts with 因為 (“because”), so the question must be 為什麼 (“why”).",v:"Câu trả lời bắt đầu bằng 因為 (“vì”) nên câu hỏi phải là 為什麼 (“tại sao”)."},
+{c:"",q:"她很＿＿，每天都練習寫字，所以成績很好。",o:["認真","短","貴","難"],f:"她很認真，每天都練習寫字，所以成績很好。",p:"Tā hěn rènzhēn, měitiān dōu liànxí xiězì, suǒyǐ chéngjī hěn hǎo.",e:"認真 describes someone who works hard and takes things seriously, which explains the good grades.",v:"認真 tả người chăm chỉ, nghiêm túc, nên mới có điểm tốt."},
+{c:"",q:"老師，我可以問一個＿＿嗎？",o:["問題","意思","課本","學期"],f:"老師，我可以問一個問題嗎？",p:"Lǎoshī, wǒ kěyǐ wèn yí ge wèntí ma?",e:"問問題 means “ask a question”: the first 問 is the verb and 問題 is the noun.",v:"問問題 = “hỏi một câu hỏi”: 問 đầu là động từ, 問題 là danh từ."},
+{c:"",q:"上課的時候＿＿用手機嗎？",o:["可以","會不會","為什麼","什麼"],f:"上課的時候可以用手機嗎？",p:"Shàngkè de shíhòu kěyǐ yòng shǒujī ma?",e:"可以 asks for permission. 會不會 already makes a question, so it can’t be combined with 嗎.",v:"可以 dùng để xin phép. 會不會 đã là câu hỏi nên không thêm 嗎 được."},
+{c:"這學期我有五門課。我最喜歡數學課，因為老師很有趣。中文課的考試很多，可是我的成績不錯。",q:"他為什麼喜歡數學課？",o:["因為老師很有趣。","因為考試很多。","因為成績不錯。","因為課很少。"],f:"",p:"Zhè xuéqí wǒ yǒu wǔ mén kè. Wǒ zuì xǐhuān shùxué kè, yīnwèi lǎoshī hěn yǒuqù. Zhōngwén kè de kǎoshì hěn duō, kěshì wǒ de chéngjī búcuò.",e:"The reason comes right after 因為: 老師很有趣. Lots of exams and good grades describe the Chinese class.",v:"Lý do nằm ngay sau 因為: 老師很有趣. Thi nhiều và điểm tốt là nói về lớp tiếng Trung."}],
+9:[
+{c:"",q:"這個漢字＿＿寫？",o:["怎麼","什麼","哪","多少"],f:"這個漢字怎麼寫？",p:"Zhège Hànzì zěnme xiě?",e:"怎麼 + verb asks how to do something: “How do you write this character?”",v:"怎麼 + động từ hỏi cách làm: “Chữ này viết thế nào?”."},
+{c:"",q:"中文語法不難，＿＿漢字很難寫。",o:["可是","所以","因為","如果"],f:"中文語法不難，可是漢字很難寫。",p:"Zhōngwén yǔfǎ bù nán, kěshì Hànzì hěn nán xiě.",e:"Easy grammar and hard characters are a contrast, so use 可是 (“but”).",v:"Ngữ pháp dễ nhưng chữ Hán khó: hai ý đối lập nên dùng 可是 (“nhưng”)."},
+{c:"",q:"＿＿明天下雨，我們就不去了。",o:["如果","所以","還是","為什麼"],f:"如果明天下雨，我們就不去了。",p:"Rúguǒ míngtiān xiàyǔ, wǒmen jiù bú qù le.",e:"如果…就… means “if … then …”. 所以 (“so”) introduces a result, not a condition.",v:"如果…就… = “nếu … thì …”. 所以 (“nên”) nêu kết quả, không phải điều kiện."},
+{c:"",q:"考試以前，我很＿＿，手一直流汗。",o:["緊張","容易","有用","快樂"],f:"考試以前，我很緊張，手一直流汗。",p:"Kǎoshì yǐqián, wǒ hěn jǐnzhāng, shǒu yìzhí liúhàn.",e:"Sweaty hands before an exam mean you’re nervous: 緊張.",v:"Tay đổ mồ hôi trước khi thi là đang hồi hộp: 緊張."},
+{c:"",q:"老師問問題，學生＿＿問題。",o:["回答","容易","寫字","考試"],f:"老師問問題，學生回答問題。",p:"Lǎoshī wèn wèntí, xuéshēng huídá wèntí.",e:"The pair is 問 (ask) and 回答 (answer).",v:"Cặp từ là 問 (hỏi) và 回答 (trả lời)."},
+{c:"",q:"A：中文難不難？　B：＿＿",o:["不難，很有趣。","我會說中文。","他是中文老師。","對，我學中文。"],f:"A：中文難不難？　B：不難，很有趣。",p:"A: Zhōngwén nán bù nán?  B: Bù nán, hěn yǒuqù.",e:"難不難 asks for an opinion on difficulty, so answer 難 or 不難. 對 answers yes/no statements, not A-not-A questions.",v:"難不難 hỏi ý kiến về độ khó nên trả lời 難 hoặc 不難. 對 không dùng để đáp câu hỏi dạng A不A."},
+{c:"",q:"我每天跟台灣朋友聊天，＿＿說中文。",o:["練習","容易","緊張","句子"],f:"我每天跟台灣朋友聊天，練習說中文。",p:"Wǒ měitiān gēn Táiwān péngyǒu liáotiān, liànxí shuō Zhōngwén.",e:"練習 + verb means to practise doing something: 練習說中文.",v:"練習 + động từ = luyện tập làm gì: 練習說中文."},
+{c:"我覺得學語言，每天練習最有用。我每天寫五個句子，請朋友幫我看。有時候我寫錯了，可是我不緊張，因為朋友會教我。",q:"他每天做什麼？",o:["寫五個句子","教朋友中文","看五本書","考試"],f:"",p:"Wǒ juéde xué yǔyán, měitiān liànxí zuì yǒuyòng. Wǒ měitiān xiě wǔ ge jùzi, qǐng péngyǒu bāng wǒ kàn. Yǒushíhòu wǒ xiě cuò le, kěshì wǒ bù jǐnzhāng, yīnwèi péngyǒu huì jiāo wǒ.",e:"The text says 我每天寫五個句子. The friend teaches him, not the other way round.",v:"Bài viết 我每天寫五個句子. Bạn dạy anh ấy chứ không phải ngược lại."}],
+10:[
+{c:"",q:"我們＿＿飛機去日本。",o:["坐","騎","走","開車"],f:"我們坐飛機去日本。",p:"Wǒmen zuò fēijī qù Rìběn.",e:"坐 is used for any transport where you are a passenger: 坐飛機, 坐火車, 坐公車.",v:"坐 dùng cho phương tiện mà mình là hành khách: 坐飛機, 坐火車, 坐公車."},
+{c:"",q:"＿＿前走，到十字路口右轉。",o:["往","從","離","在"],f:"往前走，到十字路口右轉。",p:"Wǎng qián zǒu, dào shízì lùkǒu yòuzhuǎn.",e:"往 + direction + verb means “go toward”: 往前走, go straight ahead.",v:"往 + hướng + động từ = “đi về phía”: 往前走, đi thẳng."},
+{c:"",q:"你去＿＿日本嗎？",o:["過","了嗎","在","得"],f:"你去過日本嗎？",p:"Nǐ qùguò Rìběn ma?",e:"Verb + 過 asks about life experience: “Have you ever been to Japan?”",v:"Động từ + 過 hỏi về trải nghiệm: “Bạn từng đi Nhật chưa?”."},
+{c:"",q:"旅館在銀行跟郵局的＿＿。",o:["中間","上面","往","馬路"],f:"旅館在銀行跟郵局的中間。",p:"Lǚguǎn zài yínháng gēn yóujú de zhōngjiān.",e:"With two landmarks (A 跟 B), use 中間, “between”.",v:"Có hai mốc (A 跟 B) thì dùng 中間, “ở giữa”."},
+{c:"",q:"他說話說得太＿＿了，我聽不懂。",o:["快","遠","近","容易"],f:"他說話說得太快了，我聽不懂。",p:"Tā shuōhuà shuō de tài kuài le, wǒ tīng bù dǒng.",e:"If you can’t follow someone, they are speaking too fast (快).",v:"Nghe không kịp là do nói quá nhanh (快)."},
+{c:"",q:"A：請問，機場怎麼去？　B：＿＿",o:["你可以坐地鐵去。","機場很大。","我去過機場。","我明天去。"],f:"A：請問，機場怎麼去？　B：你可以坐地鐵去。",p:"A: Qǐngwèn, jīchǎng zěnme qù?  B: Nǐ kěyǐ zuò dìtiě qù.",e:"怎麼去 asks how to get there, so the answer needs a way of travelling.",v:"怎麼去 hỏi đi bằng cách nào nên phải trả lời phương tiện."},
+{c:"",q:"我不知道路，我們看一下＿＿吧。",o:["地圖","飛機","寒假","國家"],f:"我不知道路，我們看一下地圖吧。",p:"Wǒ bù zhīdào lù, wǒmen kàn yíxià dìtú ba.",e:"If you don’t know the way, look at a map: 地圖.",v:"Không biết đường thì xem bản đồ: 地圖."},
+{c:"寒假的時候，我想去台南旅行三天。我打算坐火車去，因為比較便宜。旅館在火車站旁邊，很方便。",q:"他為什麼坐火車？",o:["比較便宜","比較快","旅館有火車","他不喜歡飛機"],f:"",p:"Hánjià de shíhòu, wǒ xiǎng qù Táinán lǚxíng sān tiān. Wǒ dǎsuàn zuò huǒchē qù, yīnwèi bǐjiào piányí. Lǚguǎn zài huǒchē zhàn pángbiān, hěn fāngbiàn.",e:"因為比較便宜 is the stated reason. The hotel being near the station explains why it is convenient, not why he picked the train.",v:"Lý do nêu rõ là 因為比較便宜. Khách sạn gần ga giải thích vì sao tiện, không phải lý do chọn tàu."}],
+11:[
+{c:"",q:"我家＿＿學校很近，走路五分鐘。",o:["離","從","在","往"],f:"我家離學校很近，走路五分鐘。",p:"Wǒ jiā lí xuéxiào hěn jìn, zǒulù wǔ fēnzhōng.",e:"A 離 B 近/遠 gives the distance between two places. 從 needs 到: 從我家到學校….",v:"A 離 B 近/遠 nói khoảng cách giữa hai nơi. 從 cần đi với 到: 從我家到學校…."},
+{c:"",q:"（在餐廳）「不好意思，請給我＿＿，我想看看有什麼菜。」",o:["菜單","地圖","手機","禮物"],f:"（在餐廳）「不好意思，請給我菜單，我想看看有什麼菜。」",p:"(zài cāntīng) “Bù hǎo yìsi, qǐng gěi wǒ càidān, wǒ xiǎng kànkàn yǒu shénme cài.”",e:"To see what dishes there are, you need the menu: 菜單.",v:"Muốn xem có món gì thì cần thực đơn: 菜單."},
+{c:"",q:"A：謝謝你的禮物！　B：＿＿",o:["不客氣。","對不起。","請問。","再見。"],f:"A：謝謝你的禮物！　B：不客氣。",p:"A: Xièxie nǐ de lǐwù!  B: Bú kèqì.",e:"不客氣 is the standard reply to 謝謝. In Taiwan you’ll also hear 不會.",v:"不客氣 là câu đáp lại 謝謝. Ở Đài Loan còn hay nghe 不會."},
+{c:"",q:"＿＿我在越南，今年我在台灣，明年我想去日本。",o:["去年","昨天","明天","以後"],f:"去年我在越南，今年我在台灣，明年我想去日本。",p:"Qùnián wǒ zài Yuènán, jīnnián wǒ zài Táiwān, míngnián wǒ xiǎng qù Rìběn.",e:"The years run in order: 去年 (last year), 今年 (this year), 明年 (next year).",v:"Các năm theo thứ tự: 去年 (năm ngoái), 今年 (năm nay), 明年 (năm sau)."},
+{c:"",q:"外面下雨，別忘了＿＿雨傘。",o:["帶","站","進","畫"],f:"外面下雨，別忘了帶雨傘。",p:"Wàimiàn xiàyǔ, bié wàng le dài yǔsǎn.",e:"帶 means to take something along with you. 站 is to stand and 進 is to enter.",v:"帶 là mang theo. 站 là đứng, 進 là vào."},
+{c:"",q:"這裡的＿＿很漂亮，我要多照幾張相。",o:["風景","果汁","計程車","菜單"],f:"這裡的風景很漂亮，我要多照幾張相。",p:"Zhèlǐ de fēngjǐng hěn piàoliàng, wǒ yào duō zhào jǐ zhāng xiàng.",e:"You photograph beautiful scenery: 風景.",v:"Chụp ảnh phong cảnh đẹp: 風景."},
+{c:"",q:"外面下雨，請＿＿來坐吧！",o:["進","出","站","拿"],f:"外面下雨，請進來坐吧！",p:"Wàimiàn xiàyǔ, qǐng jìnlái zuò ba!",e:"It’s raining outside, so the host invites you to come in: 進來.",v:"Bên ngoài mưa nên chủ nhà mời vào: 進來."},
+{c:"昨天我們去一家有名的餐廳。外面站了很多人，我們等了四十分鐘。我點了牛肉麵，朋友點了餃子。湯很好喝，可是果汁太甜了。",q:"哪一個是對的？",o:["他們等了很久。","餐廳裡沒有人。","朋友點了麵。","果汁很好喝。"],f:"",p:"Zuótiān wǒmen qù yì jiā yǒumíng de cāntīng. Wàimiàn zhàn le hěn duō rén, wǒmen děng le sì shí fēnzhōng. Wǒ diǎn le niúròumiàn, péngyǒu diǎn le jiǎozi. Tāng hěn hǎohē, kěshì guǒzhī tài tián le.",e:"等了四十分鐘 is a long wait. The friend ordered 餃子, and the juice was 太甜 (“too sweet”).",v:"等了四十分鐘 là đợi lâu. Bạn gọi 餃子, còn nước ép thì 太甜 (“quá ngọt”)."}]},
+tw1:{
+1:[
+{c:"",q:"你＿＿喝什麼？",o:["要","姓","請問","叫"],f:"你要喝什麼？",p:"Nǐ yào hē shénme?",e:"要 + verb asks what someone wants: “What would you like to drink?”",v:"要 + động từ hỏi người ta muốn gì: “Bạn muốn uống gì?”."},
+{c:"",q:"他是日本人＿＿？",o:["嗎","呢","什麼","哪"],f:"他是日本人嗎？",p:"Tā shì Rìběn rén ma?",e:"嗎 turns a full statement into a yes/no question. 呢 would only bounce a question back.",v:"嗎 biến câu kể đầy đủ thành câu hỏi có/không. 呢 chỉ dùng để hỏi ngược lại."},
+{c:"",q:"A：歡迎你來台灣！　B：＿＿",o:["謝謝！","不客氣！","對不起！","是嗎人？"],f:"A：歡迎你來台灣！　B：謝謝！",p:"A: Huānyíng nǐ lái Táiwān!  B: Xièxie!",e:"Someone welcomes you, so say 謝謝. 不客氣 is the reply after someone thanks you.",v:"Người ta chào mừng thì mình nói 謝謝. 不客氣 dùng khi người khác cảm ơn mình."},
+{c:"",q:"我＿＿喝咖啡，我喝茶。",o:["不","是","嗎","很"],f:"我不喝咖啡，我喝茶。",p:"Wǒ bù hē kāfēi, wǒ hē chá.",e:"不 negates habits and preferences: “I don’t drink coffee.” 很 only goes before adjectives and feelings.",v:"不 phủ định thói quen, sở thích: “Mình không uống cà phê”. 很 chỉ đứng trước tính từ hoặc từ cảm xúc."},
+{c:"",q:"烏龍茶很＿＿，你要不要喝？",o:["好喝","好吃","喜歡","客氣"],f:"烏龍茶很好喝，你要不要喝？",p:"Wūlóngchá hěn hǎohē, nǐ yào bú yào hē?",e:"Use 好喝 for drinks and 好吃 for food.",v:"好喝 dùng cho đồ uống, 好吃 dùng cho đồ ăn."}],
+2:[
+{c:"",q:"這＿＿照片是誰的？",o:["張","個人","本","杯"],f:"這張照片是誰的？",p:"Zhè zhāng zhàopiàn shì shéi de?",e:"張 is the measure word for flat things like photos.",v:"張 là lượng từ cho vật phẳng như ảnh."},
+{c:"",q:"我＿＿有兄弟姐妹。",o:["沒","不","很","都"],f:"我沒有兄弟姐妹。",p:"Wǒ méi yǒu xiōngdì jiěmèi.",e:"有 is negated with 沒, never 不.",v:"有 phủ định bằng 沒, không dùng 不."},
+{c:"",q:"這是我爸爸＿＿書。",o:["的","得","是","有"],f:"這是我爸爸的書。",p:"Zhè shì wǒ bàba de shū.",e:"的 marks possession: 我爸爸的書, “my dad’s book”.",v:"的 chỉ sở hữu: 我爸爸的書, “sách của ba mình”."},
+{c:"",q:"A：你家有幾個人？　B：＿＿",o:["五個人。","五張。","他們是台灣人。","我姐姐很漂亮。"],f:"A：你家有幾個人？　B：五個人。",p:"A: Nǐ jiā yǒu jǐ ge rén?  B: Wǔ ge rén.",e:"幾個人 asks for a number of people. 張 counts photos, not people.",v:"幾個人 hỏi số người. 張 đếm ảnh, không đếm người."},
+{c:"",q:"我姐姐、妹妹＿＿很漂亮。",o:["都","呢","嗎","沒"],f:"我姐姐、妹妹都很漂亮。",p:"Wǒ jiějie, mèimei dōu hěn piàoliàng.",e:"Two people are listed, so 都 sums them up: “both are pretty”.",v:"Liệt kê hai người nên dùng 都 để gom lại: “cả hai đều đẹp”."}],
+3:[
+{c:"",q:"我很喜歡＿＿網球。",o:["打","踢","看書","聽"],f:"我很喜歡打網球。",p:"Wǒ hěn xǐhuān dǎ wǎngqiú.",e:"打 is the verb for racket and hand ball games. 踢 is only for soccer.",v:"打 dùng cho các môn chơi bằng vợt hoặc tay. 踢 chỉ dùng cho bóng đá."},
+{c:"",q:"我們明天去看電影，你覺得＿＿？",o:["怎麼樣","什麼人","誰","多少"],f:"我們明天去看電影，你覺得怎麼樣？",p:"Wǒmen míngtiān qù kàn diànyǐng, nǐ juéde zěnmeyàng?",e:"…怎麼樣？ after a suggestion means “how about it?”",v:"…怎麼樣？ sau lời đề nghị nghĩa là “thấy sao?”."},
+{c:"",q:"你想看美國電影＿＿台灣電影？",o:["還是","也","都","和嗎"],f:"你想看美國電影還是台灣電影？",p:"Nǐ xiǎng kàn Měiguó diànyǐng háishì Táiwān diànyǐng?",e:"還是 offers a choice in a question: “A or B?”",v:"還是 đưa ra lựa chọn trong câu hỏi: “A hay B?”."},
+{c:"",q:"A：晚上一起去吃越南菜吧！　B：＿＿",o:["好啊！","不客氣。","我是越南人嗎？","菜很多人。"],f:"A：晚上一起去吃越南菜吧！　B：好啊！",p:"A: Wǎnshàng yìqǐ qù chī Yuènán cài ba!  B: Hǎo a!",e:"吧 makes a suggestion, and 好啊 (“sure!”) accepts it.",v:"吧 là lời đề nghị, 好啊 (“được đó!”) là đồng ý."},
+{c:"",q:"今天早上我去游泳，下午去＿＿籃球。",o:["打","踢","做菜","聽"],f:"今天早上我去游泳，下午去打籃球。",p:"Jīntiān zǎoshàng wǒ qù yóuyǒng, xiàwǔ qù dǎ lánqiú.",e:"Basketball is played by hand, so it’s 打籃球.",v:"Bóng rổ chơi bằng tay nên là 打籃球."}],
+4:[
+{c:"",q:"我要買三＿＿包子。",o:["個","杯","張","支"],f:"我要買三個包子。",p:"Wǒ yào mǎi sān ge bāozi.",e:"個 is the general measure word and works for buns. 杯 is for drinks and 支 for phones.",v:"個 là lượng từ chung, dùng cho bánh bao. 杯 cho đồ uống, 支 cho điện thoại."},
+{c:"",q:"A：外帶嗎？　B：對，＿＿",o:["我要外帶。","我要內用。","一共多少？","我不買。"],f:"A：外帶嗎？　B：對，我要外帶。",p:"A: Wàidài ma?  B: Duì, wǒ yào wàidài.",e:"外帶 is take-away, the opposite of 內用 (eat in). 對 means yes, so the answer must match.",v:"外帶 là mang đi, ngược với 內用 (ăn tại chỗ). 對 là đúng nên câu sau phải khớp."},
+{c:"",q:"這支手機太＿＿了，我買便宜的。",o:["貴","便宜","近","熱"],f:"這支手機太貴了，我買便宜的。",p:"Zhè zhī shǒujī tài guì le, wǒ mǎi piányí de.",e:"太貴了 explains why you choose the cheap one instead.",v:"太貴了 giải thích vì sao chọn cái rẻ."},
+{c:"",q:"一個包子二十五塊，兩個一共＿＿塊。",o:["五十","二十五","二十七","一百"],f:"一個包子二十五塊，兩個一共五十塊。",p:"Yí ge bāozi èr shí wǔ kuài, liǎng ge yígòng wǔ shí kuài.",e:"25 × 2 = 50. 一共 asks for the total.",v:"25 × 2 = 50. 一共 là tổng cộng."},
+{c:"",q:"包子冷了，請＿＿我微波一下。",o:["幫","給我","跟","賣"],f:"包子冷了，請幫我微波一下。",p:"Bāozi lěng le, qǐng bāng wǒ wéibō yíxià.",e:"幫我 + verb asks someone to do something for you. This is what you’d say at 7-Eleven.",v:"幫我 + động từ là nhờ ai làm giúp. Câu này rất hay dùng ở 7-Eleven."}],
+5:[
+{c:"",q:"這家店的牛肉麵＿＿好吃了！",o:["太","很","不","都"],f:"這家店的牛肉麵太好吃了！",p:"Zhè jiā diàn de niúròumiàn tài hǎochī le!",e:"太…了 is a pair meaning “so …!” 很 isn’t used with this exclaiming 了.",v:"太…了 đi thành cặp, nghĩa là “… quá!”. 很 không đi với 了 cảm thán này."},
+{c:"",q:"我做飯做＿＿不好。",o:["得","的","了","很"],f:"我做飯做得不好。",p:"Wǒ zuòfàn zuò de bù hǎo.",e:"Verb + 得 + description says how well you do it. When there is an object, repeat the verb: 做飯做得….",v:"Động từ + 得 + mô tả cho biết làm tốt hay không. Có tân ngữ thì lặp lại động từ: 做飯做得…."},
+{c:"",q:"我＿＿吃辣，因為我怕辣。",o:["不敢","敢","一定","最"],f:"我不敢吃辣，因為我怕辣。",p:"Wǒ bù gǎn chī là, yīnwèi wǒ pà là.",e:"You’re afraid of spicy food (怕辣), so you don’t dare to eat it: 不敢.",v:"Sợ cay (怕辣) nên không dám ăn: 不敢."},
+{c:"",q:"這碗湯有一點＿＿，我不能喝。",o:["辣","好喝","有名","好吃"],f:"這碗湯有一點辣，我不能喝。",p:"Zhè wǎn tāng yǒu yìdiǎn là, wǒ bù néng hē.",e:"有一點 + adjective is used for something unpleasant. You wouldn’t say 有一點好喝.",v:"有一點 + tính từ dùng cho điều không vừa ý. Không nói 有一點好喝."},
+{c:"",q:"我昨天＿＿牛肉麵，很好吃。",o:["吃了","吃嗎","不吃","明天吃"],f:"我昨天吃了牛肉麵，很好吃。",p:"Wǒ zuótiān chī le niúròumiàn, hěn hǎochī.",e:"昨天 plus a finished action takes 了 after the verb.",v:"昨天 với hành động đã xong thì thêm 了 sau động từ."}],
+6:[
+{c:"",q:"圖書館在宿舍的＿＿。",o:["旁邊","附近的","哪裡","風景"],f:"圖書館在宿舍的旁邊。",p:"Túshūguǎn zài sùshè de pángbiān.",e:"Place + 的 + position word: 宿舍的旁邊, “beside the dorm”. 附近的 has an extra 的, and 哪裡 would make a question.",v:"Nơi chốn + 的 + từ chỉ vị trí: 宿舍的旁邊, “bên cạnh ký túc xá”. 附近的 thừa 的, 哪裡 là từ để hỏi."},
+{c:"",q:"學校＿＿山上，很遠。",o:["在","有","是在的","去"],f:"學校在山上，很遠。",p:"Xuéxiào zài shānshàng, hěn yuǎn.",e:"Thing + 在 + place says where something is. 有 works the other way round: 山上有學校.",v:"Vật + 在 + nơi chốn cho biết vật ở đâu. 有 thì đảo lại: 山上有學校."},
+{c:"",q:"宿舍樓下＿＿一家便利商店。",o:["有","在","去","到"],f:"宿舍樓下有一家便利商店。",p:"Sùshè lóuxià yǒu yì jiā biànlì shāngdiàn.",e:"Place + 有 + thing says what exists there: “There is a store downstairs.”",v:"Nơi chốn + 有 + vật cho biết ở đó có gì: “Dưới lầu có một cửa hàng”."},
+{c:"",q:"A：你們學校遠不遠？　B：＿＿",o:["不遠，很近。","在山上嗎？","學校很漂亮。","對，學校。"],f:"A：你們學校遠不遠？　B：不遠，很近。",p:"A: Nǐmen xuéxiào yuǎn bù yuǎn?  B: Bù yuǎn, hěn jìn.",e:"遠不遠 needs 遠 or 不遠 in the answer. 很近 (“close”) backs it up.",v:"遠不遠 cần trả lời 遠 hoặc 不遠. 很近 (“gần”) bổ sung thêm."},
+{c:"",q:"我們去教室＿＿上課。",o:["裡面","外面的","上","遠"],f:"我們去教室裡面上課。",p:"Wǒmen qù jiàoshì lǐmiàn shàngkè.",e:"Class happens inside the classroom: 教室裡面.",v:"Học ở trong phòng học: 教室裡面."}],
+7:[
+{c:"",q:"我們早上九點＿＿KTV門口見。",o:["在","有","是","從"],f:"我們早上九點在KTV門口見。",p:"Wǒmen zǎoshàng jiǔ diǎn zài KTV ménkǒu jiàn.",e:"在 + place + 見 means “meet at …”.",v:"在 + nơi chốn + 見 = “gặp ở …”."},
+{c:"",q:"我最近很＿＿，沒有時間看電影。",o:["忙","有空","早","快"],f:"我最近很忙，沒有時間看電影。",p:"Wǒ zuìjìn hěn máng, méi yǒu shíjiān kàn diànyǐng.",e:"No time means you’re busy (忙). 有空 is the opposite.",v:"Không có thời gian tức là bận (忙). 有空 là nghĩa ngược lại."},
+{c:"",q:"A：你什麼時候有空？　B：＿＿",o:["星期六下午。","在大安站。","兩個小時。","跟朋友。"],f:"A：你什麼時候有空？　B：星期六下午。",p:"A: Nǐ shénme shíhòu yǒukòng?  B: Xīngqí liù xiàwǔ.",e:"什麼時候 asks when. The others answer where, how long and with whom.",v:"什麼時候 hỏi khi nào. Các câu khác trả lời ở đâu, bao lâu, với ai."},
+{c:"",q:"我每天＿＿八點到十點上課。",o:["從","比","離","跟"],f:"我每天從八點到十點上課。",p:"Wǒ měitiān cóng bā diǎn dào shí diǎn shàngkè.",e:"從…到… gives start and end times: “from eight to ten”.",v:"從…到… chỉ thời gian bắt đầu và kết thúc: “từ tám đến mười giờ”."},
+{c:"",q:"下次再一起唱歌吧！＿＿見！",o:["下次","昨天","以前","最近"],f:"下次再一起唱歌吧！下次見！",p:"Xiàcì zài yìqǐ chànggē ba! Xiàcì jiàn!",e:"You’re planning to meet again, so say 下次見 (“see you next time”).",v:"Hẹn gặp lại nên nói 下次見 (“lần sau gặp”)."}],
+8:[
+{c:"",q:"高鐵＿＿火車快。",o:["比","跟","最","一樣"],f:"高鐵比火車快。",p:"Gāotiě bǐ huǒchē kuài.",e:"A 比 B + adjective compares two things. 跟 would need 一樣快.",v:"A 比 B + tính từ để so sánh. Dùng 跟 thì phải có 一樣快."},
+{c:"",q:"我們打算＿＿火車去台南。",o:["坐","騎","走","開"],f:"我們打算坐火車去台南。",p:"Wǒmen dǎsuàn zuò huǒchē qù Táinán.",e:"You’re a passenger on a train, so it’s 坐火車. 騎 is for bikes and scooters.",v:"Đi tàu là hành khách nên dùng 坐火車. 騎 dùng cho xe đạp, xe máy."},
+{c:"",q:"台南的小吃又便宜＿＿好吃。",o:["又","也是","都","還是"],f:"台南的小吃又便宜又好吃。",p:"Táinán de xiǎochī yòu piányí yòu hǎochī.",e:"又…又… links two qualities: “both cheap and tasty”.",v:"又…又… nối hai tính chất: “vừa rẻ vừa ngon”."},
+{c:"",q:"A：你怎麼去台南？　B：＿＿",o:["坐高鐵去。","跟同學去。","星期六去。","去吃小吃。"],f:"A：你怎麼去台南？　B：坐高鐵去。",p:"A: Nǐ zěnme qù Táinán?  B: Zuò gāotiě qù.",e:"怎麼去 asks for the means of transport. The others answer who with, when and why.",v:"怎麼去 hỏi phương tiện. Các câu khác trả lời đi với ai, khi nào, để làm gì."},
+{c:"",q:"高鐵很快，＿＿票很貴。",o:["可是","所以","因為","又"],f:"高鐵很快，可是票很貴。",p:"Gāotiě hěn kuài, kěshì piào hěn guì.",e:"Fast but expensive is a contrast, so use 可是.",v:"Nhanh nhưng đắt là hai ý đối lập nên dùng 可是."}],
+9:[
+{c:"",q:"我想去台東玩三＿＿。",o:["天","號","點","月"],f:"我想去台東玩三天。",p:"Wǒ xiǎng qù Táidōng wán sān tiān.",e:"三天 counts days. 三號 is a date, and months need 個: 三個月.",v:"三天 đếm số ngày. 三號 là ngày trong tháng, còn tháng cần 個: 三個月."},
+{c:"",q:"你＿＿寫完功課，就可以出去玩。",o:["先","先寫","別","明天才"],f:"你先寫完功課，就可以出去玩。",p:"Nǐ xiān xiě wán gōngkè, jiù kěyǐ chūqù wán.",e:"先…就… puts things in order: finish your homework first. The verb 寫 is already in the sentence.",v:"先…就… xếp thứ tự: làm xong bài trước đã. Động từ 寫 đã có trong câu."},
+{c:"",q:"A：放假你有什麼打算？　B：＿＿",o:["我想回家看爸媽。","我放假了。","我有假。","打算很好。"],f:"A：放假你有什麼打算？　B：我想回家看爸媽。",p:"A: Fàngjià nǐ yǒu shénme dǎsuàn?  B: Wǒ xiǎng huíjiā kàn bà mā.",e:"打算 asks about plans, so say what you intend to do: 我想….",v:"打算 hỏi về dự định nên nói mình định làm gì: 我想…."},
+{c:"",q:"晚上＿＿別的事，我就在家看電視。",o:["沒有","不有","不是","不會"],f:"晚上沒有別的事，我就在家看電視。",p:"Wǎnshàng méi yǒu biéde shì, wǒ jiù zài jiā kàn diànshì.",e:"有 is always negated as 沒有.",v:"有 luôn phủ định là 沒有."},
+{c:"",q:"我大概＿＿去日本玩。",o:["會","會不會","很","了"],f:"我大概會去日本玩。",p:"Wǒ dàgài huì qù Rìběn wán.",e:"大概會 + verb means “will probably”. 會不會 would make it a question.",v:"大概會 + động từ = “chắc sẽ”. 會不會 biến câu thành câu hỏi."}],
+10:[
+{c:"",q:"你吃＿＿芒果嗎？",o:["過","在","得","過了沒"],f:"你吃過芒果嗎？",p:"Nǐ chīguò mángguǒ ma?",e:"Verb + 過…嗎 asks “have you ever …?” 過了沒 is already a question without 嗎.",v:"Động từ + 過…嗎 hỏi “đã từng … chưa?”. 過了沒 đã là câu hỏi, không thêm 嗎."},
+{c:"",q:"天氣很熱，我們＿＿吃芒果冰吧！",o:["去","有","是","離"],f:"天氣很熱，我們去吃芒果冰吧！",p:"Tiānqì hěn rè, wǒmen qù chī mángguǒ bīng ba!",e:"去 + verb means “go and do something”.",v:"去 + động từ = “đi làm gì đó”."},
+{c:"",q:"這種水果很甜，你吃吃＿＿！",o:["看","見","得","到"],f:"這種水果很甜，你吃吃看！",p:"Zhè zhǒng shuǐguǒ hěn tián, nǐ chīchīkàn!",e:"Verb-verb-看 means “try and see”: 吃吃看, try it.",v:"Động từ lặp + 看 = “thử xem”: 吃吃看, ăn thử đi."},
+{c:"",q:"A：你去過花蓮嗎？　B：沒去過，＿＿",o:["可是我很想去。","我昨天才去。","我去過兩次。","風景真漂亮！"],f:"A：你去過花蓮嗎？　B：沒去過，可是我很想去。",p:"A: Nǐ qùguò Huālián ma?  B: Méi qùguò, kěshì wǒ hěn xiǎng qù.",e:"沒去過 means never been, so only wanting to go makes sense.",v:"沒去過 là chưa từng đi nên chỉ có “rất muốn đi” là hợp lý."},
+{c:"",q:"我＿＿不喜歡吃西瓜，現在很喜歡。",o:["以前","以後","明年","下次"],f:"我以前不喜歡吃西瓜，現在很喜歡。",p:"Wǒ yǐqián bù xǐhuān chī xīguā, xiànzài hěn xǐhuān.",e:"現在 contrasts with 以前 (“before, in the past”).",v:"現在 đối lập với 以前 (“trước đây”)."}],
+11:[
+{c:"",q:"從這裡到捷運站，走路要五＿＿。",o:["分鐘","點","分","號"],f:"從這裡到捷運站，走路要五分鐘。",p:"Cóng zhèlǐ dào jiéyùn zhàn, zǒulù yào wǔ fēnzhōng.",e:"分鐘 is a length of time. 五分 is a reading on the clock or a score.",v:"分鐘 là khoảng thời gian. 五分 là số phút trên đồng hồ hoặc điểm số."},
+{c:"",q:"這間房間已經有人租＿＿。",o:["了","過嗎","在","的"],f:"這間房間已經有人租了。",p:"Zhè jiān fángjiān yǐjīng yǒu rén zū le.",e:"已經…了 go together: “already rented”.",v:"已經…了 đi cùng nhau: “đã có người thuê rồi”."},
+{c:"",q:"房租不便宜，＿＿離學校很近。",o:["不過","所以","因為","如果"],f:"房租不便宜，不過離學校很近。",p:"Fángzū bù piányí, búguò lí xuéxiào hěn jìn.",e:"A downside followed by an upside is a contrast: 不過 (“but, however”).",v:"Nhược điểm rồi đến ưu điểm là đối lập: 不過 (“nhưng”)."},
+{c:"",q:"（打電話給房東）「＿＿，請問房間還在嗎？」",o:["不好意思","不客氣","沒關係","下次見"],f:"（打電話給房東）「不好意思，請問房間還在嗎？」",p:"(dǎ diànhuà gěi fángdōng) “Bù hǎo yìsi, qǐngwèn fángjiān hái zài ma?”",e:"不好意思 politely opens a question. 沒關係 is the reply to an apology.",v:"不好意思 mở đầu câu hỏi một cách lịch sự. 沒關係 là câu đáp lại lời xin lỗi."},
+{c:"",q:"熱水器有問題，我得打電話＿＿房東。",o:["給","跟","從","在"],f:"熱水器有問題，我得打電話給房東。",p:"Rèshuǐqì yǒu wèntí, wǒ děi dǎ diànhuà gěi fángdōng.",e:"打電話給 + person means “phone someone”.",v:"打電話給 + người = “gọi điện cho ai”."}],
+12:[
+{c:"",q:"我學了一＿＿的中文了。",o:["年","年級","今年","年個"],f:"我學了一年的中文了。",p:"Wǒ xué le yì nián de Zhōngwén le.",e:"一年 needs no measure word because 年 is one itself. 年級 means grade in school.",v:"一年 không cần lượng từ vì 年 đã là lượng từ. 年級 là lớp học."},
+{c:"",q:"A：你要在台灣學多久？　B：＿＿",o:["兩年。","明年。","兩點。","在台北。"],f:"A：你要在台灣學多久？　B：兩年。",p:"A: Nǐ yào zài Táiwān xué duōjiǔ?  B: Liǎng nián.",e:"多久 asks how long, so answer with a length of time.",v:"多久 hỏi bao lâu nên trả lời bằng khoảng thời gian."},
+{c:"",q:"我希望畢業＿＿可以找到好工作。",o:["以後","以前的","的時候以前","昨天"],f:"我希望畢業以後可以找到好工作。",p:"Wǒ xīwàng bìyè yǐhòu kěyǐ zhǎodào hǎo gōngzuò.",e:"Finding a job comes after graduating: 畢業以後.",v:"Tìm việc là sau khi tốt nghiệp: 畢業以後."},
+{c:"",q:"學費很貴，所以他需要＿＿。",o:["獎學金","計畫","公司","生意"],f:"學費很貴，所以他需要獎學金。",p:"Xuéfèi hěn guì, suǒyǐ tā xūyào jiǎngxuéjīn.",e:"A scholarship (獎學金) helps pay tuition.",v:"Học bổng (獎學金) giúp trả học phí."},
+{c:"",q:"A：明天要考試，我好緊張！　B：＿＿",o:["加油！","恭喜！","生日快樂！","不客氣！"],f:"A：明天要考試，我好緊張！　B：加油！",p:"A: Míngtiān yào kǎoshì, wǒ hǎo jǐnzhāng!  B: Jiāyóu!",e:"加油 cheers someone on. 恭喜 is for good news that has already happened.",v:"加油 để cổ vũ. 恭喜 dùng khi đã có tin vui."}],
+13:[
+{c:"",q:"A：生日快樂！這是＿＿你的禮物。　B：謝謝！",o:["送","拿","買到","借"],f:"A：生日快樂！這是送你的禮物。　B：謝謝！",p:"A: Shēngrì kuàilè! Zhè shì sòng nǐ de lǐwù.  B: Xièxie!",e:"送 means to give as a present. 借 means lend, so you’d have to give it back.",v:"送 là tặng. 借 là cho mượn, phải trả lại."},
+{c:"",q:"他的中文說得＿＿台灣人一樣好。",o:["跟","比","從","給"],f:"他的中文說得跟台灣人一樣好。",p:"Tā de Zhōngwén shuō de gēn Táiwān rén yíyàng hǎo.",e:"A 跟 B 一樣 + adjective means “as … as”. 比 can’t be used with 一樣.",v:"A 跟 B 一樣 + tính từ = “… như”. 比 không đi với 一樣."},
+{c:"",q:"A：你的中文真好！　B：＿＿",o:["哪裡哪裡。","在這裡。","不客氣。","沒關係。"],f:"A：你的中文真好！　B：哪裡哪裡。",p:"A: Nǐ de Zhōngwén zhēn hǎo!  B: Nǎlǐ nǎlǐ.",e:"哪裡哪裡 is a modest reply to praise. Here it doesn’t mean “where”.",v:"哪裡哪裡 là câu khiêm tốn khi được khen, không có nghĩa “ở đâu”."},
+{c:"",q:"我們晚上七點＿＿在餐廳門口見。",o:["左右","旁邊","一樣","大部分"],f:"我們晚上七點左右在餐廳門口見。",p:"Wǒmen wǎnshàng qī diǎn zuǒyòu zài cāntīng ménkǒu jiàn.",e:"Time + 左右 means “around”: about seven o’clock.",v:"Thời gian + 左右 = “khoảng”: tầm bảy giờ."},
+{c:"",q:"今年＿＿生日，我想請朋友吃飯。",o:["過","去","玩","開"],f:"今年過生日，我想請朋友吃飯。",p:"Jīnnián guò shēngrì, wǒ xiǎng qǐng péngyǒu chīfàn.",e:"過生日 means to celebrate a birthday. The same 過 is in 過年.",v:"過生日 là mừng sinh nhật. Cũng là chữ 過 trong 過年."}],
+14:[
+{c:"",q:"今天比昨天＿＿冷。",o:["更","很","太","真"],f:"今天比昨天更冷。",p:"Jīntiān bǐ zuótiān gèng lěng.",e:"In a 比 sentence, 很, 太 and 真 can’t go before the adjective. 更 (“even more”) can.",v:"Trong câu 比, không đặt 很, 太, 真 trước tính từ. 更 (“còn … hơn”) thì được."},
+{c:"",q:"天氣＿＿冷，我不想出去。",o:["這麼","什麼","怎麼樣","多少"],f:"天氣這麼冷，我不想出去。",p:"Tiānqì zhème lěng, wǒ bù xiǎng chūqù.",e:"這麼 + adjective means “this …, so …”.",v:"這麼 + tính từ = “… thế này”."},
+{c:"",q:"新聞說颱風＿＿來了，大家不要出去。",o:["快要","常常","已經走","以前"],f:"新聞說颱風快要來了，大家不要出去。",p:"Xīnwén shuō táifēng kuài yào lái le, dàjiā bú yào chūqù.",e:"快要…了 means “about to”. The typhoon is coming, so stay in.",v:"快要…了 = “sắp … rồi”. Bão sắp đến nên đừng ra ngoài."},
+{c:"",q:"我最＿＿下雨，鞋子都濕了。",o:["討厭","喜歡","想","希望"],f:"我最討厭下雨，鞋子都濕了。",p:"Wǒ zuì tǎoyàn xiàyǔ, xiézi dōu shī le.",e:"Wet shoes are a complaint, so it’s 討厭 (“hate”).",v:"Giày ướt là lời than phiền nên dùng 討厭 (“ghét”)."},
+{c:"",q:"A：你為什麼去玉山？　B：＿＿",o:["去看紅葉。","坐火車去。","上個週末去的。","跟朋友去。"],f:"A：你為什麼去玉山？　B：去看紅葉。",p:"A: Nǐ wèishénme qù Yùshān?  B: Qù kàn hóngyè.",e:"為什麼 asks for the reason, so give the purpose: to see the red leaves. The others answer how, when and with whom.",v:"為什麼 hỏi lý do nên nêu mục đích: đi ngắm lá đỏ. Các câu khác trả lời đi bằng gì, khi nào, với ai."}],
+15:[
+{c:"",q:"醫生叫我＿＿喝水。",o:["多","很多","太多","多少"],f:"醫生叫我多喝水。",p:"Yīshēng jiào wǒ duō hē shuǐ.",e:"多 + verb means “do more of”: 多喝水, 多睡覺. 很多 goes before a noun.",v:"多 + động từ = “… nhiều vào”: 多喝水, 多睡覺. 很多 đứng trước danh từ."},
+{c:"",q:"你的臉色很難看，＿＿了？",o:["怎麼","什麼","哪裡","多少"],f:"你的臉色很難看，怎麼了？",p:"Nǐ de liǎnsè hěn nánkàn, zěnme le?",e:"怎麼了？ means “What’s wrong?”",v:"怎麼了？ = “Bị sao vậy?”."},
+{c:"",q:"我感冒了，一直＿＿鼻水。",o:["流","發","拿","關心"],f:"我感冒了，一直流鼻水。",p:"Wǒ gǎnmào le, yìzhí liú bíshuǐ.",e:"流鼻水 is a runny nose. 發 goes with 發燒 (have a fever).",v:"流鼻水 là chảy nước mũi. 發 đi với 發燒 (sốt)."},
+{c:"",q:"你生病了，＿＿去上班了。",o:["別","多","跟","最好"],f:"你生病了，別去上班了。",p:"Nǐ shēngbìng le, bié qù shàngbān le.",e:"別…了 means “don’t … any more”. 最好 would tell a sick person to go to work.",v:"別…了 = “đừng … nữa”. 最好 lại thành khuyên người bệnh đi làm."},
+{c:"",q:"A：我肚子很痛。　B：＿＿",o:["你最好去看醫生。","恭喜你！","祝你生日快樂。","你很健康。"],f:"A：我肚子很痛。　B：你最好去看醫生。",p:"A: Wǒ dùzi hěn tòng.  B: Nǐ zuìhǎo qù kàn yīshēng.",e:"最好 + verb gives advice: “you’d better see a doctor”.",v:"最好 + động từ để khuyên: “bạn nên đi khám”."}]},
+tw2:{
+1:[
+{c:"",q:"你往前走，過兩個紅綠燈，再右＿＿。",o:["轉","走路","回","進"],f:"你往前走，過兩個紅綠燈，再右轉。",p:"Nǐ wǎng qián zǒu, guò liǎng ge hónglǜdēng, zài yòuzhuǎn.",e:"右轉 means “turn right”. 往前走 is “go straight”.",v:"右轉 là “rẽ phải”. 往前走 là “đi thẳng”."},
+{c:"",q:"我看了地圖，結果＿＿迷路了。",o:["還是","還有","而且是","比較"],f:"我看了地圖，結果還是迷路了。",p:"Wǒ kàn le dìtú, jiéguǒ háishì mílù le.",e:"還是 here means “still, in the end”: I looked at the map but still got lost.",v:"還是 ở đây là “vẫn”: xem bản đồ rồi mà vẫn lạc."},
+{c:"",q:"A：不好意思，師大怎麼走？　B：＿＿",o:["過了路口就到了。","師大很漂亮。","我是師大的學生。","我去過師大。"],f:"A：不好意思，師大怎麼走？　B：過了路口就到了。",p:"A: Bù hǎo yìsi, Shīdà zěnme zǒu?  B: Guò le lùkǒu jiù dào le.",e:"怎麼走 asks for directions. …就到了 means “and you’re there”.",v:"怎麼走 hỏi đường. …就到了 = “là tới”."},
+{c:"",q:"麵店在巷子＿＿，不容易找。",o:["裡","往","離","直"],f:"麵店在巷子裡，不容易找。",p:"Miàndiàn zài xiàngzi lǐ, bù róngyì zhǎo.",e:"Place + 裡 means “inside”: in the alley.",v:"Nơi chốn + 裡 = “bên trong”: trong hẻm."},
+{c:"",q:"我買了一＿＿筆。",o:["枝","本","張","件"],f:"我買了一枝筆。",p:"Wǒ mǎi le yì zhī bǐ.",e:"枝 (also 支) is for stick-shaped things like pens. 本 is for books and 件 for clothes.",v:"枝 (hoặc 支) dùng cho vật hình que như bút. 本 cho sách, 件 cho quần áo."}],
+2:[
+{c:"",q:"這個時間坐公車很慢，因為路上會＿＿。",o:["塞車","下車","停車場","開車"],f:"這個時間坐公車很慢，因為路上會塞車。",p:"Zhège shíjiān zuò gōngchē hěn màn, yīnwèi lùshàng huì sāichē.",e:"塞車 means a traffic jam. 下車 is to get off.",v:"塞車 là kẹt xe. 下車 là xuống xe."},
+{c:"",q:"你坐2號線，在台北101＿＿。",o:["下車","旁邊","塞車","班次"],f:"你坐2號線，在台北101下車。",p:"Nǐ zuò èr hào xiàn, zài Táiběi yīlíngyī xiàchē.",e:"You get off (下車) at your stop.",v:"Đến trạm thì xuống xe (下車)."},
+{c:"",q:"坐捷運比坐公車＿＿快。",o:["還","很","太","非常"],f:"坐捷運比坐公車還快。",p:"Zuò jiéyùn bǐ zuò gōngchē hái kuài.",e:"In a 比 sentence you can add 還 or 更 (“even”), but not 很, 太 or 非常.",v:"Trong câu 比 có thể thêm 還 hoặc 更, không dùng 很, 太, 非常."},
+{c:"",q:"A：從台北去綠島要怎麼去？　B：＿＿",o:["先坐火車，再坐船。","綠島在海邊。","綠島很漂亮。","我下禮拜去。"],f:"A：從台北去綠島要怎麼去？　B：先坐火車，再坐船。",p:"A: Cóng Táiběi qù Lǜdǎo yào zěnme qù?  B: Xiān zuò huǒchē, zài zuò chuán.",e:"怎麼去 asks for the route. 先…再… gives the steps in order.",v:"怎麼去 hỏi cách đi. 先…再… nêu các bước theo thứ tự."},
+{c:"",q:"進捷運站以前，別忘了準備＿＿。",o:["悠遊卡","電腦展","法國","海邊"],f:"進捷運站以前，別忘了準備悠遊卡。",p:"Jìn jiéyùn zhàn yǐqián, bié wàng le zhǔnbèi yōuyóukǎ.",e:"You tap an EasyCard (悠遊卡) to enter the MRT.",v:"Vào MRT phải quẹt thẻ EasyCard (悠遊卡)."}],
+3:[
+{c:"",q:"你的中文進步＿＿很快。",o:["得","的","了","過"],f:"你的中文進步得很快。",p:"Nǐ de Zhōngwén jìnbù de hěn kuài.",e:"Verb + 得 + adjective comments on the action: “improving fast”.",v:"Động từ + 得 + tính từ để nhận xét: “tiến bộ nhanh”."},
+{c:"",q:"他每天練習到半夜＿＿睡覺。",o:["才","比","都","又"],f:"他每天練習到半夜才睡覺。",p:"Tā měitiān liànxí dào bànyè cái shuìjiào.",e:"才 marks something as later than expected. Its opposite is 就, sooner than expected.",v:"才 chỉ việc muộn hơn bình thường. Ngược lại là 就, sớm hơn bình thường."},
+{c:"",q:"A：你說中文說得很流利！　B：＿＿",o:["還不夠好啦。","不客氣。","沒關係。","祝你好運。"],f:"A：你說中文說得很流利！　B：還不夠好啦。",p:"A: Nǐ shuō Zhōngwén shuō de hěn liúlì!  B: Hái bú gòu hǎo la.",e:"A modest answer to praise. 不客氣 would answer 謝謝, not a compliment.",v:"Đáp lại lời khen một cách khiêm tốn. 不客氣 để đáp 謝謝, không phải lời khen."},
+{c:"",q:"只要多＿＿，漢字就不難。",o:["練習","進步","流利","容易"],f:"只要多練習，漢字就不難。",p:"Zhǐyào duō liànxí, Hànzì jiù bù nán.",e:"只要…就… means “as long as”. 多 needs a verb you can do more of: 練習.",v:"只要…就… = “chỉ cần … thì”. Sau 多 cần một động từ làm nhiều được: 練習."},
+{c:"",q:"除了聽寫＿＿，我們還有口試。",o:["以外","以前","以後","一起"],f:"除了聽寫以外，我們還有口試。",p:"Chúle tīngxiě yǐwài, wǒmen hái yǒu kǒushì.",e:"除了…以外，還… means “besides …, also …”.",v:"除了…以外，還… = “ngoài … ra, còn …”."}],
+4:[
+{c:"",q:"我找工作，明天要去公司＿＿。",o:["面談","發薪水","經驗","月底"],f:"我找工作，明天要去公司面談。",p:"Wǒ zhǎo gōngzuò, míngtiān yào qù gōngsī miàntán.",e:"面談 is a job interview. You aren’t paid (發薪水) before you’re hired.",v:"面談 là phỏng vấn. Chưa được nhận thì chưa lãnh lương (發薪水)."},
+{c:"",q:"除了賺錢以外，我＿＿想學一點經驗。",o:["還","就","才","再"],f:"除了賺錢以外，我還想學一點經驗。",p:"Chúle zhuànqián yǐwài, wǒ hái xiǎng xué yìdiǎn jīngyàn.",e:"除了…以外，還… adds something extra: “besides money, I also want experience”.",v:"除了…以外，還… thêm ý: “ngoài kiếm tiền, còn muốn có kinh nghiệm”."},
+{c:"",q:"主任馬上就＿＿了，我好高興！",o:["答應","按照","緊張","忘"],f:"主任馬上就答應了，我好高興！",p:"Zhǔrèn mǎshàng jiù dāyìng le, wǒ hǎo gāoxìng!",e:"答應 means to agree or say yes, which is why the speaker is happy.",v:"答應 là đồng ý, vì vậy người nói mới vui."},
+{c:"",q:"薪水＿＿鐘點算。",o:["按照","除了","因為","為了"],f:"薪水按照鐘點算。",p:"Xīnshuǐ ànzhào zhōngdiǎn suàn.",e:"按照 means “according to”: paid by the hour.",v:"按照 = “theo”: tính lương theo giờ."},
+{c:"",q:"A：你有沒有教書的經驗？　B：＿＿",o:["有，我教過兩年法文。","我的薪水不多。","我不緊張。","教書很有意思嗎？"],f:"A：你有沒有教書的經驗？　B：有，我教過兩年法文。",p:"A: Nǐ yǒu méi yǒu jiāoshū de jīngyàn?  B: Yǒu, wǒ jiāoguò liǎng nián Fǎwén.",e:"The question asks about experience. Verb + 過 describes past experience.",v:"Câu hỏi về kinh nghiệm. Động từ + 過 diễn tả trải nghiệm đã có."}],
+5:[
+{c:"",q:"去喝喜酒要＿＿紅包。",o:["包","穿","換","敬"],f:"去喝喜酒要包紅包。",p:"Qù hē xǐjiǔ yào bāo hóngbāo.",e:"包紅包 means putting money in a red envelope. 敬 goes with 酒: 敬酒, to toast.",v:"包紅包 là bỏ tiền vào phong bì mừng. 敬 đi với 酒: 敬酒 (mời rượu)."},
+{c:"",q:"新娘今天穿＿＿一件很漂亮的禮服。",o:["著","給","到","完"],f:"新娘今天穿著一件很漂亮的禮服。",p:"Xīnniáng jīntiān chuān zhe yí jiàn hěn piàoliàng de lǐfú.",e:"Verb + 著 describes an ongoing state: she is wearing the gown.",v:"Động từ + 著 tả trạng thái đang kéo dài: cô dâu đang mặc váy."},
+{c:"",q:"喜宴熱鬧＿＿不得了。",o:["得","的","了","很"],f:"喜宴熱鬧得不得了。",p:"Xǐyàn rènào de bùdéliǎo.",e:"Adjective + 得不得了 means “extremely”.",v:"Tính từ + 得不得了 = “cực kỳ”."},
+{c:"",q:"（在喜宴上，你跟新郎、新娘說）「＿＿」",o:["恭喜恭喜！","生日快樂！","慢走！","加油！"],f:"（在喜宴上，你跟新郎、新娘說）「恭喜恭喜！」",p:"(zài xǐyàn shàng, nǐ gēn xīnláng, xīnniáng shuō) “Gōngxǐ gōngxǐ!”",e:"恭喜 congratulates the newlyweds. 慢走 is said to guests who are leaving.",v:"恭喜 để chúc mừng cô dâu chú rể. 慢走 nói với khách ra về."},
+{c:"",q:"這＿＿西裝很適合你。",o:["套","本","枝","張"],f:"這套西裝很適合你。",p:"Zhè tào xīzhuāng hěn shìhé nǐ.",e:"套 is for sets, such as a suit. 件 would be for a single garment.",v:"套 dùng cho bộ, như bộ vest. 件 dùng cho một món đồ lẻ."}],
+6:[
+{c:"",q:"這間房間的＿＿很好，早上有太陽。",o:["光線","合約","聲音","房租"],f:"這間房間的光線很好，早上有太陽。",p:"Zhè jiān fángjiān de guāngxiàn hěn hǎo, zǎoshàng yǒu tàiyáng.",e:"光線 means light. Morning sun is the clue.",v:"光線 là ánh sáng. Nắng buổi sáng là gợi ý."},
+{c:"",q:"我打算下個月＿＿家。",o:["搬","拿","走","換到"],f:"我打算下個月搬家。",p:"Wǒ dǎsuàn xià ge yuè bānjiā.",e:"搬家 means to move house.",v:"搬家 là chuyển nhà."},
+{c:"",q:"房間裡有床、沙發、桌子，＿＿衣櫃。",o:["還有","還是","因為","可惜"],f:"房間裡有床、沙發、桌子，還有衣櫃。",p:"Fángjiān lǐ yǒu chuáng, shāfā, zhuōzi, hái yǒu yīguì.",e:"還有 adds one more thing to a list: “and also a wardrobe”. 還是 gives a choice in a question.",v:"還有 thêm một thứ vào danh sách: “còn có tủ quần áo”. 還是 đưa ra lựa chọn trong câu hỏi."},
+{c:"",q:"A：你為什麼不租那間？　B：＿＿",o:["因為晚上太吵了。","因為光線很好。","因為離學校很近。","因為房租便宜。"],f:"A：你為什麼不租那間？　B：因為晚上太吵了。",p:"A: Nǐ wèishénme bù zū nà jiān?  B: Yīnwèi wǎnshàng tài chǎo le.",e:"You need a reason NOT to rent it. Only the noise is a drawback.",v:"Cần lý do KHÔNG thuê. Chỉ có ồn ào là nhược điểm."},
+{c:"",q:"如果房東＿＿降房租，我就租。",o:["願意","可惜","打算過","不肯"],f:"如果房東願意降房租，我就租。",p:"Rúguǒ fángdōng yuànyì jiàng fángzū, wǒ jiù zū.",e:"願意 means “be willing”. With 不肯 (“refuse”) you wouldn’t rent it.",v:"願意 là “sẵn lòng”. Nếu 不肯 (“không chịu”) thì đâu có thuê."}],
+7:[
+{c:"",q:"垃圾車來了，快＿＿垃圾拿出去！",o:["把","被","給","跟"],f:"垃圾車來了，快把垃圾拿出去！",p:"Lèsèchē lái le, kuài bǎ lèsè ná chūqù!",e:"把 moves the object before the verb when you do something to it: 把垃圾拿出去.",v:"把 đưa tân ngữ lên trước động từ khi tác động lên nó: 把垃圾拿出去."},
+{c:"",q:"我＿＿等垃圾車，一邊跟鄰居聊天。",o:["一邊","一起","一直","一共"],f:"我一邊等垃圾車，一邊跟鄰居聊天。",p:"Wǒ yìbiān děng lèsèchē, yìbiān gēn línjū liáotiān.",e:"一邊…一邊… means doing two things at once.",v:"一邊…一邊… = vừa … vừa …."},
+{c:"",q:"我＿＿是賣冰淇淋的，結果是垃圾車。",o:["以為","知道","認識","發現"],f:"我以為是賣冰淇淋的，結果是垃圾車。",p:"Wǒ yǐwéi shì mài bīngqílín de, jiéguǒ shì lèsèchē.",e:"以為 means “thought (wrongly)”. 結果 then gives the truth.",v:"以為 là “tưởng” (nhưng sai). 結果 cho biết sự thật."},
+{c:"",q:"＿＿保護環境，我們要做回收。",o:["為了","因為了","雖然","按照"],f:"為了保護環境，我們要做回收。",p:"Wèile bǎohù huánjìng, wǒmen yào zuò huíshōu.",e:"為了 gives a purpose: “in order to”.",v:"為了 nêu mục đích: “để”."},
+{c:"",q:"瓶子不可以＿＿丟，要分類。",o:["亂","把","得","很"],f:"瓶子不可以亂丟，要分類。",p:"Píngzi bù kěyǐ luàndiū, yào fēnlèi.",e:"亂 + verb means doing it carelessly or in the wrong way. 亂丟 is to litter.",v:"亂 + động từ = làm bừa. 亂丟 là vứt bừa bãi."}],
+8:[
+{c:"",q:"我＿＿太極拳很有興趣。",o:["對","跟","給","從"],f:"我對太極拳很有興趣。",p:"Wǒ duì tàijíquán hěn yǒu xìngqù.",e:"對…有興趣 means “be interested in”.",v:"對…有興趣 = “hứng thú với”."},
+{c:"",q:"練了三個小時，我走不＿＿路了。",o:["了","過","著","的"],f:"練了三個小時，我走不了路了。",p:"Liàn le sān ge xiǎoshí, wǒ zǒu bù liǎo lù le.",e:"Verb + 不了 (bù liǎo) means “can’t manage to”. Here 了 is read liǎo.",v:"Động từ + 不了 (bù liǎo) = “không … nổi”. Ở đây 了 đọc là liǎo."},
+{c:"",q:"功夫＿＿容易，其實很難。",o:["看起來","說起來話","起來","聽得"],f:"功夫看起來容易，其實很難。",p:"Gōngfū kànqǐlái róngyì, qíshí hěn nán.",e:"看起來 means “it looks”. 其實 (“actually”) corrects the first impression.",v:"看起來 = “trông có vẻ”. 其實 (“thật ra”) đính chính lại ấn tượng đầu."},
+{c:"",q:"他天天運動，所以＿＿越來越好。",o:["體力","動作片","天分的","抱怨"],f:"他天天運動，所以體力越來越好。",p:"Tā tiāntiān yùndòng, suǒyǐ tǐlì yuèláiyuè hǎo.",e:"Exercise improves your stamina: 體力.",v:"Tập thể dục giúp thể lực tốt hơn: 體力."},
+{c:"",q:"A：你為什麼想學功夫？　B：＿＿",o:["因為對身體有好處。","我學了三個月。","在公園學。","師父教我。"],f:"A：你為什麼想學功夫？　B：因為對身體有好處。",p:"A: Nǐ wèishénme xiǎng xué gōngfū?  B: Yīnwèi duì shēntǐ yǒu hǎochù.",e:"為什麼 asks why. The others answer how long, where and from whom.",v:"為什麼 hỏi tại sao. Các câu khác trả lời bao lâu, ở đâu, học ai."}],
+9:[
+{c:"",q:"這裡的魚新鮮＿＿了！",o:["極","得","很","非常"],f:"這裡的魚新鮮極了！",p:"Zhèlǐ de yú xīnxiān jíle!",e:"Adjective + 極了 means “extremely”.",v:"Tính từ + 極了 = “cực kỳ”."},
+{c:"",q:"高雄沒有台北＿＿擠。",o:["那麼","比較","更","很"],f:"高雄沒有台北那麼擠。",p:"Gāoxióng méi yǒu Táiběi nàme jǐ.",e:"A 沒有 B 那麼 + adjective means “A isn’t as … as B”.",v:"A 沒有 B 那麼 + tính từ = “A không … bằng B”."},
+{c:"",q:"南部人很＿＿，常常請我們吃東西。",o:["熱情","熱","寬","擠"],f:"南部人很熱情，常常請我們吃東西。",p:"Nánbù rén hěn rèqíng, chángcháng qǐng wǒmen chī dōngxī.",e:"熱情 means warm and friendly. 熱 alone means hot.",v:"熱情 là nhiệt tình. 熱 chỉ là nóng."},
+{c:"",q:"A：你覺得高雄怎麼樣？　B：＿＿",o:["我越來越喜歡這個城市。","坐高鐵去。","春假去的。","跟同學去。"],f:"A：你覺得高雄怎麼樣？　B：我越來越喜歡這個城市。",p:"A: Nǐ juéde Gāoxióng zěnmeyàng?  B: Wǒ yuèláiyuè xǐhuān zhège chéngshì.",e:"怎麼樣 asks for an opinion. 越來越 means “more and more”.",v:"怎麼樣 hỏi ý kiến. 越來越 = “càng ngày càng”."},
+{c:"",q:"吃魚的時候，加一點檸檬，味道＿＿好。",o:["更","太不","最不","沒"],f:"吃魚的時候，加一點檸檬，味道更好。",p:"Chī yú de shíhòu, jiā yìdiǎn níngméng, wèidào gèng hǎo.",e:"更 means “even more”: lemon makes it even better.",v:"更 = “càng”: thêm chanh càng ngon."}],
+10:[
+{c:"",q:"進門以前，請先＿＿鞋子。",o:["脫","畫","寄","煮"],f:"進門以前，請先脫鞋子。",p:"Jìnmén yǐqián, qǐng xiān tuō xiézi.",e:"In Taiwanese homes you take off (脫) your shoes at the door.",v:"Vào nhà người Đài phải cởi (脫) giày."},
+{c:"",q:"餃子＿＿好了，大家快來吃！",o:["煮","脫","學","請"],f:"餃子煮好了，大家快來吃！",p:"Jiǎozi zhǔ hǎo le, dàjiā kuài lái chī!",e:"煮 means to boil, and 煮好了 says it’s done and ready.",v:"煮 là luộc, 煮好了 = luộc xong rồi."},
+{c:"",q:"＿＿餡兒包進餃子皮裡。",o:["把","被","比","對"],f:"把餡兒包進餃子皮裡。",p:"Bǎ xiànr bāo jìn jiǎozi pí lǐ.",e:"把 + object + verb + result: put the filling into the wrapper.",v:"把 + tân ngữ + động từ + kết quả: gói nhân vào vỏ bánh."},
+{c:"",q:"A：這是我做的春捲，請用！　B：＿＿",o:["哇，看起來好好吃！","我不客氣嗎？","你慢走。","沒關係。"],f:"A：這是我做的春捲，請用！　B：哇，看起來好好吃！",p:"A: Zhè shì wǒ zuò de chūnjuǎn, qǐng yòng!  B: Wa, kànqǐlái hǎo hǎochī!",e:"請用 invites you to eat, so compliment the food.",v:"請用 là mời ăn nên khen món ăn."},
+{c:"",q:"我第一＿＿包餃子，包得很醜。",o:["次","個","張","件"],f:"我第一次包餃子，包得很醜。",p:"Wǒ dì yī cì bāo jiǎozi, bāo de hěn chǒu.",e:"第一次 means “the first time”. 次 counts occasions.",v:"第一次 = “lần đầu tiên”. 次 đếm số lần."}],
+11:[
+{c:"",q:"我的錢包＿＿偷了！",o:["被","把","比","對"],f:"我的錢包被偷了！",p:"Wǒ de qiánbāo bèi tōu le!",e:"被 marks the passive: “My wallet was stolen!” You can leave out who did it.",v:"被 là bị động: “Ví của mình bị trộm rồi!”. Có thể bỏ người làm."},
+{c:"",q:"他＿＿在沙灘上曬太陽。",o:["躺","跑","騎","泡"],f:"他躺在沙灘上曬太陽。",p:"Tā tǎng zài shātān shàng shài tàiyáng.",e:"You sunbathe lying down: 躺. 泡 goes with 溫泉 (hot spring).",v:"Phơi nắng thì nằm: 躺. 泡 đi với 溫泉 (suối nước nóng)."},
+{c:"",q:"這裡的風景比照片＿＿漂亮。",o:["還要","非常","很","太"],f:"這裡的風景比照片還要漂亮。",p:"Zhèlǐ de fēngjǐng bǐ zhàopiàn hái yào piàoliàng.",e:"In a 比 sentence, 還要 means “even more”. 很, 太 and 非常 aren’t allowed.",v:"Trong câu 比, 還要 = “còn … hơn”. Không dùng 很, 太, 非常."},
+{c:"",q:"A：我想去日月潭，你有什麼建議？　B：＿＿",o:["你可以住湖邊的民宿。","我的錢包不見了。","日月潭在哪裡？","我不想去。"],f:"A：我想去日月潭，你有什麼建議？　B：你可以住湖邊的民宿。",p:"A: Wǒ xiǎng qù Rìyuè Tán, nǐ yǒu shénme jiànyì?  B: Nǐ kěyǐ zhù húbiān de mínsù.",e:"建議 asks for a suggestion, and 你可以… gives one.",v:"建議 là hỏi gợi ý, 你可以… để đưa ra gợi ý."},
+{c:"",q:"去日月潭的時候，可以＿＿去泡溫泉。",o:["順便","已經","忽然","差一點"],f:"去日月潭的時候，可以順便去泡溫泉。",p:"Qù Rìyuè Tán de shíhòu, kěyǐ shùnbiàn qù pào wēnquán.",e:"順便 means doing something extra while you’re there anyway.",v:"順便 = tiện thể làm thêm việc gì đó."}],
+12:[
+{c:"",q:"你＿＿吃越多，就越胖。",o:["越","又","更","最"],f:"你越吃越多，就越胖。",p:"Nǐ yuè chī yuè duō, jiù yuè pàng.",e:"越 A 越 B means “the more A, the more B”.",v:"越 A 越 B = “càng A càng B”."},
+{c:"",q:"外面的菜太油膩了，＿＿少吃。",o:["最好","差點","一邊","忽然"],f:"外面的菜太油膩了，最好少吃。",p:"Wàimiàn de cài tài yóunì le, zuìhǎo shǎo chī.",e:"最好 gives advice: “you’d better eat less of it”.",v:"最好 để khuyên: “nên ăn ít thôi”."},
+{c:"",q:"（買飲料）店員：「甜度、冰塊呢？」你：「＿＿」",o:["半糖少冰。","一杯多少錢？","內用。","我吃素。"],f:"（買飲料）店員：「甜度、冰塊呢？」你：「半糖少冰。」",p:"(mǎi yǐnliào) diànyuán: “Tiándù, bīngkuài ne?” Nǐ: “Bàn táng shǎo bīng.”",e:"甜度 is sweetness and 冰塊 is ice, so answer 半糖少冰.",v:"甜度 là độ ngọt, 冰塊 là đá nên trả lời 半糖少冰."},
+{c:"",q:"她＿＿，所以不吃肉。",o:["吃素","變胖","油膩","太鹹"],f:"她吃素，所以不吃肉。",p:"Tā chīsù, suǒyǐ bù chī ròu.",e:"吃素 means to eat vegetarian.",v:"吃素 là ăn chay."},
+{c:"",q:"漢堡、薯條＿＿，都是速食。",o:["什麼的","的什麼","怎麼的","有什麼"],f:"漢堡、薯條什麼的，都是速食。",p:"Hànbǎo, shǔtiáo shénmede, dōu shì sùshí.",e:"A, B 什麼的 means “A, B and things like that”.",v:"A, B 什麼的 = “A, B các kiểu”."}],
+13:[
+{c:"",q:"我的手機不＿＿了，你看到了嗎？",o:["見","看","找","在見"],f:"我的手機不見了，你看到了嗎？",p:"Wǒ de shǒujī bú jiàn le, nǐ kàndào le ma?",e:"不見了 means “has disappeared, is missing”.",v:"不見了 = “biến mất, mất rồi”."},
+{c:"",q:"我一出捷運站，＿＿下雨了。",o:["就","才","再","又是"],f:"我一出捷運站，就下雨了。",p:"Wǒ yì chū jiéyùn zhàn, jiù xiàyǔ le.",e:"一…就… means “as soon as”.",v:"一…就… = “vừa … là”."},
+{c:"",q:"A：糟糕，我把手機掉在捷運上了！　B：＿＿",o:["別急，先打電話問問看。","恭喜你！","你的手機很貴嗎？","我也喜歡捷運。"],f:"A：糟糕，我把手機掉在捷運上了！　B：別急，先打電話問問看。",p:"A: Zāogāo, wǒ bǎ shǒujī diào zài jiéyùn shàng le!  B: Bié jí, xiān dǎ diànhuà wènwènkàn.",e:"The person is in trouble, so calm them (別急) and suggest a next step.",v:"Người ta gặp rắc rối nên trấn an (別急) rồi gợi ý cách giải quyết."},
+{c:"",q:"大家都低著頭滑手機，＿＿都不說話。",o:["誰","什麼","哪裡","多少"],f:"大家都低著頭滑手機，誰都不說話。",p:"Dàjiā dōu dī zhe tóu huá shǒujī, shéi dōu bù shuōhuà.",e:"Question word + 都 + 不 means “no one, nothing”. 誰都不說話: no one speaks.",v:"Từ để hỏi + 都 + 不 = “không ai, không gì”. 誰都不說話: không ai nói chuyện."},
+{c:"",q:"沒有＿＿，我就不能上網。",o:["網路","簡訊","健身房","世界"],f:"沒有網路，我就不能上網。",p:"Méi yǒu wǎnglù, wǒ jiù bù néng shàngwǎng.",e:"You need an internet connection (網路) to go online (上網).",v:"Muốn lên mạng (上網) phải có mạng (網路)."}],
+14:[
+{c:"",q:"我快＿＿畢業了，還沒找到工作。",o:["要","把","想","得"],f:"我快要畢業了，還沒找到工作。",p:"Wǒ kuài yào bìyè le, hái méi zhǎodào gōngzuò.",e:"快要…了 means “about to”.",v:"快要…了 = “sắp … rồi”."},
+{c:"",q:"我＿＿想當翻譯，後來想做外交工作。",o:["本來","將來","後來","未來"],f:"我本來想當翻譯，後來想做外交工作。",p:"Wǒ běnlái xiǎng dāng fānyì, hòulái xiǎng zuò wàijiāo gōngzuò.",e:"本來 (“originally”) pairs with 後來 (“later”). 將來 means in the future.",v:"本來 (“ban đầu”) đi với 後來 (“về sau”). 將來 là tương lai."},
+{c:"",q:"會說中文對找工作很有＿＿。",o:["幫助","幫忙","能力","緊張"],f:"會說中文對找工作很有幫助。",p:"Huì shuō Zhōngwén duì zhǎo gōngzuò hěn yǒu bāngzhù.",e:"對…有幫助 is a set phrase: 幫助 is the noun. 幫忙 can’t follow 很有.",v:"對…有幫助 là cụm cố định, 幫助 là danh từ. 幫忙 không đi sau 很有."},
+{c:"",q:"同學們＿＿想工作，有的想念研究所。",o:["有的","有些的","別的人都","誰"],f:"同學們有的想工作，有的想念研究所。",p:"Tóngxuémen yǒu de xiǎng gōngzuò, yǒu de xiǎng niàn yánjiùsuǒ.",e:"有的…有的… means “some …, others …”.",v:"有的…有的… = “người thì …, người thì …”."},
+{c:"",q:"A：我不知道以後要做什麼，壓力好大。　B：＿＿",o:["別想太多，慢慢來。","恭喜你畢業了！","你的壓力是誰？","研究所在哪裡？"],f:"A：我不知道以後要做什麼，壓力好大。　B：別想太多，慢慢來。",p:"A: Wǒ bù zhīdào yǐhòu yào zuò shénme, yālì hǎo dà.  B: Bié xiǎng tài duō, mànmànlái.",e:"Your friend is stressed, so reassure them: 慢慢來, take it slowly.",v:"Bạn đang áp lực nên trấn an: 慢慢來, cứ từ từ."}],
+15:[
+{c:"",q:"過年的時候，小孩會拿到＿＿。",o:["壓歲錢","春聯","年夜飯館","鞭炮聲"],f:"過年的時候，小孩會拿到壓歲錢。",p:"Guònián de shíhòu, xiǎohái huì nádào yāsuìqián.",e:"壓歲錢 is New Year money for children, given in a red envelope.",v:"壓歲錢 là tiền mừng tuổi cho trẻ em."},
+{c:"",q:"年夜飯的魚不能吃＿＿，要留一點。",o:["光","飽","到","香"],f:"年夜飯的魚不能吃光，要留一點。",p:"Niányèfàn de yú bù néng chī guāng, yào liú yìdiǎn.",e:"Verb + 光 means “use up, nothing left”. The leftover fish stands for 年年有餘.",v:"Động từ + 光 = “hết sạch”. Cá chừa lại tượng trưng cho 年年有餘."},
+{c:"",q:"我們把春聯貼＿＿門口。",o:["在","有","著在","是"],f:"我們把春聯貼在門口。",p:"Wǒmen bǎ chūnlián tiē zài ménkǒu.",e:"Verb + 在 + place says where something ends up: 貼在門口.",v:"Động từ + 在 + nơi chốn cho biết vật được đặt ở đâu: 貼在門口."},
+{c:"",q:"A：恭喜發財！　B：＿＿",o:["新年快樂！","生日快樂！","不客氣！","慢走！"],f:"A：恭喜發財！　B：新年快樂！",p:"A: Gōngxǐ fācái!  B: Xīnnián kuàilè!",e:"恭喜發財 is a New Year greeting, so return one.",v:"恭喜發財 là lời chúc Tết nên chúc lại."},
+{c:"",q:"除夕晚上，全家人一起吃＿＿。",o:["年夜飯","喜酒","速食","早餐"],f:"除夕晚上，全家人一起吃年夜飯。",p:"Chúxì wǎnshàng, quánjiā rén yìqǐ chī niányèfàn.",e:"年夜飯 is the family dinner on New Year’s Eve. 喜酒 is for weddings.",v:"年夜飯 là bữa cơm tất niên đêm giao thừa. 喜酒 là tiệc cưới."}]}};
 /* ================= book metadata ================= */
 const META = {
+  tocfl1:{
+    lang:'zh-TW', cls:'', zy:true, dual:true,
+    eyebrow:'華語文能力測驗 TOCFL · Novice & Level 1 · 單元 1–9',
+    title:'TOCFL 詞彙練習', sub:'Level 1 vocabulary, stroke order &amp; graded activities',
+    note:'328 words in 11 units, following the word lists in 許宇萱\'s TOCFL Novice &amp; Level 1 詞彙問答 handout, with 注音, English and Vietnamese added. The activities are original practice questions, not official TOCFL items.',
+    unitCn:'單元', unitEn:'UNIT', countWord:'個生詞',
+    foot:'Self-study practice for TOCFL Novice and Level 1. Not affiliated with the official test.',
+  },
   tw1:{
     lang:'zh-TW', cls:'', zy:true, dual:true,
     eyebrow:'國立臺灣師範大學《當代中文課程》第一冊 · A Course in Contemporary Chinese, Book 1 · 第 1–15 課',
@@ -2382,9 +3094,9 @@ async function openBook(id){
   learned = new Set(); total = 0;
   $('#choose').hidden = true;
   $('#app').hidden = false;
-  document.body.classList.remove('only-para');
-  $('#t-para').setAttribute('aria-pressed', 'false');
+  setView('');
   $('#t-para').hidden = !PARAS[id];
+  $('#t-quiz').hidden = !QUIZ[id];
   $('#q').value = ''; $('#empty').hidden = true;
   buildMast(id, m);
   render(m);
@@ -2485,7 +3197,7 @@ function paraHTML(u, ui){
   if(!P) return '';
   const all = P.s.map(s => s.h).join('');
   const search = (all + ' ' + P.tip + ' ' + P.s.map(s => s.p + ' ' + s.e + ' ' + s.v).join(' ')).toLowerCase();
-  return `<div class="part para" data-s="${esc(search)}">
+  return `<div class="part para extra" data-s="${esc(search)}">
     <div class="part-bar"><span class="label">說說看 · Say it like a local</span><span class="line"></span></div>
     <div class="para-box">
       <div class="para-acts">
@@ -2505,6 +3217,97 @@ function paraHTML(u, ui){
     </div>
   </div>`;
 }
+/* ================= graded activities ================= */
+const shuffle = a => { a = [...a]; for(let i = a.length - 1; i > 0; i--){ const k = Math.floor(Math.random() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; };
+const quizBox = {}; // 'q<unit>' set questions, 'r<unit>' random word check
+const best = {
+  key:id => 'workbook3:' + BOOK.id + ':quiz:' + id,
+  get(id){ try{ return +localStorage.getItem(this.key(id)) || 0; }catch(e){ return 0; } },
+  set(id, n){ try{ localStorage.setItem(this.key(id), n); }catch(e){} }
+};
+function quizHTML(u){
+  const L = (QUIZ[BOOK.id] || {})[u.n];
+  if(!L) return '';
+  const s = L.map(x => x.c + ' ' + x.q + ' ' + x.f + ' ' + x.p).join(' ').toLowerCase();
+  return `<div class="part quiz extra" data-s="${esc(s)}">
+    <div class="part-bar"><span class="label">練習 · Activities</span><span class="line"></span></div>
+    <div class="para-box" id="q${u.n}"></div>
+    <div class="para-box" id="r${u.n}"></div>
+  </div>`;
+}
+function startQuiz(ui){
+  const u = UNITS[ui];
+  newSet('q' + u.n, ui);
+  $('#r' + u.n).innerHTML = `<div class="qz-top"><h3>Word check</h3><button class="toggle" data-new="r${u.n}" data-ui="${ui}">Start: 5 random words</button></div>
+    <p class="para-key">Meaning, listening and typing questions from this list. You get new words each time.</p>`;
+}
+function newSet(id, ui){
+  const n = UNITS[ui].n;
+  const qs = id[0] === 'q'
+    ? QUIZ[BOOK.id][n].map(x => ({c:x.c, q:x.q, o:shuffle(x.o.map((t, i) => ({t, ok:i === 0}))), h:x.f, p:x.p, e:x.e, v:x.v}))
+    : wordCheck(ui);
+  quizBox[id] = {ui, qs, done:0, right:0};
+  $('#' + id).innerHTML = `<div class="qz-top"><h3>${id[0] === 'q' ? 'Choose the best answer' : 'Word check'}</h3>
+      <span class="qz-score" aria-live="polite"></span>
+      <button class="toggle" data-new="${id}" data-ui="${ui}">${id[0] === 'q' ? 'Start over' : 'New words'}</button></div>
+    <ol class="qz-list">${qs.map((x, i) => `<li class="qx" data-box="${id}" data-i="${i}">
+      ${x.c ? `<p class="qx-c">${esc(x.c)}</p>` : ''}
+      <div class="qx-q"><span class="n">${i + 1}</span>${x.say ? `<button class="spk" data-say="${esc(x.say)}" aria-label="Hear it">${SPK}</button>` : ''}<span${x.en ? ' class="en"' : ''}>${esc(x.q)}</span></div>
+      <div class="qx-o">${x.o ? x.o.map((a, k) => `<button class="opt${x.oen ? ' en' : ''}" data-k="${k}">${esc(a.t)}</button>`).join('')
+        : `<input class="typed" aria-label="Type the characters" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="打字…"><button class="toggle" data-check>Check</button>`}</div>
+      <div class="qx-x" aria-live="polite" hidden></div></li>`).join('')}</ol>`;
+  showScore(id);
+}
+function showScore(id){
+  const b = quizBox[id], top = id[0] === 'q' ? best.get(id) : 0, all = b.qs.length;
+  $('#' + id + ' .qz-score').textContent = (b.done ? `${b.right} right of ${b.done} answered` + (b.done === all ? ` · ${b.right === all ? 'perfect, 太棒了！' : b.right / all >= .6 ? 'good work, 加油！' : 'read the notes and try again'}` : '') : `${all} questions`) + (top ? ` · best ${top}/${all}` : '');
+}
+const tidy = t => t.replace(/臺/g, '台').replace(/[\s，。！？、,.!?]/g, '');
+// words whose meanings overlap (星期 / 禮拜) must not be offered as wrong answers
+const gloss = w => new Set(w.e.toLowerCase().replace(/\(.*?\)/g, ' ').split(/[^a-z']+/).filter(t => t.length > 2 && !['the', 'and', 'for', 'something', 'someone', 'with', 'have', 'not'].includes(t)));
+function others(w, pool, n){
+  const g = gloss(w), used = new Set([w.e, w.h]), out = [];
+  for(const x of shuffle(pool)){
+    if(out.length === n) break;
+    if(used.has(x.e) || used.has(x.h) || x.z === w.z || [...gloss(x)].some(t => g.has(t)) || x.h.includes(w.h) || w.h.includes(x.h)) continue;
+    used.add(x.e); used.add(x.h); out.push(x);
+  }
+  return out;
+}
+function wordCheck(ui){
+  const plain = w => /^[\u3400-\u9fff]+$/.test(w.h);
+  const pool = UNITS[ui].parts.flatMap(p => p.w).filter(plain), all = UNITS.flatMap(u => u.parts.flatMap(p => p.w)).filter(plain);
+  const voice = !!zhVoice();
+  return shuffle(['mean', 'mean', 'sound', 'type', 'type']).map((kind, i, ks) => {
+    const w = ks.picked ? ks.picked[i] : (ks.picked = shuffle(pool).slice(0, 5))[i];
+    const near = others(w, pool, 3), wrong = near.length === 3 ? near : others(w, all, 3);
+    const base = {h:w.h, p:w.p, z:w.z, e:w.e, v:w.v, hs:w.hs, word:true};
+    if(kind === 'mean') return {...base, q:w.h, say:w.h, oen:true, o:shuffle([{t:w.e, ok:true}, ...wrong.map(x => ({t:x.e, w:x}))])};
+    if(kind === 'sound') return {...base, en:true, q:voice ? 'Which word do you hear?' : `Which word is “${w.p}”?`, say:voice ? w.h : '', o:shuffle([{t:w.h, ok:true}, ...wrong.map(x => ({t:x.h, w:x}))])};
+    return {...base, en:true, q:`Type the characters: ${w.p} — ${w.e}`};
+  });
+}
+function grade(li, pick, typed){
+  const id = li.dataset.box, b = quizBox[id], x = b.qs[+li.dataset.i];
+  if(x.answered) return;
+  const ok = x.o ? !!x.o[pick].ok : [x.h, x.hs].some(t => t && tidy(t) === tidy(typed));
+  x.answered = true; b.done++; if(ok) b.right++;
+  li.querySelectorAll('.opt').forEach((o, k) => {
+    o.disabled = true;
+    if(x.o[k].ok) o.classList.add('right'); else if(k === pick) o.classList.add('wrong');
+  });
+  li.querySelectorAll('.typed, [data-check]').forEach(o => { o.disabled = true; });
+  const mine = x.o && !ok ? x.o[pick].w : null;
+  const box = li.querySelector('.qx-x');
+  box.innerHTML = `<div class="res ${ok ? 'ok' : 'no'}">${ok ? 'Correct!' : 'Not quite. The answer is ' + esc(x.o ? x.o.find(a => a.ok).t : x.h) + (typed ? `, and you typed ${esc(typed)}` : '')}</div>
+    ${x.h ? `<div class="full"><span>${esc(x.h)}</span><button class="spk sm" data-say="${esc(x.h)}" aria-label="Hear it">${SPK}</button></div>` : ''}
+    ${x.z ? `<div class="sen-z">${esc(x.z)}</div>` : ''}<div class="sen-p">${esc(x.p)}</div>
+    <div class="sen-e">${esc(x.e)}${mine ? `<br>You chose ${esc(mine.h)} (${esc(mine.p)}): ${esc(mine.e)}` : ''}</div>
+    ${x.v ? `<div class="gl-vi">${esc(x.v)}${mine ? `<br>Bạn chọn ${esc(mine.h)} (${esc(mine.p)}): ${esc(mine.v)}` : ''}</div>` : ''}`;
+  box.hidden = false;
+  if(id[0] === 'q' && b.done === b.qs.length && b.right > best.get(id)) best.set(id, b.right);
+  showScore(id);
+}
 function render(m){
   const main = $('#main'), rail = $('#rail');
   main.innerHTML = ''; rail.innerHTML = '';
@@ -2519,15 +3322,16 @@ function render(m){
     const sec = document.createElement('section');
     sec.className = 'unit'; sec.id = 'u' + u.n; sec.dataset.n = n;
     sec.innerHTML = `<div class="unit-head">
-        <div class="unit-num">第${CN_NUM[u.n]}${esc(m.unitCn)} · ${esc(m.unitEn)} ${u.n}</div>
+        <div class="unit-num">${u.lab ? esc(m.unitCn) + ' ' + esc(u.lab) : '第' + CN_NUM[u.n] + esc(m.unitCn)} · ${esc(m.unitEn)} ${esc(u.lab || u.n)}</div>
         <h2>${esc(u.t)} <button class="spk sm" data-say="${esc(u.t)}" aria-label="Hear the lesson title">${SPK}</button></h2>
         <div class="tp">${esc(u.tp)}</div>
         <div class="gl">${esc(u.te)}</div>
-      </div>${parts}${paraHTML(u, ui)}`;
+      </div>${parts}${paraHTML(u, ui)}${quizHTML(u)}`;
     main.appendChild(sec);
+    if(QUIZ[BOOK.id]) startQuiz(ui);
     const chip = document.createElement('button');
     chip.className = 'chip'; chip.dataset.u = u.n;
-    chip.innerHTML = `${u.n} <span class="done" id="done${u.n}">0/${n}</span>`;
+    chip.innerHTML = `${esc(u.lab || u.n)} <span class="done" id="done${u.n}">0/${n}</span>`;
     chip.addEventListener('click', () => sec.scrollIntoView({behavior:'smooth', block:'start'}));
     rail.appendChild(chip);
   });
@@ -2578,6 +3382,16 @@ $('#main').addEventListener('click', e => {
     refreshCounts();
     return;
   }
+  const li = e.target.closest('.qx');
+  const opt = e.target.closest('.opt');
+  if(opt){ grade(li, +opt.dataset.k); return; }
+  if(e.target.closest('[data-check]')){
+    const box = li.querySelector('.typed');
+    if(box.value.trim()) grade(li, -1, box.value.trim()); else box.focus();
+    return;
+  }
+  const again = e.target.closest('[data-new]');
+  if(again){ newSet(again.dataset.new, +again.dataset.ui); return; }
   const recall = e.target.closest('[data-recall]');
   if(recall){
     const box = recall.closest('.para'), on = box.classList.toggle('recall');
@@ -2591,15 +3405,26 @@ $('#main').addEventListener('click', e => {
   if(sq) openSheet(sq.dataset.k, sq.dataset.c);
 });
 
+$('#main').addEventListener('keydown', e => {
+  // Enter also confirms a word in Chinese keyboards, so ignore it while composing
+  if(e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && e.target.matches('.typed') && e.target.value.trim()) grade(e.target.closest('.qx'), -1, e.target.value.trim());
+});
 $('#main').addEventListener('input', e => {
   if(e.target.dataset.draft) drafts.set(e.target.dataset.draft, e.target.value);
 });
 
 /* ================= toggles & search ================= */
-$('#t-para').addEventListener('click', () => {
+let view = ''; // '' everything, 'para' paragraphs only, 'quiz' activities only
+function setView(v){
+  view = v;
+  for(const k of ['para', 'quiz']){
+    document.body.classList.toggle('only-' + k, v === k);
+    $('#t-' + k).setAttribute('aria-pressed', v === k ? 'true' : 'false');
+  }
+}
+for(const k of ['para', 'quiz']) $('#t-' + k).addEventListener('click', () => {
   const at = document.querySelector('.chip[aria-current="true"]');
-  const on = document.body.classList.toggle('only-para');
-  $('#t-para').setAttribute('aria-pressed', on ? 'true' : 'false');
+  setView(view === k ? '' : k);
   $('#q').dispatchEvent(new Event('input'));
   if(at) document.getElementById('u' + at.dataset.u).scrollIntoView({block:'start'});
 });
@@ -2617,23 +3442,22 @@ $('#t-slow').addEventListener('click', () => {
 });
 $('#q').addEventListener('input', e => {
   const q = e.target.value.trim().toLowerCase();
-  const only = document.body.classList.contains('only-para');
   let hits = 0;
   document.querySelectorAll('.card').forEach(c => {
     const show = !q || c.dataset.s.includes(q);
     c.style.display = show ? '' : 'none';
-    if(show && !only) hits++;
+    if(show && !view) hits++;
   });
-  document.querySelectorAll('.para').forEach(p => {
+  document.querySelectorAll('.extra').forEach(p => {
     const show = !q || p.dataset.s.includes(q);
     p.style.display = show ? '' : 'none';
-    if(show) hits++;
+    if(show && (!view || p.classList.contains(view))) hits++;
   });
-  document.querySelectorAll('.part:not(.para)').forEach(p => {
+  document.querySelectorAll('.part:not(.extra)').forEach(p => {
     p.style.display = [...p.querySelectorAll('.card')].some(c => c.style.display !== 'none') ? '' : 'none';
   });
   document.querySelectorAll('.unit').forEach(u => {
-    u.style.display = [...u.querySelectorAll(only ? '.para' : '.part')].some(p => p.style.display !== 'none') ? '' : 'none';
+    u.style.display = [...u.querySelectorAll(view ? '.' + view : '.part')].some(p => p.style.display !== 'none') ? '' : 'none';
   });
   $('#empty').hidden = !(q && hits === 0);
 });
