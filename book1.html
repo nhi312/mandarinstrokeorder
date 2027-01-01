@@ -230,16 +230,17 @@ footer{margin:48px 0 0;padding:18px 0 40px;color:var(--soft);font-size:13.5px}
 </style>
 </head>
 <body>
-<section class="ask" id="ask" hidden><div class="card"><h1>Open your Book 1 file</h1>
-<p>Choose the file called <b>My Book 1.book1</b>. You only do this once in each browser. It stays in this browser and is never uploaded.</p>
+<section class="ask" id="ask" hidden><div class="card"><h1>Open your Book 1</h1>
+<p>Open your private link once on this device and the book opens by itself from then on. Or choose the file called <b>My Book 1.book1</b>, which stays in this browser and is never uploaded.</p>
 <p id="askerr" role="alert" style="color:var(--burgundy);font-weight:700" hidden></p>
 <div class="btns"><label class="btn main">Choose the file<input type="file" id="askfile"></label><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="./">Back to all books</a></div></div></section>
+<p id="unlock" role="status" style="text-align:center;margin:30vh 20px" hidden></p>
 <div id="app" hidden>
 <div class="cover"><div class="wrap"><nav class="pills" id="pills" aria-label="Sections"></nav><nav class="tabs" id="tabs" aria-label="Lessons"></nav></div></div>
 <div class="wrap">
   <header class="top"><div><div class="title" id="title"></div><p class="te" id="te"></p></div><div class="help" id="help"></div></header>
   <main id="main"></main>
-  <footer>The book comes from your own file, which stays in this browser and is never uploaded. Answers are saved in this browser. Strokes come from the open Hanzi Writer data and need internet the first time. Audio uses your device's Chinese voice. <label class="link" style="cursor:pointer">Bring in answers from my Mac version<input type="file" id="bring" style="position:absolute;opacity:0;width:1px"></label> <span id="brought" role="status"></span></footer>
+  <footer>The book is kept in this browser. Answers are saved in this browser. Strokes come from the open Hanzi Writer data and need internet the first time. Audio uses your device's Chinese voice. <label class="link" style="cursor:pointer">Bring in answers from my Mac version<input type="file" id="bring" style="position:absolute;opacity:0;width:1px"></label> <span id="brought" role="status"></span></footer>
 </div>
 <div class="sheet" id="sheet" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="sh"><div id="sh"></div>
   <div class="ctabs" id="ctabs"></div><div class="stage" id="stage"><div id="ghost"></div><div id="writer"></div></div>
@@ -272,13 +273,43 @@ async function openBook1(blob){
   await new Promise((ok,no)=>{const s=document.createElement('script');s.src='book1.js';s.onload=ok;s.onerror=()=>no(Error('offline'));document.body.append(s)});
 }
 const askErr=m=>{const e=document.getElementById('askerr');e.textContent=m;e.hidden=!m;document.getElementById('ask').hidden=false;document.getElementById('app').hidden=true};
-const why2=e=>e.message==='type'?'That is not the Book 1 file. Look for the one that ends in .book1.':e.message==='cut'?'That copy of the file is incomplete. Copy it again, then choose it.':e.message==='offline'?'The page could not finish loading. Check your connection and reload.':'That file could not be opened.';
+const why2=e=>e.message==='type'?'That is not the Book 1 file. Look for the one that ends in .book1.':e.message==='cut'?'That copy of the file is incomplete. Copy it again, then choose it.':e.message==='key'?'That private link did not unlock Book 1. Open your newest private link, then come back.':e.message==='offline'?'The page could not finish loading. Check your connection and reload.':'That file could not be opened.';
 document.getElementById('askfile').addEventListener('change',async e=>{
   const f=e.target.files[0];if(!f)return;
   try{await openBook1(f)}catch(x){e.target.value='';return askErr(why2(x))}
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  mem.set('book1:locked',null);
   if(!await store.set(f))alert('Book 1 works now, but this browser would not save the file, so you will need to choose it again next time.');
 });
+/* The same file, locked, is kept beside this page. The learner's private link (the site's address ending in #key=...) leaves the key in this browser,
+   and the book is then fetched, unlocked here and kept, with nothing to choose. */
+const LOCKED='d10b4fb9b0:10:20'; // version:pieces:megabytes
+const mem={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+async function unlock(key,say){
+  const [v,n]=LOCKED.split(':'),raw=Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']),parts=[];let next=0,done=0;
+  const get=async(i,tries=3)=>{try{const r=await fetch(`locked/book1-${v}-${i}.bin`);if(!r.ok)throw 0;return await r.arrayBuffer()}catch(e){if(tries>1)return get(i,tries-1);throw Error('offline')}};
+  const work=async()=>{while(next<n){const i=next++,b=await get(i);
+    try{parts[i]=new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode(`book1:${i}/${n}`)},k,b.slice(12))])}catch(e){throw Error('key')}
+    say(Math.round(++done/n*100))}};
+  await Promise.all([work(),work(),work()]);return new Blob(parts);
+}
+async function begin(){
+  const b=await store.get(),key=mem.get('books:key'),[v,,mb]=LOCKED.split(':'),had=mem.get('book1:locked'),p=document.getElementById('unlock');let bad='';
+  if(b&&(!key||!had||had===v))try{return await openBook1(b)}catch(x){if(!key||x.message==='offline')return askErr(why2(x))}
+  if(!key)return askErr('');
+  const say=x=>p.textContent='Opening your Book 1… '+x+'%'+(b?'':' · only the first time on this device ('+mb+' MB)');
+  document.getElementById('ask').hidden=true;p.hidden=false;say(0);
+  try{
+    const f=await unlock(key,say);await openBook1(f);p.hidden=true;
+    if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+    if(await store.set(f))mem.set('book1:locked',v);
+  }catch(x){
+    p.hidden=true;if(x.message==='key')mem.set('books:key',null);
+    if(b)try{return await openBook1(b)}catch(e){}
+    askErr(why2(x));
+  }
+}
 // answers saved from the version on the learner's computer; anything already typed here stays
 document.getElementById('bring').addEventListener('change',async e=>{
   const f=e.target.files[0],say=m=>document.getElementById('brought').textContent=m;if(!f)return;
@@ -297,7 +328,8 @@ document.getElementById('bring').addEventListener('change',async e=>{
   }catch(x){say('That is not an answers file.')}
   e.target.value='';
 });
-store.get().then(b=>b?openBook1(b).catch(x=>askErr(why2(x))):askErr(''));
+// open the book
+begin();
 </script>
 </body>
 </html>
