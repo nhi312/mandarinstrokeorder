@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>當代中文課程 2 · Interactive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Iansui&family=LXGW+WenKai+TC:wght@400;700&family=Mali:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#FBFAF6;--cover:#8E6F69;--tab:#CFB8B0;--panel:#EFE2E1;--band:#DFCDCA;--line:#CDB5B1;--ink:#3A3233;--soft:#6F6163;
+--burgundy:#7A2440;--pink:#F5DCDC;--blue:#D8E5EC;--green:#DCE8D2;--yellow:#F9EBC3;--rose:#E0B0AD;--peach:#F3DECD;--note:#E7EBD9;--teal:#B3D1CF;--leaf:#3F6E45;--white:#fff;--grey:#E6E1DE;
+--kai:'LXGW WenKai TC','Kaiti TC','BiauKai','Noto Serif TC',serif;--hand:'Iansui','LXGW WenKai TC','Kaiti TC',serif;--ui:'Quicksand','Avenir Next',system-ui,sans-serif;--nt:'Mali','Quicksand',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:500 16px/1.5 var(--ui);-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--burgundy);outline-offset:2px}
+.wrap{max-width:1400px;margin:0 auto;padding:0 48px}
+
+/* cover and tabs */
+.cover{background:var(--cover);position:sticky;top:0;z-index:20}
+.cover .wrap{display:flex;align-items:flex-end;gap:16px;padding-top:12px}
+.pills{display:flex;gap:10px;background:var(--page);border-radius:0 16px 0 0;padding:10px 18px 12px 48px;margin-left:-48px;position:relative}
+.pills::before{content:"";position:absolute;right:calc(100% - 2px);top:0;bottom:0;width:50vw;background:var(--page)}
+.pill{display:flex;align-items:flex-end;gap:7px;border-radius:14px;padding:6px 15px;min-height:42px;border:2px solid transparent;font-weight:600;font-size:14px;white-space:nowrap}
+.pill .zh{font-size:17px}
+.pill[data-v=words]{background:var(--blue)}.pill[data-v=g]{background:var(--green)}.pill[data-v=w]{background:var(--yellow)}.pill[data-v=para]{background:var(--pink)}
+.pill[aria-current=true]{border-color:var(--leaf)}
+.tabs{display:flex;gap:3px;flex:1 1 0;min-width:0;justify-content:flex-end;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 1 45px;min-width:25px;padding:0;height:36px;background:var(--tab);border-radius:16px 16px 0 0;font-weight:600;font-size:14px}
+.tabs button[aria-current=true]{background:var(--page);height:42px;align-self:flex-end;font-weight:700}
+.tabs{align-items:flex-end}
+
+/* title row */
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;padding-top:30px;flex-wrap:wrap}
+.title{display:flex;align-items:flex-end;gap:18px}
+.title h1{margin:0;font:italic 300 48px/1.1 'Newsreader',Georgia,serif;white-space:nowrap}
+.title h2{margin:0;font:400 27px/1.3 var(--kai);color:var(--burgundy)}
+.title img{height:96px;margin:-30px 0 -6px}
+.te{color:var(--soft);font:400 15px var(--nt);margin:6px 0 0}
+.help{display:flex;gap:10px 20px;flex-wrap:wrap}
+.help button{display:flex;align-items:center;gap:8px;min-height:32px;font-size:14px;font-weight:600}
+.sw{width:34px;height:20px;border-radius:10px;background:#9a8d8d;position:relative;transition:background .15s;flex:0 0 auto}
+.sw::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;left:3px;top:3px;transition:transform .15s}
+[aria-pressed=true]>.sw{background:var(--burgundy)}
+[aria-pressed=true]>.sw::after{transform:translateX(14px)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;margin:16px 0 20px;min-height:42px}
+.rom{display:flex;flex-wrap:wrap;gap:2px}
+.rom button{min-width:34px;height:34px;padding:0 8px;border-radius:17px;font-size:13.5px;font-weight:600}
+.rom button[aria-current=true]{background:var(--band)}
+.qs{display:flex;align-items:center;gap:14px;font-weight:600;font-size:15px}
+.qs div{display:flex;flex-wrap:wrap;background:var(--grey);border-radius:20px;padding:3px}
+.qs button{width:38px;height:32px;border-radius:16px;border:2px solid transparent;font-weight:600}
+.qs button.ok{background:var(--rose)}.qs button.no{background:var(--yellow)}
+.qs button[aria-current=true]{background:#fff;border-color:var(--burgundy)}
+
+/* spread */
+.spread{display:grid;grid-template-columns:250px 246px minmax(0,1fr);gap:24px;align-items:start}
+.spread.wb{grid-template-columns:300px minmax(0,1fr)}
+.panel{background:var(--panel);border-radius:10px;padding:20px}
+.lab{font-size:12.5px;font-weight:700;color:var(--soft);display:flex;justify-content:space-between}
+.pat{border-bottom:1px solid var(--line);padding:12px 0 10px;font:400 21px/1.35 var(--kai)}
+.pat span.m{display:block;font:400 14.5px/1.4 var(--nt);color:var(--soft)}
+.pat:first-of-type{color:var(--burgundy);font-size:24px}
+.link{color:var(--burgundy);font-weight:700;font-size:14.5px;min-height:40px;text-align:left}
+.link:hover{text-decoration:underline}
+.ex{display:grid;grid-template-columns:34px 1fr auto;gap:4px;width:100%;align-items:end;text-align:left;border-bottom:1px solid var(--line);padding:9px 8px;min-height:44px;font-size:13px;color:var(--soft)}
+.ex .t{font:400 19px/1.3 var(--kai);color:var(--burgundy)}
+.spread.wb .ex .t{font:600 15px/1.35 var(--ui)}
+.ex[aria-current=true]{background:var(--band)}
+.stick{display:block;margin:22px auto 0;max-height:190px;max-width:190px}
+.title img,.stick,.deco{filter:drop-shadow(0 2px 3px rgba(77,51,46,.22))}
+
+/* question card */
+.card{background:#fff;border:2px solid var(--line);border-radius:14px;padding:26px 28px 28px;position:relative}
+.help a.btn{color:inherit;font-size:14px;min-height:0;padding:8px 18px;text-decoration:none;display:inline-flex;align-items:center}
+.deco{position:absolute;left:150px;bottom:100%;height:76px;margin-bottom:-12px;pointer-events:none}
+#pbox .deco{left:auto;right:36px;height:76px}
+.ins{margin:0 0 18px;color:var(--soft);font:400 16px/1.5 var(--nt)}
+.ln{display:grid;grid-template-columns:minmax(34px,auto) minmax(0,1fr);gap:0 12px;margin:0 0 16px}
+.ln.solo{grid-template-columns:minmax(0,1fr)}
+.who{min-width:32px;min-height:32px;border-radius:16px;padding:0 4px;background:var(--blue);display:grid;place-items:center;font-weight:600;align-self:start;margin-top:var(--up,0)}
+.who.B{background:var(--peach)}.who.C{background:var(--green)}
+.zh{font-family:var(--kai)}
+.ln .z{font:400 26px/1.5 var(--kai)}
+.e,.v{font:400 15.5px/1.5 var(--nt);color:var(--ink);overflow-wrap:break-word}
+.v{color:var(--soft)}
+.c{display:inline-block;text-align:center;text-indent:0;line-height:1.3;padding:0 1px;vertical-align:baseline}
+.c i{display:block;font:400 max(.5em,11px)/1.25 var(--kai);color:var(--soft);white-space:nowrap}
+.c i.zy{font-size:max(.42em,10px)}
+.nb{white-space:nowrap}
+body.no-py .c i.py,body.no-zy .c i.zy,body.no-en .e,body.no-vi .v{display:none}
+body.no-py .bl i.py,body.no-zy .bl i.zy{display:none}
+.hear{width:28px;height:28px;border-radius:50%;color:var(--burgundy);display:inline-grid;place-items:center;vertical-align:-4px;margin-left:4px;white-space:normal}
+.hear:hover,.hear.playing{background:var(--pink)}
+.bl{display:inline-block;vertical-align:baseline;text-align:center;margin:0 4px;max-width:100%}
+.bl i{display:block;font:400 13px/1.3 var(--kai);color:var(--soft);min-height:1.3em}
+.bl i.zy{font-size:11px}
+.bl input,.bl textarea{display:block;font:400 26px/1.35 var(--hand);color:var(--burgundy);border:2px solid var(--burgundy);border-radius:7px;background:#fff;padding:2px 10px;text-align:center;max-width:100%;caret-color:var(--burgundy)}
+.bl input{width:124px;height:46px}
+.bl textarea{width:min(420px,70vw);height:46px;resize:none;overflow:hidden;text-align:left}
+.bl.wide{display:block;margin:2px 0 4px;text-align:left}
+.bl.wide textarea{width:100%}
+.bl.idle input,.bl.idle textarea{border-color:var(--line)}
+.bl.idle :is(input,textarea):focus{border-color:var(--burgundy)}
+.bl.ok :is(input,textarea){background:var(--green);border-color:var(--leaf)}
+.bl.no :is(input,textarea){background:var(--pink)}
+.bl :is(input,textarea):focus{outline:none;box-shadow:0 0 0 3px var(--pink)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tl{width:100%;margin:0 0 -2px;font-size:14px;color:var(--soft)}
+.tile{min-width:46px;min-height:46px;padding:5px 9px;border-radius:8px;background:var(--yellow);font:400 23px/1.2 var(--kai);border:2px solid transparent}
+.tile.t2{background:var(--teal)}.tile.used{opacity:.4}
+.tile:hover{border-color:var(--line)}
+.opts{display:grid;gap:8px;margin:4px 0 18px}
+.opt{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;text-align:left;border:2px solid var(--line);border-radius:10px;padding:8px 12px;align-items:center}
+.opt .z{font:400 21px/1.4 var(--kai)}
+.opt b{width:30px;height:30px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-weight:700}
+.opt.used{opacity:.5}.opt.sel{border-color:var(--burgundy);background:#fdf5f4;opacity:1}
+.opt.sel b{background:var(--burgundy);color:#fff}
+.opt.right{border-color:var(--leaf);background:var(--green);opacity:1}
+.ox{display:flex;gap:10px;margin:0 0 18px}
+.ox button{width:68px;height:52px;border:2px solid var(--line);border-radius:10px;font-size:22px}
+.ox .sel{border-color:var(--burgundy);background:var(--pink)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{min-height:46px;padding:0 24px;border-radius:23px;font-weight:700;border:2px solid var(--line);background:#fff}
+.btn.main{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
+.btn:hover{filter:brightness(.96)}
+.ans{background:var(--yellow);border-radius:8px;padding:14px 18px;margin:0 0 18px;font:400 15.5px/1.55 var(--nt)}
+.ans.good{background:var(--green)}
+.ans .big{font-size:21px;color:var(--burgundy);font-family:var(--kai)}
+.ans b{font-weight:500;color:var(--burgundy)}
+.pic{display:block;max-width:min(320px,100%);border-radius:8px;border:1px solid var(--line);margin:0 0 14px}
+.exm{background:var(--note);border-radius:8px;padding:12px 16px;margin:0 0 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.exm .pic{margin:0;max-width:170px}
+.text .pic{max-width:min(620px,100%)}
+.exm .z{font:400 21px/1.5 var(--kai)}
+.exm>div{flex:1 1 260px;min-width:0}
+.small{font-size:14px;color:var(--soft)}
+.text{background:#fffdf7;border:1px solid var(--line);border-radius:10px;padding:18px 20px 8px;margin:0 0 20px}
+.text h3{text-align:center;margin:0 0 10px;font:700 24px/1.4 var(--kai)}
+.pp{margin:0 0 18px}
+.pp .z{font:400 24px/1.75 var(--kai)}
+.hint{display:inline-block;background:var(--peach);border-radius:8px;padding:1px 10px;font:400 18px/1.4 var(--kai);margin-left:6px}
+.hints{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.hints .hint{margin:0}
+.head{font-weight:700;margin:18px 0 10px;color:var(--burgundy)}
+textarea.free{width:100%;min-height:220px;border:2px solid var(--line);border-radius:10px;padding:14px 16px;font:400 24px/1.7 var(--hand);color:var(--burgundy);background:repeating-linear-gradient(transparent 0 calc(1.7em - 1px),var(--grey) calc(1.7em - 1px) 1.7em) 0 14px;background-attachment:local;resize:vertical}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--grey);align-items:start}
+.row>b{font-weight:700;color:var(--burgundy);padding-top:8px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{border:2px solid var(--line);border-radius:10px;padding:5px 12px;min-height:44px;font:400 19px/1.35 var(--kai);text-align:left}
+.ch button.sel{border-color:var(--burgundy);background:var(--pink)}
+.pages{margin:18px 0 0}
+.pg{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:6px;margin:10px 0 0}
+.pg img{display:block;width:100%}
+
+/* answers so far */
+.desk{margin:38px 0 0;padding:26px 28px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;min-height:150px;
+background:linear-gradient(var(--grey) 1px,transparent 1px) 0 0/23px 23px,linear-gradient(90deg,var(--grey) 1px,transparent 1px) 0 0/23px 23px}
+.desk>div:first-child{flex:1 1 420px;min-width:0}
+.tag{display:inline-block;background:var(--peach);border-radius:6px;padding:5px 14px;font-weight:600;font-size:14.5px}
+.desk ol{list-style:none;margin:8px 0 0;padding:0}
+.desk li{display:flex;gap:14px;align-items:flex-end;font:400 23px/1.5 var(--hand);color:var(--burgundy);padding:3px 0}
+.desk li>b{font-weight:400}
+.note{background:var(--note);padding:16px 20px;max-width:380px;font:400 16px/1.5 var(--nt)}
+.desk img{max-height:130px;max-width:140px}
+
+/* words */
+.bar{display:flex;gap:12px;margin:0 0 18px;flex-wrap:wrap;align-items:center}
+.bar input{flex:1 1 240px;max-width:420px;min-height:44px;border:2px solid var(--line);border-radius:22px;background:#fff;padding:0 18px}
+.part{font:400 21px var(--kai);margin:24px 0 12px;color:var(--burgundy)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.w{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px 14px;position:relative}
+.w.on{background:var(--green);border-color:var(--leaf)}
+.w .z{font:400 32px/1.3 var(--kai);padding-right:36px}
+.seal{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;border:2px solid var(--line);color:var(--line);font-family:var(--kai);font-size:17px}
+.w.on .seal{border-color:var(--burgundy);color:var(--burgundy)}
+.w .s{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+.w .s .z{font-size:20px;padding:0}
+.c[role]{cursor:pointer}
+main .c:hover{color:var(--burgundy)}
+.opt .c:hover,.tile .c:hover{color:inherit}
+
+/* paragraphs */
+.sen{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;padding:12px 0;border-top:1px solid var(--grey)}
+.sen .z{font:400 24px/1.5 var(--kai)}
+.hid .sen:not(.shown) .z,.hid .full{visibility:hidden}
+.hid .sen:not(.shown){cursor:pointer}
+.full .z{font:400 25px/1.7 var(--kai)}
+
+/* practice square */
+.sheet{position:fixed;inset:0;background:rgba(58,50,51,.5);z-index:50;display:grid;place-items:center;padding:16px}
+.box{background:var(--page);border-radius:16px;padding:20px 24px 24px;width:min(460px,100%);max-height:94vh;overflow:auto}
+.box .z{font:400 34px/1.3 var(--kai)}
+.stage{width:min(280px,70vw);aspect-ratio:1;margin:12px auto;background:#fff;border:2px solid var(--line);position:relative;touch-action:none;
+background-image:linear-gradient(90deg,transparent calc(50% - .5px),var(--band) 0 calc(50% + .5px),transparent 0),linear-gradient(transparent calc(50% - .5px),var(--band) 0 calc(50% + .5px),transparent 0)}
+.stage>*{position:absolute;inset:0}
+#ghost{display:grid;place-items:center;font:400 200px/1 var(--kai);color:var(--grey)}
+.ctabs{display:flex;gap:8px;flex-wrap:wrap}
+.ctabs button{width:44px;height:44px;border:2px solid var(--line);border-radius:8px;font:400 24px var(--kai);background:#fff}
+.ctabs [aria-selected=true]{border-color:var(--burgundy)}
+.sound{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.sound button{background:#fff;border:1.5px solid var(--line);border-radius:8px;min-width:52px;padding:4px 8px;font-family:var(--kai);font-size:18px}
+.sound small{display:block;font-size:12px;color:var(--soft)}
+footer{margin:48px 0 0;padding:18px 0 40px;color:var(--soft);font-size:13.5px}
+
+@media(max-width:1180px){.spread.wb .deco{display:none}.wrap{padding:0 24px}.pills{margin-left:-24px;padding-left:24px}
+ .cover .wrap{flex-direction:column-reverse;align-items:stretch;gap:0;padding-top:8px}
+ .pills{margin-right:-24px;border-radius:0;overflow-x:auto;scrollbar-width:none}.pills::after{content:"";position:absolute;left:100%;top:0;bottom:0;width:50vw;background:var(--page)}
+ .tabs{flex:none;justify-content:flex-start}
+ .spread{grid-template-columns:220px minmax(0,1fr)}.spread .list{display:none}.spread.wb{grid-template-columns:minmax(0,1fr)}.spread.wb .stick{display:none}}
+@media(max-width:760px){.wrap{padding:0 16px}.pills{margin:0 -16px;padding:10px 16px;gap:8px}.pill{padding:5px 12px;font-size:0;gap:0}.pill .zh{font-size:17px}
+ .tabs button{min-width:42px}
+ .top{padding-top:18px}.title{gap:10px}.title h1{font-size:32px}.title h2{font-size:21px}.title img{height:62px;margin:-10px 0 0}
+ .spread{grid-template-columns:minmax(0,1fr)}.spread .left{order:3}.spread .stick{max-height:130px}
+ .deco{display:none}
+ .card{padding:18px 14px 20px}.ln{gap:0 8px;grid-template-columns:minmax(30px,auto) minmax(0,1fr)}.who{min-width:28px;min-height:28px}
+ .ln .z{font-size:23px}.pp .z{font-size:22px}.bl textarea{width:min(100%,320px)}
+ .desk{padding:18px 14px}.desk li{font-size:20px}.qs>span{display:none}.qs button{width:36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.ask{max-width:620px;margin:12vh auto;padding:0 24px}
+.ask .card{padding:32px}.ask h1{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:300;font-size:40px;line-height:1.15;margin:0 0 12px}
+.ask label{display:inline-flex;align-items:center;cursor:pointer}.ask input{position:absolute;opacity:0;width:1px}.ask a{color:inherit}
+</style>
+</head>
+<body>
+<section class="ask" id="ask" hidden><div class="card"><h1>Open your Book 2 file</h1>
+<p>Choose the file called <b>My Book 2.book2</b>. You only do this once in each browser. It stays in this browser and is never uploaded.</p>
+<p id="askerr" role="alert" style="color:var(--burgundy);font-weight:700" hidden></p>
+<div class="btns"><label class="btn main">Choose the file<input type="file" id="askfile"></label><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="./">Back to all books</a></div></div></section>
+<div id="app" hidden>
+<div class="cover"><div class="wrap"><nav class="pills" id="pills" aria-label="Sections"></nav><nav class="tabs" id="tabs" aria-label="Lessons"></nav></div></div>
+<div class="wrap">
+  <header class="top"><div><div class="title" id="title"></div><p class="te" id="te"></p></div><div class="help" id="help"></div></header>
+  <main id="main"></main>
+  <footer>The book comes from your own file, which stays in this browser and is never uploaded. Answers are saved in this browser. Strokes come from the open Hanzi Writer data and need internet the first time. Audio uses your device's Chinese voice. <label class="link" style="cursor:pointer">Bring in answers from my Mac version<input type="file" id="bring" style="position:absolute;opacity:0;width:1px"></label> <span id="brought" role="status"></span></footer>
+</div>
+<div class="sheet" id="sheet" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="sh"><div id="sh"></div>
+  <div class="ctabs" id="ctabs"></div><div class="stage" id="stage"><div id="ghost"></div><div id="writer"></div></div>
+  <p class="small" id="meta" style="text-align:center;min-height:1.5em"></p>
+  <div class="btns"><button class="btn main" id="play">Watch strokes</button><button class="btn" id="trace">Trace it</button><button class="btn" id="shut">Close</button></div></div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hanzi-writer/3.5.0/hanzi-writer.min.js" async></script>
+<script>
+/* The learner's own Book 2 file: "BOOK2PK1", header length, header JSON {data, files}, then the images. */
+const store={
+  async run(mode,fn){const db=await new Promise((ok,no)=>{const r=indexedDB.open('workbook3-books',1);r.onupgradeneeded=()=>r.result.createObjectStore('pdf');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+    try{return await new Promise((ok,no)=>{const t=db.transaction('pdf',mode),q=fn(t.objectStore('pdf'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})}finally{db.close()}},
+  get(){return this.run('readonly',s=>s.get('book2')).catch(()=>null)},
+  set(b){return this.run('readwrite',s=>s.put(b,'book2')).then(()=>true,()=>false)}
+};
+let IMG;
+async function openBook2(blob){
+  if(await blob.slice(0,8).text()!=='BOOK2PK1')throw Error('type');
+  const n=new DataView(await blob.slice(8,12).arrayBuffer()).getUint32(0,true),{data,files}=JSON.parse(await blob.slice(12,12+n).text()),urls={};
+  const last=Math.max(...Object.values(files).map(f=>f[0]+f[1]));if(blob.size<12+n+last)throw Error('cut');
+  IMG=k=>files[k]?urls[k]||=URL.createObjectURL(blob.slice(12+n+files[k][0],12+n+files[k][0]+files[k][1],'image/webp')):'';
+  window.DATA=data;
+  try{ // the first time, open at the lesson you were on
+    const p=JSON.parse(localStorage.getItem('workbook3:tw2:place'));
+    if(!localStorage.getItem('book2:state'))localStorage.setItem('book2:state',JSON.stringify({n:p&&p.n||1,v:p&&/^(words|g|w|para)$/.test(p.v)?p.v:'words'}));
+  }catch(e){}
+  document.getElementById('ask').hidden=true;document.getElementById('app').hidden=false;
+  await new Promise((ok,no)=>{const s=document.createElement('script');s.src='book2.js';s.onload=ok;s.onerror=()=>no(Error('offline'));document.body.append(s)});
+}
+const askErr=m=>{const e=document.getElementById('askerr');e.textContent=m;e.hidden=!m;document.getElementById('ask').hidden=false;document.getElementById('app').hidden=true};
+const why2=e=>e.message==='type'?'That is not the Book 2 file. Look for the one that ends in .book2.':e.message==='cut'?'That copy of the file is incomplete. Copy it again, then choose it.':e.message==='offline'?'The page could not finish loading. Check your connection and reload.':'That file could not be opened.';
+document.getElementById('askfile').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{await openBook2(f)}catch(x){e.target.value='';return askErr(why2(x))}
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  if(!await store.set(f))alert('Book 2 works now, but this browser would not save the file, so you will need to choose it again next time.');
+});
+// answers saved from the version on the learner's computer; anything already typed here stays
+document.getElementById('bring').addEventListener('change',async e=>{
+  const f=e.target.files[0],say=m=>document.getElementById('brought').textContent=m;if(!f)return;
+  try{
+    const o=JSON.parse(await f.text()).book2answers;let n=0;const got=new Set();
+    for(const k of Object.keys(o).sort().reverse()){ // answers first, then which of them were right
+      if(!/^(workbook3:tw2g?:(work|para)\d+|book2:(marks|learned))$/.test(k)||typeof o[k]!=='string')continue;
+      const was=localStorage.getItem(k);
+      if(/:para\d+$/.test(k)){if(!was){localStorage.setItem(k,o[k]);n++}continue}
+      const a=JSON.parse(o[k]),b=JSON.parse(was||'null');
+      if(/:work/.test(k))for(const x in a)if(!b||!(x in b)){n++;got.add(k.replace(/^workbook3:(\w+):work/,'$1')+'.'+x)}
+      if(k==='book2:marks')for(const x in a)if(!got.has(x))delete a[x];
+      localStorage.setItem(k,JSON.stringify(Array.isArray(a)?[...new Set([...a,...(b||[])])]:{...a,...b}));
+    }
+    draw();say(n+(n===1?' answer':' answers')+' brought in.');
+  }catch(x){say('That is not an answers file.')}
+  e.target.value='';
+});
+store.get().then(b=>b?openBook2(b).catch(x=>askErr(why2(x))):askErr(''));
+</script>
+</body>
+</html>
