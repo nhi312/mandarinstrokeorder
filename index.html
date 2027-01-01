@@ -279,6 +279,7 @@ footer{margin:48px 0 0;padding:18px 0 40px;color:var(--soft);font-size:13.5px;ma
     <p>These share the same English name but are different books with different characters and content. Pick the one on your desk. The big characters below are how each book prints them, traditional next to simplified. You can change book at any time.</p>
     </div><img src="art/books.webp" alt=""></div>
 
+    <p id="unlocked" role="status" hidden><b>Books 1 and 2 are unlocked on this device.</b> Bookmark this page so you can always get back in.</p>
     <div class="choose-grid">
       <button class="pick" data-book="tw1"><img src="art/suitcase.webp" alt="">
         <span class="pick-glyphs">
@@ -297,7 +298,7 @@ footer{margin:48px 0 0;padding:18px 0 40px;color:var(--soft);font-size:13.5px;ma
         </span>
         <span class="t1">當代中文課程 第二冊</span>
         <span class="t2">A Course in Contemporary Chinese, Book 2</span>
-        <span class="t3">臺灣師大國語教學中心 (NTNU) · Taiwan · <b>Traditional + Simplified</b> shown together · 注音 + pinyin · all 659 生詞, 15 課 · one 說說看 paragraph per lesson · the course book's grammar exercises and the workbook's exercises, checked, using your own My Book 2 file</span>
+        <span class="t3">臺灣師大國語教學中心 (NTNU) · Taiwan · <b>Traditional + Simplified</b> shown together · 注音 + pinyin · all 659 生詞, 15 課 · one 說說看 paragraph per lesson · the course book's grammar exercises and the workbook's exercises, checked</span>
         <span class="go">Open Book 2</span>
       </button>
       <button class="pick" data-book="tocfl1"><img src="art/search.webp" alt="">
@@ -2986,11 +2987,17 @@ $('#rail').addEventListener('click', e => { const b = e.target.closest('[data-i]
 $('#q').addEventListener('input', () => show());
 
 /* ================= chooser ================= */
-// Books 1 and 2 open as the full interactive book when the learner has added their own file (book1.html, book2.html)
+// The learner's private link ends in #key=...: this browser keeps the key, and book1.html and book2.html use it to unlock the books
+const hasKey = () => { try{ return !!localStorage.getItem('books:key'); }catch(e){ return false; } };
+function takeKey(){ const k = /^#key=([\w-]{43})$/.exec(location.hash); if(!k) return;
+  try{ localStorage.setItem('books:key', k[1]); }catch(e){}
+  $('#unlocked').hidden = !hasKey(); }
+addEventListener('hashchange', takeKey); takeKey();
+// Books 1 and 2 open as the full interactive book when this browser has the key or the learner's own file (book1.html, book2.html)
 const OWN_FILE = {tw1:'book1', tw2:'book2'};
 document.querySelectorAll('.pick').forEach(b => b.addEventListener('click', async () => {
   const own = OWN_FILE[b.dataset.book];
-  if(own && await bookFile.run('readonly', s => s.count(own)).catch(() => 0)) location.href = own + '.html';
+  if(own && (hasKey() || await bookFile.run('readonly', s => s.count(own)).catch(() => 0))) location.href = own + '.html';
   else openBook(b.dataset.book);
 }));
 
