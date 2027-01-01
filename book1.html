@@ -297,7 +297,8 @@ document.getElementById('bring').addEventListener('change',async e=>{
   }catch(x){say('That is not an answers file.')}
   e.target.value='';
 });
-store.get().then(b=>b?openBook1(b).catch(x=>askErr(why2(x))):askErr(''));
+// no file in this browser: go to the learner's private copy, at the same lesson, instead of asking for one (add ?file to choose a file)
+store.get().then(b=>b?openBook1(b).catch(x=>askErr(why2(x))):location.search==='?file'?askErr(''):location.replace('https://claude.ai/artifact/V1LJG4v4NWiCY8RSQLRgdh#book1'+(/^#(g|w)\d+$/.test(location.hash)?'-'+location.hash.slice(1):'')));
 </script>
 </body>
 </html>
