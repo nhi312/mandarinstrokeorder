@@ -297,7 +297,7 @@ footer{margin:48px 0 0;padding:18px 0 40px;color:var(--soft);font-size:13.5px;ma
         </span>
         <span class="t1">當代中文課程 第二冊</span>
         <span class="t2">A Course in Contemporary Chinese, Book 2</span>
-        <span class="t3">臺灣師大國語教學中心 (NTNU) · Taiwan · <b>Traditional + Simplified</b> shown together · 注音 + pinyin · all 659 生詞, 15 課 · one 說說看 paragraph per lesson · the course book's grammar exercises and the workbook's exercises, checked, using your own PDFs</span>
+        <span class="t3">臺灣師大國語教學中心 (NTNU) · Taiwan · <b>Traditional + Simplified</b> shown together · 注音 + pinyin · all 659 生詞, 15 課 · one 說說看 paragraph per lesson · the course book's grammar exercises and the workbook's exercises, checked, using your own My Book 2 file</span>
         <span class="go">Open Book 2</span>
       </button>
       <button class="pick" data-book="tocfl1"><img src="art/search.webp" alt="">
@@ -2926,7 +2926,7 @@ const viewOf = src => WORK[src].of ? 'g' : 'w';
 function sections(){
   const has = v => sources(BOOK.id).some(s => viewOf(s) === v);
   return [['words', cn() ? '生词' : '生詞', 'Words'],
-    has('g') && ['g', '語法', 'Grammar'],
+    (has('g') || BOOK.id === 'tw1') && ['g', '語法', 'Grammar'],
     has('w') && (BOOK.id === 'tocfl1' ? ['w', '題目', 'Questions'] : ['w', '作業', 'Workbook']),
     PARAS[BOOK.id] && ['para', '短文', 'Paragraphs'],
     ['guide', cn() ? '笔顺' : '筆順', 'Strokes & sounds']].filter(Boolean);
@@ -2978,14 +2978,18 @@ function show(top){
 }
 const unitName = u => (META[BOOK.id].unitEn === 'LESSON' ? 'Lesson ' : 'Unit ') + (u.lab || u.n);
 function go(i, v){ cur = i; view = v; $('#q').value = ''; show(true); }
-$('#pills').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if(b) go(cur, b.dataset.v); });
+$('#pills').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if(!b) return;
+  const own = OWN_FILE[BOOK.id]; // these exercises live in the interactive book
+  if(own && /^[gw]$/.test(b.dataset.v)) location.href = own + '.html#' + b.dataset.v + UNITS[cur].n;
+  else go(cur, b.dataset.v); });
 $('#rail').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if(b) go(+b.dataset.i, view === 'guide' ? 'words' : view); });
 $('#q').addEventListener('input', () => show());
 
 /* ================= chooser ================= */
 // Books 1 and 2 open as the full interactive book when the learner has added their own file (book1.html, book2.html)
+const OWN_FILE = {tw1:'book1', tw2:'book2'};
 document.querySelectorAll('.pick').forEach(b => b.addEventListener('click', async () => {
-  const own = {tw1:'book1', tw2:'book2'}[b.dataset.book];
+  const own = OWN_FILE[b.dataset.book];
   if(own && await bookFile.run('readonly', s => s.count(own)).catch(() => 0)) location.href = own + '.html';
   else openBook(b.dataset.book);
 }));
@@ -3010,7 +3014,7 @@ async function openBook(id){
   render(m);
   const was = prefs.get(id + ':place');
   cur = Math.max(0, UNITS.findIndex(u => u.n === was.n));
-  view = sections().some(s => s[0] === was.v) ? was.v : 'words';
+  view = sections().some(s => s[0] === was.v) && !(OWN_FILE[id] && /^[gw]$/.test(was.v)) ? was.v : 'words';
   $('#foot').innerHTML = esc(m.foot) + ' Stroke animations come from the open Hanzi Writer character data and need a connection the first time each character is drawn; the vocabulary works offline. Audio uses your device\'s own Chinese voice. Print this page for a paper copy of every word.';
   checkVoice();
   show(true);

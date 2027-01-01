@@ -262,6 +262,8 @@ async function openBook2(blob){
   try{ // the first time, open at the lesson you were on
     const p=JSON.parse(localStorage.getItem('workbook3:tw2:place'));
     if(!localStorage.getItem('book2:state'))localStorage.setItem('book2:state',JSON.stringify({n:p&&p.n||1,v:p&&/^(words|g|w|para)$/.test(p.v)?p.v:'words'}));
+    const h=/^#(g|w)(\d+)$/.exec(location.hash); // sent here from a Grammar or Workbook button
+    if(h){localStorage.setItem('book2:state',JSON.stringify({...JSON.parse(localStorage.getItem('book2:state')),n:+h[2],v:h[1]}));history.replaceState(null,'',location.pathname)}
   }catch(e){}
   document.getElementById('ask').hidden=true;document.getElementById('app').hidden=false;
   await new Promise((ok,no)=>{const s=document.createElement('script');s.src='book2.js';s.onload=ok;s.onerror=()=>no(Error('offline'));document.body.append(s)});
