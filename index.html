@@ -379,7 +379,7 @@ footer{margin:48px 0 0;padding:18px 0 40px;color:var(--soft);font-size:13.5px;ma
     <div class="note" id="note"></div>
   </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/hanzi-writer/3.5.0/hanzi-writer.min.js" onerror="window.__hwFail=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5.0/dist/hanzi-writer.min.js" onerror="window.__hwFail=1"></script>
 <script>
 const BOOKS=[
 {id:"tocfl1",units:
@@ -3516,7 +3516,7 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape' && !sheet.hidd
 
 if(window.__hwFail){
   const alt = document.createElement('script');
-  alt.src = 'https://cdn.jsdelivr.net/npm/hanzi-writer@3.5.0/dist/hanzi-writer.min.js';
+  alt.src = 'https://unpkg.com/hanzi-writer@3.5.0/dist/hanzi-writer.min.js';
   alt.onload = () => { window.__hwFail = 0; if(!sheet.hidden) mount(curChar); };
   document.head.appendChild(alt);
 }
