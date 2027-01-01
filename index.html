@@ -343,7 +343,7 @@ footer{margin:48px 0 0;padding:18px 0 40px;color:var(--soft);font-size:13.5px;ma
     <input id="q" class="search" type="search" placeholder="Search every lesson: characters, pinyin, meaning" aria-label="Search vocabulary">
     <span class="count" id="total"></span>
   </div>
-  <div class="pdf-bar" id="mine" hidden><p><b>Have the My Book 2 file?</b> Open it to do every exercise with the blanks right inside the text, no PDF needed.</p><a class="btn" href="book2.html">Open my Book 2</a></div>
+  <div class="pdf-bar" id="mine" hidden><p><b>Have the My Book <span data-mine>2</span> file?</b> Open it to do every exercise with the blanks right inside the text, no PDF needed.</p><a class="btn" id="mineGo" href="book2.html">Open my Book <span data-mine>2</span></a></div>
   <div class="novoice" id="novoice" hidden></div>
   <main id="main"></main>
   <p class="empty" id="empty" hidden>Nothing matches that search. Clear the box to go back to the lesson.</p>
@@ -2983,9 +2983,10 @@ $('#rail').addEventListener('click', e => { const b = e.target.closest('[data-i]
 $('#q').addEventListener('input', () => show());
 
 /* ================= chooser ================= */
-// Book 2 opens as the full interactive book when the learner has added their own file (book2.html)
+// Books 1 and 2 open as the full interactive book when the learner has added their own file (book1.html, book2.html)
 document.querySelectorAll('.pick').forEach(b => b.addEventListener('click', async () => {
-  if(b.dataset.book === 'tw2' && await bookFile.run('readonly', s => s.count('book2')).catch(() => 0)) location.href = 'book2.html';
+  const own = {tw1:'book1', tw2:'book2'}[b.dataset.book];
+  if(own && await bookFile.run('readonly', s => s.count(own)).catch(() => 0)) location.href = own + '.html';
   else openBook(b.dataset.book);
 }));
 
@@ -3004,7 +3005,8 @@ async function openBook(id){
   $('#switch').textContent = SHORT[id] + ' · Change book';
   $('#t-ex').hidden = !UNITS.some(u => u.parts.some(p => p.w.some(w => w.sh)));
   m.short = SHORT[id];
-  $('#mine').hidden = id !== 'tw2';
+  $('#mine').hidden = id !== 'tw1' && id !== 'tw2';
+  if(!$('#mine').hidden){ const n = id.slice(2); $('#mineGo').href = 'book' + n + '.html'; document.querySelectorAll('[data-mine]').forEach(x => x.textContent = n); }
   render(m);
   const was = prefs.get(id + ':place');
   cur = Math.max(0, UNITS.findIndex(u => u.n === was.n));
