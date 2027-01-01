@@ -102,8 +102,8 @@ function chrome(){
   $('#tabs').innerHTML=U.map(x=>`<button data-n="${x.n}" aria-current="${x.n===S.n}" aria-label="Lesson ${x.n}">${x.n}</button>`).join('');
   $('#title').innerHTML=`<h1>Lesson ${S.n}</h1><h2>${rb(u.t)}</h2>${art((ART['L'+S.n]||{}).t||'','')}`;
   $('#te').textContent=u.te;
-  $('#help').innerHTML=HELP.map(([k,l])=>`<button data-h="${k}" aria-pressed="${!!S[k]}"><span class="sw"></span><span>${rb(l)}</span></button>`).join('')+'<a class="btn" href="./">Book 2 · Change book</a>';
-  const t=$('#tabs [aria-current=true]');t.parentElement.scrollLeft=t.offsetLeft-t.parentElement.clientWidth/2;
+  $('#help').innerHTML=HELP.map(([k,l])=>`<button data-h="${k}" aria-pressed="${!!S[k]}"><span class="sw"></span><span>${rb(l)}</span></button>`).join('')+'<a class="btn change" href="./">Book 2 · Change book</a>';
+  const t=$('#tabs [aria-current=true]');t.parentElement.scrollLeft=t.offsetLeft-t.parentElement.offsetLeft-t.parentElement.clientWidth/2;
   flags();
 }
 function flags(){for(const k of ['py','zy','en','vi'])document.body.classList.toggle('no-'+k,!S[k])}
@@ -132,8 +132,14 @@ function exercise(){
   $('#main').innerHTML=`<div class="nav"><div class="rom">${L.map((x,i)=>`<button data-x="${i}" aria-current="${i===si}" aria-label="Exercise ${x.n}">${x.n}</button>`).join('')}</div>${one?`<div class="qs"><span>Questions</span><div>${t.it.map((_,i)=>{const m=marked(bx[i].id);return `<button data-q="${i}" class="${m===1?'ok':m===0?'no':''}" aria-current="${i===q}">${i+1}</button>`}).join('')}</div></div>`:''}</div>
   <div class="spread${S.v==='w'||!pats?' wb':''}">${S.v==='g'&&pats?`<div class="left">${pats}${art(side,'stick')}</div>${list}`:`<div class="left">${list}${art(side,'stick')}</div>`}
   <div><section class="card" id="card">${art(deco,'deco')}<div id="body"></div></section><div class="pages" id="pages"></div></div></div><div id="desk"></div>`;
-  card(c,q);desk(c,one);
+  card(c,q);desk(c,one);roomy();
 }
+// a sticker never sits on top of something you can press
+function roomy(){
+  const d=$('.deco');if(!d)return;d.style.display='';const a=d.getBoundingClientRect();
+  if($$('.nav button,.help button,.help a').some(b=>{const r=b.getBoundingClientRect();return r.width&&a.left<r.right&&r.left<a.right&&a.top<r.bottom&&r.top<a.bottom}))d.style.display='none';
+}
+addEventListener('resize',roomy);
 const blank=(b,part,wide,cls)=>{
   const g=b.g,long=g.k==='S'||wide,a=(A()[b.id]||''),v=part==null?a:(a.split('…')[part]||'');
   const at=`data-id="${b.id}" ${part==null?'':`data-part="${part}"`} autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"`;
