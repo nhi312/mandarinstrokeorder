@@ -6,339 +6,316 @@
 <title>筆順練習本 · Stroke Order &amp; Vocabulary Workbook</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Iansui&family=LXGW+WenKai+TC&family=Mali:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300&family=Noto+Serif+SC:wght@400&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#EDF0E8; --card:#F8F9F4; --ink:#161E1A; --ink-soft:#525E57;
-  --rule:#C6D0C3; --rule-soft:#DDE3D9; --vermilion:#B03A2C; --jade:#286A64;
-  --shadow:0 1px 0 rgba(22,30,26,.06), 0 8px 24px -18px rgba(22,30,26,.5);
-  --hz:'Noto Serif TC',"Songti TC","PMingLiU",serif;
-  --tx:'Spectral',Georgia,"Times New Roman",serif; --tap:44px;
-}
-body.book-cn{--hz:'Noto Serif SC',"Songti SC","SimSun",serif}
+:root{--page:#FBFAF6;--cover:#8E6F69;--tab:#CFB8B0;--panel:#EFE2E1;--band:#DFCDCA;--line:#CDB5B1;--ink:#3A3233;--soft:#6F6163;
+--burgundy:#7A2440;--pink:#F5DCDC;--blue:#D8E5EC;--green:#DCE8D2;--yellow:#F9EBC3;--peach:#F3DECD;--note:#E7EBD9;--leaf:#3F6E45;--grey:#E6E1DE;
+--hz:'LXGW WenKai TC','Kaiti TC','BiauKai','Noto Serif TC',serif;--hzs:'Kaiti SC','STKaiti','KaiTi','Noto Serif SC',serif;
+--hand:'Iansui','LXGW WenKai TC','Kaiti TC',serif;--ui:'Quicksand','Avenir Next',system-ui,sans-serif;--nt:'Mali','Quicksand',system-ui,sans-serif;--tap:44px}
+body.book-cn{--hz:var(--hzs);--hand:var(--hzs)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--tx);font-size:17px;line-height:1.5;-webkit-tap-highlight-color:transparent}
-.label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
-:focus-visible{outline:2px solid var(--vermilion);outline-offset:2px}
+body{margin:0;background:var(--page);color:var(--ink);font:500 16px/1.5 var(--ui);-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
 [hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--burgundy);outline-offset:2px}
+.wrap{max-width:1400px;margin:0 auto;padding:0 48px}
 
 /* ---------- book chooser ---------- */
-.choose{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 18px;
-  background:repeating-linear-gradient(to bottom,transparent 0 43px,var(--rule-soft) 43px 44px),var(--paper)}
-.choose-in{max-width:980px;width:100%}
-.choose h1{font-family:var(--tx);font-weight:600;font-size:clamp(24px,4.6vw,38px);margin:8px 0 0;line-height:1.18}
-.choose h1 .cn{font-family:var(--hz);display:block;font-size:.6em;color:var(--ink-soft);margin-top:6px}
-.choose>.choose-in>p{color:var(--ink-soft);max-width:66ch;margin:14px 0 0}
-.choose-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:26px 0 0}
-.pick{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;cursor:pointer;
-  background:var(--card);border:1px solid var(--rule);border-radius:2px;padding:18px 16px 16px;font-family:var(--tx);
-  color:var(--ink);box-shadow:var(--shadow)}
-.pick:hover{border-color:var(--vermilion)}
-.pick-glyphs{display:flex;gap:6px;margin-bottom:8px}
-.pick-sq{width:78px;height:78px;position:relative;background:#fff;border:1px solid var(--rule);display:grid;place-items:center;
-  background-image:
-    linear-gradient(to right,transparent calc(50% - .5px),#E7CFC9 calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)),
-    linear-gradient(to bottom,transparent calc(50% - .5px),#E7CFC9 calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px));}
-.pick-sq b{font-family:'Noto Serif TC','Noto Serif SC',serif;font-size:48px;font-weight:700;line-height:1;color:var(--ink)}
-.pick-sq i{position:absolute;bottom:2px;right:4px;font-style:normal;font-size:9px;letter-spacing:.08em;color:var(--jade);text-transform:uppercase}
-.pick .t1{font-family:var(--hz);font-size:20px;font-weight:600}
-.pick .t2{font-size:15px}
-.pick .t3{font-size:13.5px;color:var(--ink-soft);margin-top:4px;line-height:1.5}
-.pick .t3 b{color:var(--ink);font-weight:600}
-.pick .go{margin-top:12px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--vermilion)}
-.choose .fine{font-size:14px;color:var(--ink-soft);margin-top:24px;border-top:1px solid var(--rule);padding-top:14px;max-width:72ch}
-.choose .fine b{color:var(--ink)}
+.choose{border-top:22px solid var(--cover);padding:40px 0 56px;min-height:100vh}
+.choose-top{display:flex;align-items:flex-end;gap:28px}
+.choose-top img{height:150px;margin-bottom:-6px}
+.choose h1{margin:0;font:italic 300 clamp(34px,5vw,52px)/1.1 'Newsreader',Georgia,serif}
+.choose h1 .cn{display:block;font:400 25px/1.3 var(--hz);color:var(--burgundy);margin-top:10px}
+.choose p{max-width:74ch;margin:16px 0 0;color:var(--soft);font:400 16px/1.6 var(--nt)}
+.choose p b{color:var(--ink);font-weight:500}
+.choose-grid{display:grid;gap:22px;grid-template-columns:repeat(4,minmax(0,1fr));margin:64px 0 0}
+.pick{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:22px 20px 20px 34px}
+.pick::before{content:"";position:absolute;left:0;top:0;bottom:0;width:16px;border-radius:12px 0 0 12px;background:var(--blue)}
+.pick[data-book=tw2]::before{background:var(--yellow)}.pick[data-book=tocfl1]::before{background:var(--green)}.pick[data-book=cn]::before{background:var(--pink)}
+.pick:hover{border-color:var(--burgundy)}
+.pick img{position:absolute;right:16px;bottom:calc(100% - 42px);height:92px}
+.pick-glyphs{display:flex;gap:16px;margin-bottom:12px}
+.pick-sq b{display:block;font-size:52px;font-weight:400;line-height:1.1;color:var(--burgundy)}
+.pick-sq i{display:block;text-align:center;font:400 14px var(--hz);color:var(--soft)}
+.pick .t1{font:400 22px/1.3 var(--hz)}
+.pick[data-book=cn] .t1,.pick-sq:last-child i{font-family:var(--hzs)}
+.pick .t2{font-weight:600;font-size:15px;line-height:1.35;margin-top:3px}
+.pick .t3{font:400 14.5px/1.5 var(--nt);color:var(--soft);margin:10px 0 16px}
+.pick .t3 b{color:var(--ink);font-weight:500}
+.pick .go{margin-top:auto;font-weight:700;color:var(--burgundy)}
+.choose .fine{margin-top:36px;background:var(--note);border-radius:10px;padding:18px 22px;max-width:none;font-size:15px}
 
-/* ---------- masthead ---------- */
-.mast{border-bottom:1px solid var(--rule);background:repeating-linear-gradient(to bottom,transparent 0 43px,var(--rule-soft) 43px 44px),var(--card)}
-.mast-in{padding:22px 18px;max-width:1180px;margin:0 auto}
-.mast h1{font-family:var(--hz);font-weight:700;margin:6px 0 2px;font-size:clamp(26px,5.5vw,44px);line-height:1.08;letter-spacing:.02em}
-.mast h1 .en{font-family:var(--tx);font-weight:600;font-size:.4em;display:block;letter-spacing:.01em;margin-top:8px;color:var(--ink-soft)}
-.mast p{margin:12px 0 0;max-width:64ch;color:var(--ink-soft)}
-.mast p b{color:var(--ink);font-weight:600}
-.mast .small{font-size:14px}
+/* ---------- cover: section tabs and lesson tabs ---------- */
+.cover{background:var(--cover);position:sticky;top:0;z-index:20;overflow-x:clip}
+.cover .wrap{display:flex;align-items:flex-end;gap:16px;padding-top:12px}
+.pills{display:flex;gap:8px;background:var(--page);border-radius:0 16px 0 0;padding:10px 18px 12px 48px;margin-left:-48px;position:relative}
+.pills::before{content:"";position:absolute;right:calc(100% - 2px);top:0;bottom:0;width:50vw;background:var(--page)}
+.pill{display:flex;align-items:flex-end;gap:7px;border-radius:14px;padding:6px 11px;min-height:42px;border:2px solid transparent;font-weight:600;font-size:14px;white-space:nowrap;background:var(--peach)}
+.pill .zh{font:400 17px/1.5 var(--hz)}
+.pill[data-v=words]{background:var(--blue)}.pill[data-v=g]{background:var(--green)}.pill[data-v=w]{background:var(--yellow)}.pill[data-v=para]{background:var(--pink)}
+.pill[aria-current=true]{border-color:var(--leaf)}
+.tabs{display:flex;align-items:flex-end;justify-content:flex-end;gap:3px;flex:1 1 0;min-width:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 1 45px;min-width:28px;height:36px;background:var(--tab);border-radius:16px 16px 0 0;font-weight:600;font-size:14px}
+.tabs button[aria-current=true]{background:var(--page);height:42px;font-weight:700}
 
-details.fold{margin:16px 0 0;border-top:1px solid var(--rule);padding-top:10px}
-details.fold summary{cursor:pointer;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--vermilion);min-height:var(--tap);display:flex;align-items:center;gap:8px}
-details.fold summary::marker{content:""}
-details.fold summary::-webkit-details-marker{display:none}
-details.fold summary::before{content:"▸";transition:transform .2s}
-details[open].fold summary::before{transform:rotate(90deg)}
-.rule-grid{display:grid;gap:10px 22px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));padding:6px 0 14px}
-.rule-item{display:flex;gap:12px;align-items:baseline}
-.rule-item .n{font-family:var(--hz);color:var(--vermilion);font-size:14px;min-width:1.4em}
-.rule-item .t i{display:block;font-style:normal;color:var(--ink-soft);font-size:14px}
+/* ---------- title row ---------- */
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;padding-top:30px;flex-wrap:wrap}
+.title{display:flex;align-items:flex-end;gap:18px}
+.title h1{margin:0;font:italic 300 48px/1.1 'Newsreader',Georgia,serif;white-space:nowrap}
+.title h2{margin:0;font:400 27px/1.3 var(--hz);color:var(--burgundy)}
+.title img{height:96px;margin:-30px 0 -6px}
+.te{color:var(--soft);font:400 15px var(--nt);margin:6px 0 0}
+.help{display:flex;gap:10px 20px;flex-wrap:wrap;align-items:center}
+.help button{display:flex;align-items:center;gap:8px;min-height:32px;font-size:14px;font-weight:600}
+.sw{width:34px;height:20px;border-radius:10px;background:#9a8d8d;position:relative;transition:background .15s;flex:0 0 auto}
+.sw::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;left:3px;top:3px;transition:transform .15s}
+[aria-pressed=true]>.sw{background:var(--burgundy)}
+[aria-pressed=true]>.sw::after{transform:translateX(14px)}
+.help .switch-book{border:2px solid var(--line);background:#fff;border-radius:18px;min-height:36px;padding:0 15px;color:var(--burgundy);font-weight:700}
+.bar{display:flex;gap:10px 18px;margin:22px 0 20px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 240px;max-width:420px;min-height:44px;border:2px solid var(--line);border-radius:22px;background:#fff;padding:0 18px}
+.search::placeholder{color:var(--soft)}
+.count{font-size:14px;color:var(--soft)}
+.novoice{background:var(--yellow);border-radius:8px;font:400 15px/1.5 var(--nt);padding:10px 16px;margin:0 0 18px}
 
-.chart-note{font-size:14px;color:var(--ink-soft);margin:2px 0 10px}
-.chart-row{margin:0 0 14px}
-.chart-row h4{margin:0 0 7px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);font-weight:400}
-.sounds{display:flex;flex-wrap:wrap;gap:6px}
-.snd{min-width:56px;min-height:56px;padding:5px 7px;border:1px solid var(--rule);background:#fff;border-radius:2px;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-family:var(--tx);color:var(--ink)}
-.snd:hover{border-color:var(--vermilion)}
-.snd .sym{font-family:var(--hz);font-size:19px;line-height:1.1}
-.snd .rom{font-size:11px;color:var(--jade);font-family:var(--hz)}
-.snd .egg{font-family:var(--hz);font-size:11px;color:var(--ink-soft)}
-.snd.playing{border-color:var(--vermilion);background:#FCF3F1}
-
-/* ---------- sticky controls ---------- */
-.sticky{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--rule)}
-.rail{display:flex;gap:6px;overflow-x:auto;padding:9px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.rail::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;min-width:var(--tap);min-height:36px;padding:0 12px;border:1px solid var(--rule);background:var(--card);color:var(--ink-soft);border-radius:2px;font-family:var(--tx);font-size:15px;display:flex;align-items:center;gap:7px;cursor:pointer}
-.chip:hover{border-color:var(--jade);color:var(--ink)}
-.chip .done{font-size:11px;color:var(--jade);font-variant-numeric:tabular-nums}
-.chip[aria-current="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
-.chip[aria-current="true"] .done{color:#B9CDBF}
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 18px 10px;max-width:1180px;margin:0 auto}
-.search{flex:1 1 170px;min-height:38px;padding:6px 12px;border:1px solid var(--rule);background:var(--card);font-family:var(--tx);font-size:16px;color:var(--ink);border-radius:2px}
-.search::placeholder{color:#8C978F}
-.toggle{min-height:38px;padding:0 12px;border:1px solid var(--rule);background:var(--card);border-radius:2px;font-family:var(--tx);font-size:14px;color:var(--ink-soft);cursor:pointer;display:flex;align-items:center;gap:7px}
-.toggle .box{width:13px;height:13px;border:1px solid var(--rule);display:inline-block;position:relative;background:#fff}
-.toggle[aria-pressed="true"]{color:var(--ink);border-color:var(--jade)}
-.toggle[aria-pressed="true"] .box{background:var(--jade);border-color:var(--jade)}
-.toggle[aria-pressed="true"] .box::after{content:"";position:absolute;inset:2px 2px;border-left:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
-.switch-book{min-height:38px;padding:0 12px;border:1px solid var(--vermilion);background:#fff;color:var(--vermilion);border-radius:2px;font-family:var(--tx);font-size:14px;cursor:pointer}
-.count{margin-left:auto;font-size:13px;color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
-.novoice{background:#FBF3E8;border-top:1px solid #E3CFA8;color:#7A5B14;font-size:13.5px;padding:8px 18px}
+/* ---------- Chinese with pinyin and 注音 above ---------- */
+.zh,.hz{font-family:var(--hz)}
+.c{display:inline-block;text-align:center;line-height:1.3;padding:0 1px;vertical-align:baseline;font:inherit;line-height:1.3}
+.c i{display:block;font:400 max(.5em,11px)/1.25 var(--hz);color:var(--soft);white-space:nowrap}
+.c i.zy{font-size:max(.42em,10px)}
+body.book-cn .c i.py{font-family:var(--ui);font-weight:500}
+.nb{white-space:nowrap}
+button.c:hover{color:var(--burgundy)}
+.spk{width:30px;height:30px;border-radius:50%;color:var(--burgundy);display:inline-grid;place-items:center;vertical-align:-5px;flex:0 0 auto}
+.spk:hover,.spk.playing{background:var(--pink)}
+.e,.v{font:400 15.5px/1.5 var(--nt);overflow-wrap:break-word}
+.v{color:var(--soft)}
+body.hide-zy :is(i.zy,.stage-zy,#sheetZy),body.hide-py :is(i.py,.pyt,#sheetPy),body.hide-en .e,body.hide-vi .v,body.hide-ex .s{display:none}
 
 /* ---------- lessons ---------- */
-.unit{padding:34px 0 6px;scroll-margin-top:var(--bar,112px)}
-.unit-head{border-top:2px solid var(--ink);padding-top:10px;margin-bottom:4px}
-.unit-num{font-family:var(--hz);font-size:13px;letter-spacing:.2em;color:var(--vermilion)}
-.unit-head h2{font-family:var(--hz);font-size:clamp(21px,3.8vw,29px);margin:4px 0 2px;font-weight:600}
-.unit-head .tp{color:var(--jade);font-size:15px;font-style:italic}
-.unit-head .gl{color:var(--ink-soft);font-size:15px;margin-top:2px}
-.part{margin:22px 0 0}
-.part-bar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.part-bar .label{white-space:nowrap;font-family:var(--hz);text-transform:none;letter-spacing:.06em;font-size:13px;color:var(--ink)}
-.part-bar .line{height:1px;background:var(--rule);flex:1}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.unit-head{font:400 23px/1.4 var(--hz);color:var(--burgundy);margin:30px 0 0;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.unit-head b{font:italic 300 24px 'Newsreader',Georgia,serif;color:var(--ink);margin-right:10px}
+.part-name{display:flex;gap:14px;align-items:baseline;font:400 21px/1.4 var(--hz);margin:24px 0 12px;color:var(--burgundy)}
+body.book-cn :is(.part-name,.unit-head){font-family:'Quicksand',var(--hzs);font-weight:600;font-size:18px}
+.part-name .count{font-family:var(--ui);font-weight:500}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.w{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px 14px;position:relative}
+.w.on{background:var(--green);border-color:var(--leaf)}
+.w>.z{font:400 32px/1.3 var(--hz);padding-right:38px}
+.w .spk{margin-left:4px}
+.pyt{font:400 16px/1.4 var(--hz);color:var(--soft)}
+.simp{font-size:14px;color:var(--soft);margin:2px 0}
+.simp b{font:400 18px/1.3 var(--hzs);color:var(--ink)}
+.seal{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;border:2px solid var(--line);color:#8f7b79;font:400 17px var(--hz)}
+.w.on .seal{border-color:var(--burgundy);color:var(--burgundy);background:#fff}
+.w .s{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+.w .s .z{font:400 20px/1.45 var(--hz)}
+.empty{padding:20px 0;color:var(--soft)}
 
-/* ---------- word card ---------- */
-.card{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:2px;padding:12px 12px 11px;box-shadow:var(--shadow)}
-.card.on{border-color:var(--jade);background:#F3F7F2}
-.chars{display:flex;flex-wrap:wrap;gap:6px;padding-right:38px}
-.glyph{display:flex;gap:2px;align-items:stretch}
-.lit{align-self:center;font-family:var(--hz);font-size:28px;line-height:1;color:var(--ink)}
-.sq{width:50px;height:50px;flex:0 0 auto;position:relative;background:#fff;border:1px solid var(--rule);cursor:pointer;padding:0;display:grid;place-items:center;
-  background-image:
-    linear-gradient(to right,transparent calc(50% - .5px),#E7CFC9 calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)),
-    linear-gradient(to bottom,transparent calc(50% - .5px),#E7CFC9 calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px));}
-.sq span{font-family:var(--hz);font-size:32px;line-height:1;color:var(--ink)}
-.sq:hover{border-color:var(--vermilion)}
-.zy{writing-mode:vertical-rl;text-orientation:upright;font-family:var(--hz);font-size:11px;line-height:1.05;color:var(--jade);font-style:normal;letter-spacing:.02em;padding-top:2px;white-space:nowrap}
-.spk{width:34px;height:34px;flex:0 0 auto;border-radius:50%;border:1px solid var(--rule);background:#fff;color:var(--jade);cursor:pointer;display:inline-grid;place-items:center;padding:0}
-.spk:hover{border-color:var(--vermilion);color:var(--vermilion)}
-.spk.playing{border-color:var(--vermilion);color:var(--vermilion);background:#FCF3F1}
-.spk.sm{width:28px;height:28px}
-.py{display:flex;align-items:center;gap:8px;margin-top:9px}
-.py .pyt{font-family:var(--hz);color:var(--jade);font-size:16px}
-.simp-note{font-size:12.5px;color:var(--ink-soft);margin-top:1px}
-.simp-note b{font-family:var(--hz);color:var(--ink);font-weight:400}
-.gl-en{margin-top:4px}
-.gl-vi{margin-top:2px;color:var(--ink-soft)}
-.gl-vi::before{content:"VI ";font-size:10px;letter-spacing:.14em;color:var(--jade);vertical-align:.15em}
-.ex{margin-top:9px;padding-top:8px;border-top:1px dotted var(--rule)}
-.ex .exh{font-family:var(--hz);font-size:19px;line-height:1.45;display:flex;align-items:flex-start;gap:8px}
-.ex .exh span{flex:1}
-.ex .exz{font-family:var(--hz);font-size:12.5px;color:var(--jade);line-height:1.5}
-.ex .exp{font-family:var(--hz);color:var(--jade);font-size:14px;font-style:italic}
-.ex .exe,.ex .exv{font-size:14px;color:var(--ink-soft);line-height:1.4}
-.seal{position:absolute;top:9px;right:9px;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--rule);background:transparent;color:#B8C2B6;cursor:pointer;font-family:var(--hz);font-size:15px;display:grid;place-items:center;padding:0}
-.card.on .seal{border-color:var(--vermilion);color:var(--vermilion);background:rgba(176,58,44,.07)}
-
-body.hide-zy .zy,body.hide-zy .exz{display:none}
-body.hide-py .py .pyt,body.hide-py .exp{visibility:hidden}
-body.hide-en .gl-en,body.hide-en .exe{visibility:hidden}
-body.hide-vi .gl-vi,body.hide-vi .exv{visibility:hidden}
-body.hide-ex .ex{display:none}
-
-/* ---------- practice sheet ---------- */
-.sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(22,30,26,.42);padding:16px}
-.panel{background:var(--card);border:1px solid var(--ink);border-radius:2px;width:min(540px,100%);max-height:min(92vh,820px);overflow:auto;padding:16px 18px 20px;box-shadow:0 30px 60px -30px rgba(22,30,26,.6)}
-.panel-top{display:flex;gap:12px;align-items:flex-start}
-.panel-top h3{font-family:var(--hz);font-size:26px;margin:0;font-weight:600;display:flex;align-items:center;gap:10px}
-.panel-top .sub{color:var(--jade);font-family:var(--hz);font-size:15px}
-.panel-top .sub2{color:var(--ink-soft);font-size:14px}
-.x{margin-left:auto;min-width:var(--tap);min-height:var(--tap);border:1px solid var(--rule);background:#fff;font-size:19px;cursor:pointer;border-radius:2px;color:var(--ink-soft)}
-.tabs{display:flex;gap:6px;margin:14px 0 10px;flex-wrap:wrap}
-.tab{min-width:var(--tap);min-height:var(--tap);border:1px solid var(--rule);background:#fff;cursor:pointer;font-family:var(--hz);font-size:22px;color:var(--ink);border-radius:2px}
-.tab[aria-selected="true"]{border-color:var(--vermilion);box-shadow:inset 0 0 0 1px var(--vermilion)}
-.stage-row{display:flex;gap:10px;justify-content:center;align-items:stretch}
-.stage{width:min(300px,72vw);aspect-ratio:1/1;position:relative;background:#fff;border:1px solid var(--rule);touch-action:none;
-  background-image:
-    linear-gradient(to right,transparent calc(50% - .5px),#E7CFC9 calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)),
-    linear-gradient(to bottom,transparent calc(50% - .5px),#E7CFC9 calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)),
-    linear-gradient(to bottom right,transparent calc(50% - .4px),#F0DDD9 calc(50% - .4px) calc(50% + .4px),transparent calc(50% + .4px)),
-    linear-gradient(to bottom left,transparent calc(50% - .4px),#F0DDD9 calc(50% - .4px) calc(50% + .4px),transparent calc(50% + .4px));}
-.stage>div{position:absolute;inset:0}
-.stage .ghost{display:grid;place-items:center;font-family:var(--hz);font-size:min(200px,48vw);color:#E4E9E1;pointer-events:none}
-.stage-zy{writing-mode:vertical-rl;text-orientation:upright;font-family:var(--hz);font-size:20px;line-height:1.1;color:var(--vermilion);align-self:center;white-space:nowrap}
-body.hide-zy .stage-zy{visibility:hidden}
-.meta{text-align:center;margin:10px 0 0;font-size:14px;color:var(--ink-soft)}
-.meta b{color:var(--vermilion);font-weight:600}
-.acts{display:flex;gap:8px;margin:14px 0 0;flex-wrap:wrap}
-.btn{flex:1 1 auto;min-height:var(--tap);padding:0 14px;border:1px solid var(--ink);background:var(--ink);color:var(--card);font-family:var(--tx);font-size:15px;cursor:pointer;border-radius:2px}
-.btn.ghost{background:#fff;color:var(--ink)}
-.btn.warn{background:var(--vermilion);border-color:var(--vermilion);color:#fff}
-.btn.jade{background:var(--jade);border-color:var(--jade);color:#fff}
-.panel .note{margin:14px 0 0;padding-top:12px;border-top:1px dotted var(--rule);font-size:15px}
-.panel .note .exh{font-family:var(--hz);font-size:20px;display:flex;gap:8px;align-items:flex-start}
-.panel .note .exh span{flex:1}
-.panel .note .exz{font-family:var(--hz);font-size:13px;color:var(--jade)}
-.panel .note .exp{font-family:var(--hz);color:var(--jade);font-style:italic;font-size:14px}
-.panel .note .exe{color:var(--ink-soft);font-size:14px}
-.offline{background:#FBF3E8;border:1px solid #E3CFA8;color:#7A5B14;padding:9px 11px;font-size:14px;margin:12px 0 0}
+/* ---------- cards, stickers, buttons ---------- */
+.card{background:#fff;border:2px solid var(--line);border-radius:14px;padding:26px 28px 28px;position:relative}
+.title img,.stick,.deco,.pick img,.choose-top img{filter:drop-shadow(0 2px 3px rgba(77,51,46,.22))}
+.deco{position:absolute;right:36px;bottom:100%;height:80px;margin-bottom:-10px;pointer-events:none}
+.stick{display:block;margin:22px auto 0;max-height:180px;max-width:180px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 22px;border-radius:23px;font-weight:700;border:2px solid var(--line);background:#fff}
+.btn.main{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
+.btn:hover{filter:brightness(.96)}
+.btn[aria-pressed=true]{background:var(--pink);border-color:var(--burgundy)}
+.btn.playing{background:var(--pink)}
+.small{font:400 14.5px/1.5 var(--nt);color:var(--soft)}
 
 /* ---------- paragraphs ---------- */
-.para-box{background:var(--card);border:1px solid var(--rule);border-radius:2px;box-shadow:var(--shadow);padding:16px 18px 18px}
-.para-acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.para-text{font-family:var(--hz);font-size:23px;line-height:1.95;margin:0;max-width:36em}
-.pc{cursor:pointer;border-radius:2px}
-.pc:hover{color:var(--vermilion)}
-.para-text .lw{border-bottom:2px solid #9DBDB4}
-.para-key{font-size:13.5px;color:var(--ink-soft);margin:8px 0 0}
-.sens{list-style:none;margin:16px 0 0;padding:0}
-.sen{display:flex;gap:12px;align-items:flex-start;border-top:1px dotted var(--rule);padding:12px 0}
-.sen-b{flex:1;min-width:0}
-.sen-h{font-family:var(--hz);font-size:19px;line-height:1.5}
-.sen-z{font-family:var(--hz);font-size:12.5px;color:var(--jade);line-height:1.6}
-.sen-p{font-family:var(--hz);font-size:15px;color:var(--jade);line-height:1.5}
-.sen-e{font-size:15.5px;margin-top:4px}
-.sen .gl-vi{font-size:15.5px}
-.show-me{display:none;min-height:38px;padding:0 12px;border:1px dashed var(--jade);background:#fff;color:var(--jade);font-family:var(--tx);font-size:14px;border-radius:2px;cursor:pointer;margin-top:8px}
-.para.recall .para-text,.para.recall .para-key,.para.recall .sen:not(.shown) :is(.sen-h,.sen-z,.sen-p){display:none}
-.para.recall .sen:not(.shown) .show-me{display:inline-block}
-.para.recall .sen:not(.shown) .spk{visibility:hidden}
-.tip{border-left:3px solid var(--vermilion);padding:2px 0 2px 12px;margin:8px 0 16px;font-size:15px}
-.tip b{font-family:var(--hz);font-size:18px}
-.tip .gl-vi{font-size:15px}
-.para label{display:block;font-size:14px;color:var(--ink-soft);margin-bottom:6px}
-.para textarea{display:block;width:100%;min-height:120px;resize:vertical;padding:10px 12px;border:1px solid var(--rule);background:#fff;border-radius:2px;font-family:var(--hz);font-size:19px;line-height:1.7;color:var(--ink)}
-body.hide-zy .sen-z,body.hide-py .sen-p,body.hide-en .sen-e,body.hide-vi .sen .gl-vi,body.hide-en .tip .gl-en,body.hide-vi .tip .gl-vi{display:none}
-body.only-para .part:not(.para),body.only-quiz .part:not(.quiz){display:none}
+.parts-top{height:80px}
+.full{font:400 25px/1.7 var(--hz);margin:16px 0 0}
+.lw{border-bottom:2px solid var(--line)}
+.sens{list-style:none;margin:18px 0 0;padding:0}
+.sen{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:12px 0;border-top:1px solid var(--grey)}
+.sen .z{font:400 24px/1.5 var(--hz)}
+.show-me{display:none;min-height:40px;padding:0 16px;border:2px dashed var(--line);border-radius:20px;font-weight:600;color:var(--burgundy);margin-top:6px}
+.recall :is(.full,.para-key),.recall .sen:not(.shown) .z{display:none}
+.recall .sen:not(.shown) .show-me{display:inline-block}
+.recall .sen:not(.shown) .spk{visibility:hidden}
+.tip{background:var(--note);border-radius:10px;padding:14px 18px;margin:12px 0 22px}
+.tip>b{font:400 23px/1.4 var(--hz);color:var(--burgundy)}
+.para label{display:block;margin-bottom:8px}
+.free{display:block;width:100%;min-height:190px;border:2px solid var(--line);border-radius:10px;padding:14px 16px;font:400 24px/1.7 var(--hand);color:var(--burgundy);background:repeating-linear-gradient(transparent 0 calc(1.7em - 1px),var(--grey) calc(1.7em - 1px) 1.7em) 0 14px #fff;background-attachment:local;resize:vertical}
 
-/* ---------- activities from the learner's own book PDF ---------- */
-.quiz .para-box+.para-box{margin-top:12px}
-.pdf-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
-.pdf-bar p{margin:0;flex:1 1 280px;font-size:15.5px;color:var(--ink-soft)}
-.pdf-bar p b{color:var(--ink);font-weight:600}
-.pdf-bar .err{flex:1 1 100%;color:var(--vermilion)}
-.toggle.file{position:relative;cursor:pointer}
-.toggle.file input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:0}
-.toggle.file:focus-within{outline:2px solid var(--vermilion);outline-offset:2px}
-.ws{border-top:1px solid var(--rule)}
-.ws:first-of-type{margin-top:14px}
-.ws summary{display:flex;align-items:center;gap:12px;min-height:52px;cursor:pointer;font-size:17px;font-weight:600;list-style:none}
-.ws summary::-webkit-details-marker{display:none}
-.ws summary .n{color:var(--vermilion);min-width:2.2em}
-.ws summary .st{margin-left:auto;font-weight:400;font-size:14px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
-.ws-in{display:grid;gap:18px;padding:4px 0 22px}
-.ws-pg{min-width:0}
-.ws-pg canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--rule)}
+/* ---------- exercises from the learner's own PDF ---------- */
+.rom{display:none;flex-wrap:wrap;gap:2px;margin:0 0 14px}
+.rom button{min-width:40px;height:40px;padding:0 8px;border-radius:20px;font-size:14px;font-weight:600}
+.rom button[aria-current=true]{background:var(--band)}
+.spread{display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;align-items:start}
+.spread.solo{grid-template-columns:minmax(0,1fr)}
+.panel{background:var(--panel);border-radius:10px;padding:20px}
+.lab{font-size:12.5px;font-weight:700;color:var(--soft);display:flex;justify-content:space-between}
+.ex{display:grid;grid-template-columns:30px 1fr auto;gap:4px;width:100%;align-items:end;text-align:left;border-bottom:1px solid var(--line);padding:9px 8px;min-height:44px;font-size:13px;color:var(--soft)}
+.ex .t{font:600 15px/1.35 var(--ui);color:var(--burgundy)}
+.ex .t .c{font:400 19px/1.3 var(--hz)}
+.ex:last-child{border:0}
+.ex[aria-current=true]{background:var(--band)}
+.pdf-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--note);border-radius:10px;padding:12px 16px;margin:0 0 20px}
+.pdf-bar p{margin:0;flex:1 1 280px;font:400 15px/1.5 var(--nt)}
+.pdf-bar p b{font-weight:500;color:var(--burgundy)}
+.pdf-bar .btn{min-height:42px;padding:0 18px}
+.pdf-bar .err{flex:1 1 100%;color:var(--burgundy);font-weight:700}
+.file{position:relative;cursor:pointer;overflow:hidden}
+.file input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:0}
+.file:focus-within{outline:2px solid var(--burgundy);outline-offset:2px}
+.ws{display:none}.ws.cur{display:block}
+.ws h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 16px;font:700 18px/1.4 var(--ui);color:var(--burgundy)}
+.ws h3 .n{font-weight:600;color:var(--soft)}
+.ws h3 .c{font:400 23px/1.3 var(--hz)}
+.ws h3 .st{margin-left:auto;font-weight:600;font-size:15px;color:var(--ink)}
+.ws-in{display:grid;gap:24px}
+.ws-pg,.ws-a{min-width:0}
+.ws-pg canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px}
 .ws-pg canvas+canvas{margin-top:8px}
-.ws-pg .wait{margin:0;padding:18px;border:1px dashed var(--rule);color:var(--ink-soft);font-size:15px}
-.ws-a h4{margin:0 0 6px;font-size:15px;font-weight:600}
-.ws-g+.ws-g{margin-top:18px}
-.ws-i{display:grid;grid-template-columns:minmax(2.2em,auto) 1fr;gap:4px 12px;align-items:center;border-top:1px dotted var(--rule);padding:8px 0}
-.ws-i>.lb{color:var(--ink-soft);font-size:15px;max-width:7.5em}
-.ws-i select,.ws-i input,.ws-a textarea{width:100%;min-height:var(--tap);padding:6px 12px;border:1px solid var(--rule);background:#fff;border-radius:2px;font-family:var(--hz);font-size:19px;color:var(--ink)}
-.ws-i select{max-width:220px}
-.ws-a textarea{min-height:110px;resize:vertical;line-height:1.7}
-.ox{display:flex;gap:8px}
-.ox button{width:56px;min-height:var(--tap);border:1px solid var(--rule);background:#fff;border-radius:2px;font-family:var(--hz);font-size:22px;color:var(--ink);cursor:pointer}
-.ox button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
-.ws-i.ok :is(select,input),.ws-i.ok .ox [aria-pressed="true"]{border-color:var(--jade);background:#E6F0EA;color:var(--ink)}
-.ws-i.no :is(select,input),.ws-i.no .ox [aria-pressed="true"]{border-color:var(--vermilion);background:#FCF3F1;color:var(--ink)}
-.ws-r{grid-column:2;font-size:15px;line-height:1.5}
+.ws-pg .wait{margin:0;padding:20px;border:2px dashed var(--line);border-radius:10px;color:var(--soft);font:400 15px/1.5 var(--nt)}
+.ws-a h4{margin:0 0 6px;font-size:15px;font-weight:700}
+.ws-g+.ws-g{margin-top:20px}
+.tl{width:100%;margin:0 0 -2px;font-size:14px;color:var(--soft)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tile{min-width:44px;min-height:44px;padding:4px 9px;border-radius:8px;background:var(--yellow);font:400 21px/1.2 var(--hz);border:2px solid transparent}
+.tile.used{opacity:.45}
+.tile:hover{border-color:var(--line)}
+.ws-i{display:grid;grid-template-columns:minmax(1.8em,auto) minmax(0,1fr);gap:4px 12px;align-items:center;border-top:1px solid var(--grey);padding:9px 0}
+.ws-i>.lb{color:var(--burgundy);font-weight:700;font-size:15px;max-width:7.5em}
+.ws-i :is(select,input){width:100%;min-height:46px;padding:2px 12px;border:2px solid var(--line);background:#fff;border-radius:8px;font:400 22px/1.35 var(--hand);color:var(--burgundy)}
+.ws-i :is(select,input):focus{outline:none;border-color:var(--burgundy);box-shadow:0 0 0 3px var(--pink)}
+.ws-i input::placeholder{color:#a08f8d;font-size:17px}
+.ws-i select{max-width:160px;font-family:var(--ui);font-weight:600;font-size:17px}
+.ox{display:flex;gap:10px}
+.ox button{width:62px;height:46px;border:2px solid var(--line);border-radius:10px;font-size:21px;background:#fff}
+.ox button[aria-pressed=true]{border-color:var(--burgundy);background:var(--pink)}
+.ws-i.ok :is(select,input),.ws-i.ok .ox [aria-pressed=true]{border-color:var(--leaf);background:var(--green)}
+.ws-i.no :is(select,input),.ws-i.no .ox [aria-pressed=true]{border-color:var(--burgundy);background:var(--pink)}
+.ws-r{grid-column:2;font:400 15px/1.5 var(--nt)}
 .ws-r:empty{display:none}
-.ws-r b{font-weight:600}
-.ok .ws-r b{color:var(--jade)}
-.no .ws-r b{color:var(--vermilion)}
-.ws-r .hz{font-family:var(--hz);font-size:17px}
-.ws-r .gl-vi{font-size:15px}
-.ws-f{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.ws-n{font-size:14.5px;color:var(--ink-soft);margin:6px 0 0}
-body.hide-vi .ws-r .gl-vi,body.hide-en .ws-r .gl-en{display:none}
-@media (min-width:900px){.ws-in{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px}
-  /* the answer boxes stay beside the page while it scrolls */
-  .ws-a{position:sticky;top:calc(var(--bar,0px) + 12px);align-self:start;max-height:calc(100vh - var(--bar,0px) - 24px);overflow-y:auto;padding-right:6px}}
+.ws-r b{font-weight:500;color:var(--burgundy)}
+.ok .ws-r b{color:var(--leaf)}
+.ws-r .hz{font-size:19px}
+.ws-f{margin-top:16px}
+.ws-n{margin:8px 0 0}
 
-footer{margin:46px 0 0;border-top:1px solid var(--rule);background:var(--card)}
-footer .wrap{padding:20px 18px 40px;color:var(--ink-soft);font-size:14px}
-.empty{padding:40px 0;color:var(--ink-soft)}
+/* ---------- strokes and sounds ---------- */
+.guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;margin-top:80px}
+.guide h3{margin:0 0 10px;font:italic 300 30px/1.2 'Newsreader',Georgia,serif}
+.guide h4{margin:18px 0 8px;font-size:15px;font-weight:700;color:var(--burgundy)}
+.guide p{font:400 15.5px/1.6 var(--nt);margin:0 0 10px}
+.guide p b{font-weight:500;color:var(--burgundy)}
+.guide ol{list-style:none;margin:0;padding:0}
+.rule{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--grey);font-weight:600}
+.rule>b{font:400 21px var(--hz);color:var(--burgundy)}
+.rule span.z{display:block;font:400 20px/1.35 var(--hz);color:var(--soft)}
+.sounds{display:flex;flex-wrap:wrap;gap:6px}
+.snd{background:#fff;border:1.5px solid var(--line);border-radius:8px;min-width:54px;min-height:56px;padding:4px 8px;font-family:var(--hz);font-size:19px;line-height:1.25}
+.snd:hover,.snd.playing{border-color:var(--burgundy);background:var(--pink)}
+.snd small{display:block;font-size:13px;color:var(--soft)}
 
-@media (max-width:560px){
-  .sheet{padding:0;align-items:flex-end}
-  .panel{max-height:94vh;border-radius:2px 2px 0 0;width:100%}
-  .grid{grid-template-columns:1fr}
-  .tools{gap:6px;padding:0 12px 8px}
-  .toggle,.switch-book{padding:0 9px;font-size:13px;gap:5px}
-  .search{flex-basis:130px}
-  .para-box{padding:14px 14px 16px}
-  .para-text{font-size:21px}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ---------- practice sheet ---------- */
+.sheet{position:fixed;inset:0;background:rgba(58,50,51,.5);z-index:50;display:grid;place-items:center;padding:16px}
+.box{background:var(--page);border-radius:16px;padding:20px 24px 24px;width:min(500px,100%);max-height:94vh;overflow:auto}
+.panel-top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.panel-top h3{font:400 34px/1.3 var(--hz);margin:0;color:var(--burgundy)}
+.sub{font:400 16px/1.4 var(--hz);color:var(--soft)}
+.x{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:17px;flex:0 0 auto}
+.ctabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tab{width:46px;height:46px;border:2px solid var(--line);border-radius:8px;font:400 25px var(--hz);background:#fff}
+.tab[aria-selected=true]{border-color:var(--burgundy);background:var(--pink)}
+.stage-row{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.stage{width:min(290px,70vw);aspect-ratio:1;background:#fff;border:2px solid var(--line);border-radius:6px;position:relative;touch-action:none;
+background-image:linear-gradient(90deg,transparent calc(50% - .5px),var(--band) 0 calc(50% + .5px),transparent 0),linear-gradient(transparent calc(50% - .5px),var(--band) 0 calc(50% + .5px),transparent 0)}
+.stage>div{position:absolute;inset:0}
+.ghost{display:grid;place-items:center;font:400 min(200px,48vw)/1 var(--hz);color:var(--grey);pointer-events:none}
+.stage-zy{writing-mode:vertical-rl;text-orientation:upright;font:400 20px/1.1 var(--hz);color:var(--burgundy);align-self:center;white-space:nowrap}
+.meta{text-align:center;margin:10px 0 12px;min-height:1.5em}
+.meta b{color:var(--burgundy)}
+.box .btns{justify-content:center;gap:8px}
+.box .btn{padding:0 16px}
+.offline{background:var(--yellow);border-radius:8px;padding:10px 14px;font:400 15px/1.5 var(--nt);margin:14px 0 0}
+.note{margin:16px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
+.note:empty{display:none}
+.note .z{font:400 21px/1.45 var(--hz)}
+footer{margin:48px 0 0;padding:18px 0 40px;color:var(--soft);font-size:13.5px;max-width:110ch}
+
+@media(min-width:1000px){.ws.cur .ws-in{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+ /* the answer boxes stay beside the page while it scrolls */
+ .ws-a{position:sticky;top:calc(var(--bar,0px) + 12px);align-self:start;max-height:calc(100vh - var(--bar,0px) - 24px);overflow-y:auto;padding:2px 6px 4px 3px}}
+@media(max-width:1439px){.wrap{padding:0 24px}.pills{margin-left:-24px;padding-left:24px}
+ .cover .wrap{flex-direction:column-reverse;align-items:stretch;gap:0;padding-top:8px}
+ .pills{margin-right:-24px;border-radius:0;overflow-x:auto;scrollbar-width:none}.pills::-webkit-scrollbar{display:none}
+ .cover{background:linear-gradient(var(--cover) 50px,var(--page) 50px)}.pills::before{display:none}
+ .tabs{flex:none;justify-content:flex-start}.tabs button{flex:0 0 auto;width:44px}
+ .spread{grid-template-columns:minmax(0,1fr)}.spread .left{display:none}.rom{display:flex}
+ .choose-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 22px}}
+@media(max-width:760px){.wrap{padding:0 16px}.pills{margin:0 -16px;padding:10px 16px;gap:8px}.pill{padding:5px 11px;font-size:0;gap:0}
+ .tabs button{min-width:44px}.parts-top{height:70px}.guide{margin-top:70px}
+ .top{padding-top:18px}.title{gap:10px}.title h1{font-size:32px}.title h2{font-size:21px}.title img{height:62px;margin:-10px 0 0}
+ .deco{height:70px;right:16px}.card{padding:18px 14px 20px}
+ .guide{grid-template-columns:minmax(0,1fr)}
+ .choose{padding-top:26px}.choose-top img{display:none}.choose-grid{grid-template-columns:minmax(0,1fr);gap:54px}
+ .sen .z{font-size:22px}.full{font-size:23px}
+ .sheet{padding:0;align-items:end}.box{border-radius:16px 16px 0 0;padding:16px 16px 22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media screen{.off{display:none!important}}
 @media print{
-  .quiz,.para-acts,.para textarea,.para label,.show-me,.sticky,.sheet,.seal,.spk,.mast p,details.fold,.choose{display:none!important}
-  body{background:#fff;font-size:11pt}
-  .card{break-inside:avoid;box-shadow:none}
-  .grid{grid-template-columns:1fr 1fr}
-  .unit{padding-top:18px}
-}
+ .quiz,.para,.guide,.cover,.help,.bar,.novoice,.sheet,.seal,.spk,.title,.te,.choose{display:none!important}
+ body{background:#fff;font-size:11pt}.w{break-inside:avoid}.grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 
 <!-- ============ 1. which book? ============ -->
 <section class="choose" id="choose">
-  <div class="choose-in">
-    <span class="label">Start here · 開始 · 开始</span>
+  <div class="wrap">
+    <div class="choose-top"><div>
     <h1>Which textbook are you following?<span class="cn">你用的是哪一本課本？</span></h1>
-    <p>These share the same English name but are different books with different characters and content. Pick the one on your desk — the big glyphs below are how each book actually prints its characters: <b>bold traditional</b> next to <b>bold simplified</b>. You can switch at any time from the toolbar.</p>
+    <p>These share the same English name but are different books with different characters and content. Pick the one on your desk. The big characters below are how each book prints them, traditional next to simplified. You can change book at any time.</p>
+    </div><img src="art/books.webp" alt=""></div>
 
     <div class="choose-grid">
-      <button class="pick" data-book="tw1">
+      <button class="pick" data-book="tw1"><img src="art/suitcase.webp" alt="">
         <span class="pick-glyphs">
-          <span class="pick-sq"><b style="font-family:'Noto Serif TC',serif">學</b><i>繁體</i></span>
-          <span class="pick-sq"><b style="font-family:'Noto Serif SC',serif">学</b><i>简体</i></span>
+          <span class="pick-sq"><b style="font-family:var(--hz)">學</b><i>繁體</i></span>
+          <span class="pick-sq"><b style="font-family:var(--hzs)">学</b><i>简体</i></span>
         </span>
         <span class="t1">當代中文課程 第一冊</span>
         <span class="t2">A Course in Contemporary Chinese, Book 1</span>
         <span class="t3">臺灣師大國語教學中心 (NTNU) · Taiwan · <b>Traditional + Simplified</b> shown together · 注音 + pinyin · real 生詞 index, 15 課 · one 說說看 paragraph per lesson</span>
-        <span class="go">Open Book 1 →</span>
+        <span class="go">Open Book 1</span>
       </button>
-      <button class="pick" data-book="tw2">
+      <button class="pick" data-book="tw2"><img src="art/teacher.webp" alt="">
         <span class="pick-glyphs">
-          <span class="pick-sq"><b style="font-family:'Noto Serif TC',serif">課</b><i>繁體</i></span>
-          <span class="pick-sq"><b style="font-family:'Noto Serif SC',serif">课</b><i>简体</i></span>
+          <span class="pick-sq"><b style="font-family:var(--hz)">課</b><i>繁體</i></span>
+          <span class="pick-sq"><b style="font-family:var(--hzs)">课</b><i>简体</i></span>
         </span>
         <span class="t1">當代中文課程 第二冊</span>
         <span class="t2">A Course in Contemporary Chinese, Book 2</span>
         <span class="t3">臺灣師大國語教學中心 (NTNU) · Taiwan · <b>Traditional + Simplified</b> shown together · 注音 + pinyin · all 659 生詞, 15 課 · one 說說看 paragraph per lesson · the course book's grammar exercises and the workbook's exercises, checked, using your own PDFs</span>
-        <span class="go">Open Book 2 →</span>
+        <span class="go">Open Book 2</span>
       </button>
-      <button class="pick" data-book="tocfl1">
+      <button class="pick" data-book="tocfl1"><img src="art/search.webp" alt="">
         <span class="pick-glyphs">
-          <span class="pick-sq"><b style="font-family:'Noto Serif TC',serif">測</b><i>繁體</i></span>
-          <span class="pick-sq"><b style="font-family:'Noto Serif SC',serif">测</b><i>简体</i></span>
+          <span class="pick-sq"><b style="font-family:var(--hz)">測</b><i>繁體</i></span>
+          <span class="pick-sq"><b style="font-family:var(--hzs)">测</b><i>简体</i></span>
         </span>
         <span class="t1">TOCFL 華語文能力測驗</span>
         <span class="t2">Novice &amp; Level 1 vocabulary</span>
         <span class="t3">Taiwan · <b>Traditional + Simplified</b> shown together · 注音 + pinyin · 328 生詞, 11 units · the handout's own questions, using your PDF</span>
-        <span class="go">Open TOCFL Level 1 →</span>
+        <span class="go">Open TOCFL Level 1</span>
       </button>
-      <button class="pick" data-book="cn">
+      <button class="pick" data-book="cn"><img src="art/friends.webp" alt="">
         <span class="pick-glyphs">
-          <span class="pick-sq"><b style="font-family:'Noto Serif SC',serif">课</b><i>简体</i></span>
+          <span class="pick-sq"><b style="font-family:var(--hzs)">课</b><i>简体</i></span>
         </span>
         <span class="t1">当代中文 第一册</span>
-        <span class="t2">Contemporary Chinese, Book 1 — Wu Zhongwei</span>
+        <span class="t2">Contemporary Chinese, Book 1, by Wu Zhongwei</span>
         <span class="t3">Sinolingua · mainland · <b>Simplified only</b> · pinyin · reconstructed word list, 15 units</span>
-        <span class="go">Open this book →</span>
+        <span class="go">Open this book</span>
       </button>
     </div>
 
@@ -348,63 +325,57 @@ footer .wrap{padding:20px 18px 40px;color:var(--ink-soft);font-size:14px}
 
 <!-- ============ 2. the workbook ============ -->
 <div id="app" hidden>
-<header class="mast">
-  <div class="mast-in" id="mastIn"></div>
-</header>
-
-<nav class="sticky" aria-label="Lessons and display options">
-  <div class="rail" id="rail"></div>
-  <div class="tools">
-    <input id="q" class="search" type="search" placeholder="Search characters, sound, English…" aria-label="Search vocabulary">
-    <button class="toggle" id="t-zy" aria-pressed="true"><span class="box"></span>注音</button>
-    <button class="toggle" id="t-py" aria-pressed="true"><span class="box"></span>Pinyin</button>
-    <button class="toggle" id="t-en" aria-pressed="true"><span class="box"></span>English</button>
-    <button class="toggle" id="t-vi" aria-pressed="true"><span class="box"></span>Tiếng Việt</button>
-    <button class="toggle" id="t-ex" aria-pressed="true"><span class="box"></span>Examples</button>
-    <button class="toggle" id="t-para" aria-pressed="false"><span class="box"></span>Paragraphs only</button>
-    <button class="toggle" id="t-quiz" aria-pressed="false"><span class="box"></span>Activities only</button>
-    <button class="toggle" id="t-slow" aria-pressed="false"><span class="box"></span>Slow audio</button>
-    <button class="switch-book" id="switch">Change book</button>
+<div class="cover"><div class="wrap"><nav class="pills" id="pills" aria-label="Sections"></nav><nav class="tabs" id="rail" aria-label="Lessons"></nav></div></div>
+<div class="wrap">
+  <header class="top"><div><div class="title" id="title"></div><p class="te" id="te"></p></div>
+    <div class="help" id="help">
+      <button id="t-zy" aria-pressed="false"><span class="sw"></span><span id="zyName">注音</span></button>
+      <button id="t-py" aria-pressed="true"><span class="sw"></span>Pinyin</button>
+      <button id="t-en" aria-pressed="true"><span class="sw"></span>English</button>
+      <button id="t-vi" aria-pressed="true"><span class="sw"></span>Tiếng Việt</button>
+      <button id="t-ex" aria-pressed="true"><span class="sw"></span>Examples</button>
+      <button id="t-slow" aria-pressed="false"><span class="sw"></span>Slow audio</button>
+      <button class="switch-book" id="switch">Change book</button>
+    </div></header>
+  <div class="bar" id="bar">
+    <input id="q" class="search" type="search" placeholder="Search every lesson: characters, pinyin, meaning" aria-label="Search vocabulary">
     <span class="count" id="total"></span>
   </div>
   <div class="novoice" id="novoice" hidden></div>
-</nav>
-
-<main class="wrap" id="main"></main>
-<p class="wrap empty" id="empty" hidden>Nothing matches that search. Clear the box to see every lesson again.</p>
-
-<footer><div class="wrap" id="foot"></div></footer>
+  <main id="main"></main>
+  <p class="empty" id="empty" hidden>Nothing matches that search. Clear the box to go back to the lesson.</p>
+  <footer id="foot"></footer>
+</div>
 </div>
 
 <!-- ============ 3. practice square ============ -->
 <div class="sheet" id="sheet" hidden>
-  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="panel-top">
       <div>
         <h3 id="sheetTitle">字</h3>
         <div class="sub" id="sheetZy"></div>
-        <div class="sub" id="sheetPy" style="font-style:italic"></div>
-        <div class="sub2" id="sheetGl"></div>
+        <div class="sub" id="sheetPy"></div>
+        <div id="sheetGl"></div>
       </div>
       <button class="x" id="close" aria-label="Close practice square">✕</button>
     </div>
-    <div class="tabs" id="tabs" role="tablist" aria-label="Characters in this word"></div>
+    <div class="ctabs" id="tabs" role="tablist" aria-label="Characters in this word"></div>
     <div class="stage-row">
       <div class="stage" id="stage"><div class="ghost" id="ghost"></div><div id="writer"></div></div>
       <div class="stage-zy" id="stageZy"></div>
     </div>
-    <p class="meta" id="meta"></p>
-    <div class="acts">
-      <button class="btn jade" id="hear">Hear it</button>
+    <p class="meta small" id="meta"></p>
+    <div class="btns">
+      <button class="btn" id="hear">Hear it</button>
       <button class="btn" id="play">Watch strokes</button>
-      <button class="btn warn" id="quiz">Trace it</button>
-      <button class="btn ghost" id="clear">Clear</button>
+      <button class="btn main" id="quiz">Trace it</button>
+      <button class="btn" id="clear">Clear</button>
     </div>
     <div class="offline" id="offline" hidden>Stroke data for this character could not be loaded. Connect to the internet once and it will appear; meanwhile use the eight rules and the faint model character.</div>
     <div class="note" id="note"></div>
   </div>
 </div>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hanzi-writer/3.5.0/hanzi-writer.min.js" onerror="window.__hwFail=1"></script>
 <script>
 const BOOKS=[
@@ -2749,7 +2720,7 @@ const META = {
     lang:'zh-TW', cls:'', zy:true, dual:true,
     eyebrow:'國立臺灣師範大學《當代中文課程》第一冊 · A Course in Contemporary Chinese, Book 1 · 第 1–15 課',
     title:'注音・筆順練習本', sub:'Stroke order, zhuyin &amp; real vocabulary — Book 1',
-    note:'Traditional characters lead, with the simplified form noted underneath and 注音 set vertically beside each character. Vocabulary, readings and lesson placement come from the textbook\'s own 生詞索引, checked against a Chinese-English dictionary — not reconstructed from memory. Coverage is partial (see the note on the book-picker page); anything that looked unreliable was left out rather than guessed.',
+    note:'Traditional characters lead, with the simplified form noted underneath and 注音 shown above each character when you switch it on. Vocabulary, readings and lesson placement come from the textbook\'s own 生詞索引, checked against a Chinese-English dictionary — not reconstructed from memory. Coverage is partial (see the note on the page where you choose a book); anything that looked unreliable was left out rather than guessed.',
     unitCn:'課', unitEn:'LESSON', countWord:'個生詞',
     foot:'A self-study companion to 《當代中文課程》第一冊, built from the textbook\'s real vocabulary index.',
   },
@@ -2757,7 +2728,7 @@ const META = {
     lang:'zh-TW', cls:'', zy:true, dual:true,
     eyebrow:'國立臺灣師範大學《當代中文課程》第二冊 · A Course in Contemporary Chinese, Book 2 · 第 1–15 課',
     title:'注音・筆順練習本', sub:'Stroke order, zhuyin &amp; real vocabulary — Book 2',
-    note:'Traditional characters lead, with the simplified form noted underneath and 注音 set vertically beside each character. All 659 numbered words from the textbook are here, in the book\'s own order, with its pinyin, 注音 and English meanings. Vietnamese meanings are added for this workbook.',
+    note:'Traditional characters lead, with the simplified form noted underneath and 注音 shown above each character when you switch it on. All 659 numbered words from the textbook are here, in the book\'s own order, with its pinyin, 注音 and English meanings. Vietnamese meanings are added for this workbook.',
     unitCn:'課', unitEn:'LESSON', countWord:'個生詞',
     foot:'A self-study companion to 《當代中文課程》第二冊, built from the textbook\'s real vocabulary index.',
   },
@@ -2794,8 +2765,8 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;
 const cjk = h => [...h].filter(c => /[\u3400-\u9fff]/.test(c));
 const store = {
   mem:{},
-  async get(k){ try{ if(window.storage){ const r = await window.storage.get(k); return r ? r.value : null; } }catch(e){} return this.mem[k] || null; },
-  async set(k,v){ this.mem[k]=v; try{ if(window.storage) await window.storage.set(k,v); }catch(e){} }
+  async get(k){ try{ if(window.storage){ const r = await window.storage.get(k); return r ? r.value : null; } }catch(e){} try{ return this.mem[k] || localStorage.getItem(k); }catch(e){ return this.mem[k] || null; } },
+  async set(k,v){ this.mem[k]=v; try{ if(window.storage) await window.storage.set(k,v); else localStorage.setItem(k,v); }catch(e){} }
 };
 
 let BOOK = null, UNITS = [], learned = new Set(), total = 0;
@@ -2848,72 +2819,218 @@ function checkVoice(){
 }
 if(synth) synth.addEventListener?.('voiceschanged', checkVoice);
 // lesson jumps stop just below the sticky toolbar, whatever its height
-if(window.ResizeObserver) new ResizeObserver(() => document.documentElement.style.setProperty('--bar', $('.sticky').offsetHeight + 'px')).observe($('.sticky'));
+if(window.ResizeObserver) new ResizeObserver(() => document.documentElement.style.setProperty('--bar', $('.cover').offsetHeight + 'px')).observe($('.cover'));
 document.addEventListener('click', e => {
   const s = e.target.closest('[data-say]');
   if(s){ e.preventDefault(); speak(s.dataset.say, s); }
 });
 
+/* ================= pinyin and 注音 above characters =================
+   Words and paragraphs carry their own readings. PY covers the other Chinese on the page
+   (exercise titles, word tiles, answers): a reading per character, and whole words that differ. */
+const PY = {"c":{"一":"yī","丁":"dīng","七":"qī","三":"sān","上":"shàng","下":"xià","不":"bù","且":"qiě","世":"shì","丟":"diū","两":"liǎng","中":"zhōng","主":"zhǔ","九":"jiǔ","也":"yě","乾":"gān","了":"le","事":"shì","二":"èr","五":"wǔ","些":"xiē","交":"jiāo","京":"jīng","亮":"liàng","人":"rén","什":"shén","今":"jīn","介":"jiè","他":"tā","付":"fù","代":"dài","以":"yǐ","件":"jiàn","任":"rèn","休":"xiū","但":"dàn","位":"wèi","住":"zhù","作":"zuò","你":"nǐ","使":"shǐ","來":"lái","便":"biàn","保":"bǎo","個":"ge","們":"men","候":"hòu","借":"jiè","值":"zhí","假":"jià","做":"zuò","停":"tíng","健":"jiàn","偷":"tōu","傘":"sǎn","備":"bèi","傳":"chuán","像":"xiàng","充":"chōng","先":"xiān","光":"guāng","兒":"ér","內":"nèi","全":"quán","兩":"liǎng","八":"bā","公":"gōng","六":"liù","共":"gòng","其":"qí","具":"jù","内":"nèi","再":"zài","冒":"mào","写":"xiě","冬":"dōng","冰":"bīng","冷":"lěng","出":"chū","分":"fēn","別":"bié","利":"lì","到":"dào","刻":"kè","前":"qián","剛":"gāng","力":"lì","功":"gōng","加":"jiā","助":"zhù","動":"dòng","勞":"láo","勢":"shì","包":"bāo","化":"huà","北":"běi","區":"qū","十":"shí","千":"qiān","升":"shēng","午":"wǔ","半":"bàn","南":"nán","去":"qù","參":"cān","又":"yòu","友":"yǒu","口":"kǒu","句":"jù","另":"lìng","只":"zhǐ","叫":"jiào","可":"kě","台":"tái","右":"yòu","司":"sī","吃":"chī","合":"hé","吉":"jí","同":"tóng","名":"míng","后":"hòu","君":"jūn","吧":"ba","吵":"chǎo","告":"gào","呢":"ne","味":"wèi","呼":"hū","和":"hàn","咖":"kā","品":"pǐn","哥":"gē","哪":"nǎ","商":"shāng","啊":"a","問":"wèn","啡":"fēi","啤":"pí","啦":"la","喉":"hóu","喜":"xǐ","喝":"hē","單":"dān","嗎":"ma","嗶":"bì","嘗":"cháng","器":"qì","嚐":"cháng","嚨":"lóng","嚴":"yán","四":"sì","回":"huí","因":"yīn","国":"guó","國":"guó","圍":"wéi","園":"yuán","圖":"tú","團":"tuán","在":"zài","地":"de","圾":"sè","坐":"zuò","垃":"lè","城":"chéng","堡":"bǎo","場":"chǎng","塊":"kuài","塑":"sù","塗":"tú","境":"jìng","墾":"kěn","壓":"yā","壞":"huài","夏":"xià","夕":"xī","外":"wài","多":"duō","夜":"yè","夠":"gòu","大":"dà","天":"tiān","太":"tài","夫":"fū","奇":"qí","套":"tào","女":"nǚ","她":"tā","好":"hǎo","如":"rú","妳":"nǐ","妹":"mèi","始":"shǐ","姐":"jiě","姓":"xìng","娘":"niáng","婚":"hūn","媽":"mā","子":"zi","字":"zì","存":"cún","孝":"xiào","学":"xué","孩":"hái","學":"xué","守":"shǒu","安":"ān","完":"wán","宗":"zōng","定":"dìng","宜":"yí","客":"kè","室":"shì","宮":"gōng","宴":"yàn","家":"jiā","容":"róng","宿":"sù","實":"shí","寫":"xiě","寬":"kuān","封":"fēng","專":"zhuān","對":"duì","小":"xiǎo","少":"shǎo","就":"jiù","尺":"chǐ","局":"jú","展":"zhǎn","層":"céng","履":"lǚ","山":"shān","島":"dǎo","川":"chuān","工":"gōng","左":"zuǒ","差":"chà","已":"yǐ","巷":"xiàng","市":"shì","希":"xī","師":"shī","帶":"dài","常":"cháng","幫":"bāng","平":"píng","年":"nián","幾":"jǐ","床":"chuáng","底":"dǐ","店":"diàn","度":"dù","座":"zuò","康":"kāng","廚":"chú","廣":"guǎng","廳":"tīng","弟":"dì","張":"zhāng","当":"dāng","彙":"huì","形":"xíng","影":"yǐng","往":"wǎng","待":"dài","很":"hěn","律":"lǜ","後":"hòu","得":"de","從":"cóng","復":"fù","心":"xīn","忘":"wàng","忙":"máng","忠":"zhōng","快":"kuài","念":"niàn","忽":"hū","怎":"zěn","思":"sī","怡":"yí","急":"jí","怨":"yuàn","怪":"guài","恭":"gōng","息":"xī","情":"qíng","想":"xiǎng","意":"yì","愛":"ài","感":"gǎn","慢":"màn","慣":"guàn","慮":"lǜ","慶":"qìng","懂":"dǒng","應":"yīng","成":"chéng","我":"wǒ","戚":"qī","戶":"hù","房":"fáng","所":"suǒ","手":"shǒu","才":"cái","打":"dǎ","找":"zhǎo","把":"bǎ","抱":"bào","拌":"bàn","招":"zhāo","拜":"bài","拳":"quán","拿":"ná","按":"àn","捨":"shě","捷":"jié","捺":"nà","授":"shòu","掉":"diào","接":"jiē","提":"tí","換":"huàn","搬":"bān","搭":"dā","摔":"shuāi","撇":"piē","擠":"jǐ","支":"zhī","收":"shōu","放":"fàng","故":"gù","教":"jiāo","敬":"jìng","文":"wén","料":"liào","新":"xīn","方":"fāng","於":"yú","旁":"páng","旅":"lǚ","日":"rì","早":"zǎo","昇":"shēng","明":"míng","昏":"hūn","易":"yì","星":"xīng","春":"chūn","昨":"zuó","是":"shì","時":"shí","晚":"wǎn","景":"jǐng","暑":"shǔ","曬":"shài","書":"shū","替":"tì","最":"zuì","會":"huì","月":"yuè","有":"yǒu","朋":"péng","服":"fú","望":"wàng","期":"qí","末":"mò","本":"běn","李":"lǐ","材":"cái","杯":"bēi","東":"dōng","松":"sōng","板":"bǎn","果":"guǒ","枝":"zhī","染":"rǎn","查":"chá","校":"xiào","格":"gé","桌":"zhuō","桶":"tǒng","條":"tiáo","棒":"bàng","棟":"dòng","椅":"yǐ","楚":"chǔ","業":"yè","極":"jí","樂":"lè","樓":"lóu","樣":"yàng","横":"héng","橋":"qiáo","橘":"jú","機":"jī","橫":"héng","檢":"jiǎn","檬":"méng","檸":"níng","次":"cì","款":"kuǎn","歌":"gē","歐":"ōu","歡":"huān","正":"zhèng","步":"bù","歲":"suì","歷":"lì","死":"sǐ","母":"mǔ","每":"měi","比":"bǐ","毛":"máo","氛":"fēn","氣":"qì","水":"shuǐ","汙":"wū","江":"jiāng","池":"chí","汽":"qì","沒":"méi","河":"hé","油":"yóu","法":"fǎ","注":"zhù","泰":"tài","泳":"yǒng","洗":"xǐ","洲":"zhōu","活":"huó","流":"liú","浪":"làng","浴":"yù","海":"hǎi","消":"xiāo","淡":"dàn","淨":"jìng","清":"qīng","港":"gǎng","游":"yóu","湖":"hú","湯":"tāng","源":"yuán","準":"zhǔn","滑":"huá","漂":"piāo","漢":"hàn","漫":"màn","潛":"qián","潭":"tán","灣":"wān","火":"huǒ","炮":"pào","為":"wèi","烏":"wū","然":"rán","照":"zhào","煩":"fán","煮":"zhǔ","熱":"rè","燈":"dēng","燒":"shāo","爐":"lú","爬":"pá","父":"fù","爸":"bà","爽":"shuǎng","片":"piàn","牙":"yá","牛":"niú","物":"wù","特":"tè","狗":"gǒu","獎":"jiǎng","玉":"yù","王":"wáng","玩":"wán","玲":"líng","玻":"bō","班":"bān","現":"xiàn","球":"qiú","璃":"lí","環":"huán","瓜":"guā","瓶":"píng","甜":"tián","生":"shēng","用":"yòng","田":"tián","男":"nán","画":"huà","界":"jiè","留":"liú","畢":"bì","畫":"huà","當":"dāng","病":"bìng","痛":"tòng","發":"fā","白":"bái","百":"bǎi","的":"de","皮":"pí","目":"mù","直":"zhí","省":"shěng","看":"kàn","真":"zhēn","眼":"yǎn","睛":"jīng","睡":"shuì","知":"zhī","短":"duǎn","研":"yán","破":"pò","碗":"wǎn","碟":"dié","社":"shè","祝":"zhù","神":"shén","祥":"xiáng","票":"piào","福":"fú","禮":"lǐ","秋":"qiū","租":"zū","程":"chéng","種":"zhǒng","究":"jiù","空":"kōng","穿":"chuān","窗":"chuāng","立":"lì","竖":"shù","站":"zhàn","笑":"xiào","笔":"bǐ","第":"dì","筆":"bǐ","等":"děng","答":"dá","筷":"kuài","算":"suàn","節":"jié","簡":"jiǎn","籠":"lóng","精":"jīng","糊":"hú","糕":"gāo","糖":"táng","糗":"qiǔ","約":"yuē","紅":"hóng","紐":"niǔ","紙":"zhǐ","素":"sù","累":"lèi","紹":"shào","終":"zhōng","結":"jié","給":"gěi","統":"tǒng","經":"jīng","綠":"lǜ","網":"wǎng","線":"xiàn","練":"liàn","總":"zǒng","績":"jī","繼":"jì","續":"xù","罐":"guàn","罵":"mà","美":"měi","義":"yì","習":"xí","老":"lǎo","考":"kǎo","而":"ér","聊":"liáo","聚":"jù","聞":"wén","聲":"shēng","聽":"tīng","肉":"ròu","育":"yù","背":"bèi","胖":"pàng","能":"néng","脫":"tuō","腐":"fǔ","腦":"nǎo","腳":"jiǎo","腿":"tuǐ","膠":"jiāo","膩":"nì","自":"zì","臭":"chòu","臺":"tái","興":"xìng","舊":"jiù","舍":"shě","舒":"shū","船":"chuán","色":"sè","芒":"máng","花":"huā","英":"yīng","茶":"chá","菜":"cài","華":"huá","萬":"wàn","落":"luò","著":"zhe","蓮":"lián","薪":"xīn","薯":"shǔ","藥":"yào","蘆":"lú","蘋":"píng","處":"chù","號":"hào","蛋":"dàn","蛤":"há","蠻":"mán","行":"xíng","衣":"yī","表":"biǎo","被":"bèi","裙":"qún","裝":"zhuāng","裡":"lǐ","複":"fù","西":"xī","要":"yào","見":"jiàn","規":"guī","視":"shì","親":"qīn","覺":"jué","覽":"lǎn","觀":"guān","角":"jiǎo","解":"jiě","言":"yán","訂":"dìng","計":"jì","訊":"xùn","討":"tǎo","託":"tuō","記":"jì","訴":"sù","詞":"cí","試":"shì","話":"huà","該":"gāi","認":"rèn","語":"yǔ","誠":"chéng","說":"shuō","誰":"shéi","課":"kè","調":"tiáo","談":"tán","請":"qǐng","論":"lùn","識":"shì","護":"hù","變":"biàn","讓":"ràng","词":"cí","豆":"dòu","豎":"shù","豬":"zhū","貓":"māo","財":"cái","貨":"huò","貫":"guàn","貴":"guì","買":"mǎi","費":"fèi","貼":"tiē","資":"zī","賣":"mài","賽":"sài","贯":"guàn","走":"zǒu","起":"qǐ","趁":"chèn","超":"chāo","越":"yuè","趕":"gǎn","趟":"tàng","趣":"qù","足":"zú","跑":"pǎo","跟":"gēn","路":"lù","踏":"tà","踢":"tī","身":"shēn","躺":"tǎng","車":"chē","較":"jiào","載":"zài","輕":"qīng","輛":"liàng","轉":"zhuǎn","辣":"là","边":"biān","近":"jìn","迷":"mí","追":"zhuī","送":"sòng","透":"tòu","這":"zhè","通":"tōng","逛":"guàng","連":"lián","週":"zhōu","進":"jìn","運":"yùn","遍":"biàn","過":"guò","道":"dào","遠":"yuǎn","適":"shì","選":"xuǎn","還":"hái","邊":"biān","那":"nà","郎":"láng","部":"bù","郵":"yóu","都":"dōu","鄉":"xiāng","酒":"jiǔ","酸":"suān","醫":"yī","重":"zhòng","金":"jīn","銀":"yín","錢":"qián","錯":"cuò","鍋":"guō","鎮":"zhèn","鐘":"zhōng","鐵":"tiě","門":"mén","開":"kāi","間":"jiān","闆":"bǎn","關":"guān","间":"jiān","附":"fù","除":"chú","陳":"chén","陽":"yáng","隨":"suí","雄":"xióng","雖":"suī","雜":"zá","離":"lí","難":"nán","雨":"yǔ","雪":"xuě","電":"diàn","需":"xū","青":"qīng","非":"fēi","面":"miàn","鞋":"xié","鞭":"biān","韓":"hán","音":"yīn","韻":"yùn","響":"xiǎng","順":"shùn","頭":"tóu","題":"tí","願":"yuàn","類":"lèi","顺":"shùn","風":"fēng","颱":"tái","食":"shí","飯":"fàn","飲":"yǐn","餃":"jiǎo","餐":"cān","餓":"è","餘":"yú","餡":"xiàn","館":"guǎn","香":"xiāng","馬":"mǎ","騎":"qí","驗":"yàn","體":"tǐ","高":"gāo","鬆":"sōng","鬧":"nào","魚":"yú","麥":"mài","麵":"miàn","麻":"má","麼":"me","黃":"huáng","黑":"hēi","點":"diǎn","龍":"lóng","长":"cháng","着":"zhe"},"w":{"中文":"Zhōng wén","英文":"Yīng wén","喜歡":"xǐ huān","台灣":"Tái wān","日本":"Rì běn","美國":"Měi guó","名字":"míng zi","先生":"xiān sheng","老師":"lǎo shī","工作":"gōng zuò","記得":"jì de","什麼":"shén me","照片":"zhào piàn","爸爸":"bà ba","媽媽":"mā ma","哥哥":"gē ge","姐姐":"jiě jie","弟弟":"dì di","妹妹":"mèi mei","家人":"jiā rén","朋友":"péng you","漂亮":"piào liàng","認識":"rèn shì","介紹":"jiè shào","小姐":"xiǎo jie","學生":"xué shēng","今天":"jīn tiān","昨天":"zuó tiān","星期":"xīng qī","小時":"xiǎo shí","鐘頭":"zhōng tóu","早上":"zǎo shang","中午":"zhōng wǔ","下午":"xià wǔ","晚上":"wǎn shang","現在":"xiàn zài","好吃":"hǎo chī","分鐘":"fēn zhōng","打電話":"dǎ diàn huà","心情":"xīn qíng","生活":"shēng huó","起床":"qǐ chuáng","咖啡":"kā fēi","常常":"cháng cháng","腳踏車":"jiǎo tà chē","上網":"shàng wǎng","睡覺":"shuì jiào","因為":"yīn wèi","所以":"suǒ yǐ","電影":"diàn yǐng","好看":"hǎo kàn","怎麼樣":"zěn me yàng","開始":"kāi shǐ","方便":"fāng biàn","附近":"fù jìn","以後":"yǐ hòu","週末":"zhōu mò","一起":"yì qǐ","運動":"yùn dòng","游泳":"yóu yǒng","跑步":"pǎo bù","中心":"zhōng xīn","比賽":"bǐ sài","而且":"ér qiě","足球":"zú qiú","棒球":"bàng qiú","啤酒":"pí jiǔ","走路":"zǒu lù","時間":"shí jiān","開車":"kāi chē","生日":"shēng rì","音樂":"yīn yuè","有趣":"yǒu qù","聊天":"liáo tiān","郵局":"yóu jú","前面":"qián miàn","裡面":"lǐ miàn","這裡":"zhè lǐ","哪裡":"nǎ lǐ","銀行":"yín háng","桌子":"zhuō zi","飲料":"yǐn liào","已經":"yǐ jīng","大家":"dà jiā","一些":"yì xiē","水果":"shuǐ guǒ","多少":"duō shǎo","一樣":"yí yàng","還是":"hái shì","商店":"shāng diàn","衣服":"yī fú","裙子":"qún zi","一點":"yì diǎn","一共":"yí gòng","大學":"dà xué","學校":"xué xiào","教室":"jiào shì","電腦":"diàn nǎo","學期":"xué qí","成績":"chéng jī","上課":"shàng kè","可以":"kě yǐ","為什麼":"wèi shén me","下課":"xià kè","意思":"yì si","考試":"kǎo shì","準備":"zhǔn bèi","功課":"gōng kè","怎麼":"zěn me","容易":"róng yì","如果":"rú guǒ","語言":"yǔ yán","可是":"kě shì","練習":"liàn xí","漢字":"hàn zì","語法":"yǔ fǎ","有用":"yǒu yòng","快樂":"kuài lè","旅行":"lǚ xíng","火車":"huǒ chē","公車":"gōng chē","放假":"fàng jià","國家":"guó jiā","機場":"jī chǎng","旁邊":"páng biān","中間":"zhōng jiān","地圖":"dì tú","城市":"chéng shì","餐廳":"cān tīng","外面":"wài miàn","餃子":"jiǎo zi","地方":"dì fāng","參觀":"cān guān","風景":"fēng jǐng","手機":"shǒu jī","後面":"hòu miàn","希望":"xī wàng","禮物":"lǐ wù","高興":"gāo xìng","計程車":"jì chéng chē","去年":"qù nián","今年":"jīn nián","我們":"wǒ men","好喝":"hǎo hē","烏龍茶":"wū lóng chá","房子":"fáng zi","看書":"kàn shū","覺得":"jué de","明天":"míng tiān","蛋糕":"dàn gāo","晚飯":"wǎn fàn","越南":"Yuè nán","老闆":"lǎo bǎn","牛肉":"niú ròu","有名":"yǒu míng","小吃":"xiǎo chī","這麼":"zhè me","一定":"yí dìng","小籠包":"xiǎo lóng bāo","不錯":"bú cuò","有一點":"yǒu yì diǎn","不好":"bù hǎo","他們":"tā men","山上":"Shān shàng","花蓮":"Huā lián","宿舍":"sù shè","見面":"jiàn miàn","最近":"zuì jìn","有意思":"yǒu yì si","比較":"bǐ jiào","非常":"fēi cháng","高鐵":"gāo tiě","便利商店":"biàn lì shāng diàn","同學":"tóng xué","機車":"jī chē","捷運":"jié yùn","打算":"dǎ suàn","電視":"diàn shì","台東":"Tái dōng","夜市":"yè shì","應該":"yīng gāi","特別":"tè bié","要是":"yào shi","芒果":"máng guǒ","紅色":"hóng sè","西瓜":"xī guā","開心":"kāi xīn","乾淨":"gān jìng","這些":"zhè xiē","房東":"fáng dōng","客廳":"kè tīng","左邊":"zuǒ bian","浴室":"yù shì","房間":"fáng jiān","套房":"tào fáng","回去":"huí qu","電話":"diàn huà","房租":"fáng zū","習慣":"xí guàn","熱水器":"rè shuǐ qì","不好意思":"bù hǎo yì si","計畫":"jì huà","需要":"xū yào","獎學金":"jiǎng xué jīn","公司":"gōng sī","上班":"shàng bān","念書":"niàn shū","回來":"huí lai","那麼":"nà me","西班牙文":"Xī bān yá wén","西班牙":"Xī bān yá","生日快樂":"shēng rì kuài lè","天氣":"tiān qì","冬天":"dōng tiān","下雪":"xià xuě","颱風":"tái fēng","下雨":"xià yǔ","醫生":"yī shēng","一直":"yì zhí","喉嚨":"hóu lóng","生病":"shēng bìng","發燒":"fā shāo","健康":"jiàn kāng","關心":"guān xīn","怎麼了":"zěn me le","回家":"huí jiā","迷路":"mí lù","路口":"lù kǒu","紅綠燈":"hóng lǜ dēng","告訴":"gào sù","提款機":"tí kuǎn jī","超商":"chāo shāng","那邊":"nà biān","師大":"Shī dà","往前":"wǎng qián","右轉":"yòu zhuǎn","看見":"kàn jiàn","下載":"xià zài","好用":"hǎo yòng","日用品":"rì yòng pǐn","巷子":"xiàng zi","一邊":"yì biān","背包":"bēi bāo","最後":"zuì hòu","本子":"běn zi","左轉":"zuǒ zhuǎn","車站":"chē zhàn","麻煩":"má fán","趕快":"gǎn kuài","班次":"bān cì","電腦展":"diàn nǎo zhǎn","展覽館":"zhǎn lǎn guǎn","台北":"Tái běi","別急":"bié jí","市區":"shì qū","交通":"jiāo tōng","便利":"biàn lì","到處":"dào chù","路線":"lù xiàn","複雜":"fù zá","輕鬆":"qīng sōng","東部":"dōng bù","海邊":"hǎi biān","美美":"Měi měi","法國":"Fǎ guó","綠島":"Lǜ dǎo","進步":"jìn bù","聽寫":"tīng xiě","說話":"shuō huà","不夠":"bú gòu","流利":"liú lì","雖然":"suī rán","環境":"huán jìng","同意":"tóng yì","麵包":"miàn bāo","想起來":"xiǎng qǐ lái","作業":"zuò yè","半夜":"bàn yè","平常":"píng cháng","爬山":"pá shān","文化":"wén huà","廣告":"guǎng gào","了解":"liǎo jiě","外國人":"wài guó rén","高美玲":"Gāo Měi líng","打工":"dǎ gōng","主任":"zhǔ rèn","經驗":"jīng yàn","除了":"chú le","暑假":"shǔ jià","請教":"qǐng jiào","薪水":"xīn shuǐ","按照":"àn zhào","教授":"jiào shòu","鐘點費":"zhōng diǎn fèi","法律":"fǎ lǜ","履歷表":"lǚ lì biǎo","面談":"miàn tán","情形":"qíng xíng","適合":"shì hé","說明":"shuō míng","然後":"rán hòu","月底":"yuè dǐ","馬上":"mǎ shàng","答應":"dā yìng","順利":"shùn lì","喜酒":"xǐ jiǔ","恭喜":"gōng xǐ","新娘":"xīn niáng","參加":"cān jiā","婚禮":"hūn lǐ","客人":"kè rén","新郎":"xīn láng","禮服":"lǐ fú","座位":"zuò wèi","看起來":"kàn qǐ lái","結婚":"jié hūn","親戚":"qīn qī","熱鬧":"rè nào","慶祝":"qìng zhù","紅包":"hóng bāo","新人":"xīn rén","喜宴":"xǐ yàn","敬酒":"jìng jiǔ","不得了":"bù dé liǎo","另外":"lìng wài","離開":"lí kāi","祝福":"zhù fú","百年好合":"bǎi nián hǎo hé","早生貴子":"zǎo shēng guì zǐ","李東健":"Lǐ Dōng jiàn","河邊":"hé biān","公園":"gōng yuán","正在":"zhèng zài","網站":"wǎng zhàn","資料":"zī liào","搬家":"bān jiā","合約":"hé yuē","光線":"guāng xiàn","別的":"bié de","合適":"hé shì","兩邊":"liǎng biān","願意":"yuàn yì","隨身碟":"suí shēn dié","椅子":"yǐ zi","家具":"jiā jù","生活費":"shēng huó fèi","討論":"tǎo lùn","社團":"shè tuán","活動":"huó dòng","垃圾":"lè sè","以為":"yǐ wéi","回收":"huí shōu","規定":"guī dìng","要不然":"yào bù rán","天天":"tiān tiān","汽水罐":"qì shuǐ guàn","紙杯":"zhǐ bēi","忽然":"hū rán","奇怪":"qí guài","地點":"dì diǎn","為了":"wèi le","保護":"bǎo hù","分類":"fēn lèi","利用":"lì yòng","瓶子":"píng zi","塑膠":"sù jiāo","資源":"zī yuán","回收桶":"huí shōu tǒng","聽見":"tīng jiàn","功夫":"gōng fū","太極拳":"tài jí quán","師父":"shī fù","起來":"qǐ lái","動作":"dòng zuò","下去":"xià qù","興趣":"xìng qù","學會":"xué huì","起不來":"qǐ bù lái","好處":"hǎo chù","抱怨":"bào yuàn","公尺":"gōng chǐ","總是":"zǒng shì","體力":"tǐ lì","精神":"jīng shén","本來":"běn lái","影響":"yǐng xiǎng","身體":"shēn tǐ","想起":"xiǎng qǐ","春假":"chūn jià","特色":"tè sè","南部":"nán bù","潛水":"qián shuǐ","檸檬":"níng méng","味道":"wèi dào","泰國":"Tài guó","比起來":"bǐ qǐ lái","極了":"jí le","忘不了":"wàng bù liǎo","鄉下":"xiāng xià","氣氛":"qì fēn","不同":"bù tóng","現代":"xiàn dài","北部":"běi bù","熱情":"rè qíng","買得起":"mǎi de qǐ","百貨公司":"bǎi huò gōng sī","越來越":"yuè lái yuè","馬丁":"Mǎ dīng","飯廳":"fàn tīng","做菜":"zuò cài","餡兒":"xiàn r","材料":"cái liào","鍋子":"guō zi","筷子":"kuài zi","韓國":"Hán guó","看不出來":"kàn bù chū lái","大白菜":"dà bái cài","玻璃":"bō lí","其他":"qí tā","考慮":"kǎo lǜ","順便":"shùn biàn","後來":"hòu lái","注意":"zhù yì","錢包":"qián bāo","不見":"bú jiàn","安全":"ān quán","值得":"zhí de","墾丁":"Kěn dīng","日月潭":"Rì yuè Tán","風景區":"fēng jǐng qū","所有":"suǒ yǒu","黃昏":"huáng hūn","浪漫":"làng màn","曬太陽":"shài tài yáng","愛上":"ài shàng","素食":"sù shí","吃素":"chī sù","漢堡":"hàn bǎo","油膩":"yóu nì","好奇":"hào qí","青菜":"qīng cài","室友":"shì yǒu","麥當勞":"Mài dāng láo","只要":"zhǐ yào","宗教":"zōng jiào","薯條":"shǔ tiáo","作法":"zuò fǎ","簡單":"jiǎn dān","有機":"yǒu jī","食品":"shí pǐn","地球":"dì qiú","汙染":"wū rǎn","嚴重":"yán zhòng","什麼的":"shén me de","簡訊":"jiǎn xùn","訂位":"dìng wèi","糊塗":"hú tú","義大利":"Yì dà lì","拿走":"ná zǒu","留下":"liú xià","網路":"wǎng lù","發生":"fā shēng","事情":"shì qíng","消息":"xiāo xí","透過":"tòu guò","世界":"shì jiè","節省":"jié shěng","檢查":"jiǎn chá","郵件":"yóu jiàn","立刻":"lì kè","上傳":"shàng chuán","現代人":"xiàn dài rén","比方說":"bǐ fāng shuō","打招呼":"dǎ zhāo hū","認為":"rèn wéi","畢業":"bì yè","發展":"fā zhǎn","不但":"bú dàn","繼續":"jì xù","使用":"shǐ yòng","實現":"shí xiàn","招待":"zhāo dài","研究所":"yán jiù suǒ","說到":"shuō dào","捨不得":"shě bù de","當時":"dāng shí","聲調":"shēng diào","發音":"fā yīn","幫助":"bāng zhù","有關":"yǒu guān","研究":"yán jiù","目的":"mù dì","充實":"chōng shí","專業":"zhuān yè","能力":"néng lì","圍爐":"wéi lú","孩子":"hái zi","吉祥":"jí xiáng","過年":"guò nián","睡著":"shuì zháo","壓歲錢":"yā suì qián","恭喜發財":"gōng xǐ fā cái","好了":"hǎo le","節日":"jié rì","除夕":"chú xì","守歲":"shǒu suì","說法":"shuō fǎ","平安":"píng ān","出門":"chū mén","年年有餘":"nián nián yǒu yú","步步高升":"bù bù gāo shēng","大吉大利":"dà jí dà lì","放鞭炮":"fàng biān pào","時候":"shí hou","太太":"tài tai","便宜":"pián yí","得到":"dé dào","考得":"kǎo de","我的":"wǒ de","當然":"dāng rán","差不多":"chà bù duō","知道":"zhī dào","東西":"dōng xi","那裡":"nà lǐ","眼睛":"yǎn jīng","休息":"xiū xí","窗戶":"chuāng hù","對不起":"duì bù qǐ","好不好":"hǎo bù hǎo","歐洲":"Ōu zhōu","如玉":"Rú yù","白如玉":"Bái Rú yù","安同":"Ān tóng","馬安同":"Mǎ Ān tóng","東健":"Dōng jiàn","小美":"Xiǎo měi","美玲":"Měi líng","月美":"Yuè měi","陳月美":"Chén Yuè měi","明華":"Míng huá","李明華":"Lǐ Míng huá","怡君":"Yí jūn","張怡君":"Zhāng Yí jūn","王開文":"Wáng Kāi wén","開文":"Kāi wén","熱熱鬧鬧":"rè rè nào nào","落地":"luò dì","十一點":"shí yī diǎn","誠一":"chéng yī"}};
+const HAN = /[\u3400-\u9fff]/;
+const MAXW = Math.max(...Object.keys(PY.w).map(w => w.length));
+const tone=s=>{const d=s.normalize('NFD');return /\u0304/.test(d)?1:/\u0301/.test(d)?2:/\u030c/.test(d)?3:/\u0300/.test(d)?4:5};
+const plain=s=>s.normalize('NFD').replace(/[\u0304\u0301\u030c\u0300]/g,'').normalize('NFC').toLowerCase();
+function readings(t){ // one reading per Chinese character, null for anything else
+  const a=[...t],out=Array(a.length).fill(null),word=[];
+  for(let i=0;i<a.length;){
+    if(!HAN.test(a[i])){i++;continue}
+    let n=Math.min(MAXW,a.length-i),w='';
+    for(;n>1;n--){w=a.slice(i,i+n).join('');if(PY.w[w])break}
+    if(n>1){const s=PY.w[w].split(' ');for(let k=0;k<n;k++){out[i+k]=s[k];word[i+k]=i}word[i]=i;i+=n}
+    else{out[i]=a[i]==='得'&&/[我你妳他她們都還就也又才只定以]/.test(a[i-1]||'')&&!/[到了]/.test(a[i+1]||'')?'děi':PY.c[a[i]]||'';word[i]=i;i++}
+  }
+  // tone changes of 一 and 不, written the way the book writes them
+  const num=/[零一二三四五六七八九十百千萬第初0-9]/;
+  for(let i=0;i<a.length;i++)if((a[i]==='一'||a[i]==='不')&&!(word[i]!==i||word[i+1]===i)){
+    const nx=out[i+1]?(a[i+1]==='個'?4:tone(out[i+1])):0;
+    if(a[i]==='不')out[i]=nx===4?'bú':'bù';
+    else if(num.test(a[i-1]||'')||(num.test(a[i+1]||'')&&!/[百千萬]/.test(a[i+1]))||/[月號日樓]/.test(a[i+1]||'')||!nx)out[i]='yī';
+    else out[i]=nx===4?'yí':'yì';
+  }
+  return out;
+}
+const INI=[['zh','ㄓ'],['ch','ㄔ'],['sh','ㄕ'],['b','ㄅ'],['p','ㄆ'],['m','ㄇ'],['f','ㄈ'],['d','ㄉ'],['t','ㄊ'],['n','ㄋ'],['l','ㄌ'],['g','ㄍ'],['k','ㄎ'],['h','ㄏ'],['j','ㄐ'],['q','ㄑ'],['x','ㄒ'],['r','ㄖ'],['z','ㄗ'],['c','ㄘ'],['s','ㄙ']];
+const FIN={a:'ㄚ',o:'ㄛ',e:'ㄜ',ai:'ㄞ',ei:'ㄟ',ao:'ㄠ',ou:'ㄡ',an:'ㄢ',en:'ㄣ',ang:'ㄤ',eng:'ㄥ',er:'ㄦ',i:'ㄧ',ia:'ㄧㄚ',ie:'ㄧㄝ',iao:'ㄧㄠ',iu:'ㄧㄡ',iou:'ㄧㄡ',ian:'ㄧㄢ',in:'ㄧㄣ',iang:'ㄧㄤ',ing:'ㄧㄥ',u:'ㄨ',ua:'ㄨㄚ',uo:'ㄨㄛ',uai:'ㄨㄞ',ui:'ㄨㄟ',uei:'ㄨㄟ',uan:'ㄨㄢ',un:'ㄨㄣ',uen:'ㄨㄣ',uang:'ㄨㄤ',ong:'ㄨㄥ',ueng:'ㄨㄥ','ü':'ㄩ','üe':'ㄩㄝ','üan':'ㄩㄢ','ün':'ㄩㄣ','üng':'ㄩㄥ',iong:'ㄩㄥ',r:'ㄦ'};
+function zhuyin(p){
+  const t=['','ˊ','ˇ','ˋ','˙'][tone(p)-1];let s=plain(p),i='';
+  if(s[0]==='y')s=/^yu/.test(s)?'ü'+s.slice(2).replace(/^o/,''):/^yi/.test(s)?s.slice(1):s==='yong'?'iong':'i'+s.slice(1);
+  else if(s[0]==='w')s=/^wu/.test(s)?s.slice(1):'u'+s.slice(1);
+  else{const x=INI.find(x=>s.startsWith(x[0])&&s!=='er'&&s!=='r');if(x){i=x[1];s=s.slice(x[0].length);if(/[ㄐㄑㄒ]/.test(i)&&s[0]==='u')s='ü'+s.slice(1);if(/[ㄓㄔㄕㄖㄗㄘㄙ]/.test(i)&&s==='i')return i+t}}
+  return FIN[s]?i+FIN[s]+t:'';
+}
+// "xiǎo jie", "bàngqiú" -> one syllable per character, or null when the two don't line up
+function syllables(p, n){
+  const s = p.split(/[^a-zA-Z\u00c0-\u01ff\u0300-\u036f]+/).filter(Boolean);
+  // inside a word, a syllable that starts with a vowel is marked with an apostrophe (rènào is rè-nào)
+  const starts = (x, inner) => !/^[iuü]/.test(plain(x)) && !(inner && /^[aoe]/.test(plain(x)));
+  const go = (wi, i, k) => {
+    if(wi === s.length) return k ? null : [];
+    if(i === s[wi].length) return go(wi + 1, 0, k);
+    if(!k) return null;
+    for(let j = Math.min(s[wi].length, i + 6); j > i; j--){
+      const x = s[wi].slice(i, j);
+      if(!zhuyin(x) || !starts(x, i)) continue;
+      const rest = go(wi, j, k - 1);
+      if(rest) return [x, ...rest];
+    }
+    return null;
+  };
+  return go(0, 0, n);
+}
+const OPEN = '「『（(《“', CLOSE = /^[，。！？、；：」』）)》”…,.!?;:]$/;
+// text with a reading above every character; tag(c, i) may give attributes that make character i a button
+function ruby(t, py, zy, tag){
+  const a = [...t], one = () => {
+    const n = k++, x = tag ? tag(a[i], n) : '', z = (zy && zy[n]) || '', p = (py && py[n]) || '';
+    const el = x ? 'button' : 'span';
+    return `<${el} class="c${x.includes(' lw') ? ' lw' : ''}" ${x.replace(' lw', '')}><i class="zy">${esc(z)}</i><i class="py">${esc(p)}</i>${esc(a[i++])}</${el}>`;
+  };
+  let h = '', i = 0, k = 0;
+  while(i < a.length){
+    if(HAN.test(a[i]) || (OPEN.includes(a[i]) && HAN.test(a[i + 1] || ''))){
+      let u = '', glue = false;
+      if(OPEN.includes(a[i])){ u += esc(a[i++]); glue = true; }
+      u += one();
+      while(i < a.length && CLOSE.test(a[i])){ u += esc(a[i++]); glue = true; }
+      h += glue ? `<span class="nb">${u}</span>` : u; // punctuation never starts a line
+    } else h += esc(a[i++]);
+  }
+  return h;
+}
+const rb = t => { const r = readings(t).filter(x => x !== null); return ruby(t, r, r.map(zhuyin)); };
+// a title or sentence with its own pinyin line
+const rbp = (t, p, z) => { const n = cjk(t).length, r = syllables(p || '', n), zs = (z || '').split(/[\s,.!?;:]+/).filter(Boolean);
+  return r ? ruby(t, r, zs.length === n ? zs : r.map(zhuyin)) : null; };
+const spk = (t, label) => `<button class="spk" data-say="${esc(t)}" aria-label="${esc(label)}">${SPK}</button>`;
+
+/* ================= layout ================= */
+// stickers: one beside each lesson title, others beside the cards
+const ART = {
+  tw1:['suitcase','friends','jump','search','cheer','books','phonegirl','suitcase','lost','coffee','search','teacher','jump','sleepy','worried'],
+  tw2:['lost','suitcase','teacher','books','cheer','search','shock','jump','suitcase','friends','lost','coffee','phonegirl','search','cheer'],
+  tocfl1:['friends','talking','sleepy','jump','search','coffee','cheer','teacher','books','suitcase','lost'],
+  cn:['friends','talking','friends','sleepy','search','coffee','teacher','shock','worried','books','suitcase','cheer','phonegirl','jump','lost']
+};
+const SIDE = ['books','talking','coffee','teacher','jump','friends','sleepy','cheer'];
+const art = (k, c) => `<img class="${c}" src="art/${k}.webp" alt="">`;
+const other = (ui, i) => { const a = SIDE.filter(k => k !== ART[BOOK.id][ui]); return a[(ui + i) % a.length]; };
+const SHORT = {tw1:'Book 1', tw2:'Book 2', tocfl1:'TOCFL Level 1', cn:'当代中文 1'};
+const cn = () => BOOK.id === 'cn';
+const viewOf = src => WORK[src].of ? 'g' : 'w';
+function sections(){
+  const has = v => sources(BOOK.id).some(s => viewOf(s) === v);
+  return [['words', cn() ? '生词' : '生詞', 'Words'],
+    has('g') && ['g', '語法', 'Grammar'],
+    has('w') && (BOOK.id === 'tocfl1' ? ['w', '題目', 'Questions'] : ['w', '作業', 'Workbook']),
+    PARAS[BOOK.id] && ['para', '短文', 'Paragraphs'],
+    ['guide', cn() ? '笔顺' : '筆順', 'Strokes & sounds']].filter(Boolean);
+}
+const prefs = {
+  get(k){ try{ return JSON.parse(localStorage.getItem('workbook3:' + k)) || {}; }catch(e){ return {}; } },
+  set(k, v){ try{ localStorage.setItem('workbook3:' + k, JSON.stringify(v)); }catch(e){} }
+};
+let cur = 0, view = 'words'; // the open lesson (index into UNITS) and section
+
+function show(top){
+  const u = UNITS[cur], m = META[BOOK.id], q = $('#q').value.trim().toLowerCase();
+  prefs.set(BOOK.id + ':place', {n:u.n, v:view});
+  $('#pills').innerHTML = sections().map(([v, z, e]) => `<button class="pill" data-v="${v}" aria-current="${!q && v === view}" aria-label="${esc(e)}"><span class="zh">${rb(z)}</span>${esc(e)}</button>`).join('');
+  $('#rail').innerHTML = UNITS.map((x, i) => `<button data-i="${i}" aria-current="${!q && i === cur}" aria-label="${esc(unitName(x))}">${esc(x.lab || x.n)}</button>`).join('');
+  // search looks through every word first, and through the paragraphs when no word matches
+  const words = q ? [...document.querySelectorAll('.w')].filter(c => c.dataset.s.includes(q)).length : 0;
+  const guide = view === 'guide';
+  $('#title').innerHTML = q ? '<h1>Search</h1>'
+    : guide ? `<h1>Strokes &amp; sounds</h1>${art('teacher', '')}`
+    : `<h1>${esc(unitName(u))}</h1><h2>${rbp(u.t, u.tp) || rb(u.t)}${spk(u.t, 'Hear the lesson title')}</h2>${art(ART[BOOK.id][cur] || 'books', '')}`;
+  $('#te').textContent = q ? (words ? words + (words === 1 ? ' word' : ' words') + ' found in this book' : 'Words and paragraphs in this book') : guide ? m.short : u.te;
+  let hits = 0;
+  document.querySelectorAll('.unit').forEach((sec, i) => {
+    let any = 0;
+    sec.querySelectorAll('.part').forEach(p => {
+      let on = i === cur && p.dataset.v === view;
+      if(p.dataset.v === 'words'){
+        let n = 0;
+        p.querySelectorAll('.w').forEach(c => { const ok = !q || c.dataset.s.includes(q); c.classList.toggle('off', !ok); if(ok) n++; });
+        if(q) on = n > 0;
+      } else if(q) on = !words && p.dataset.v === 'para' && p.dataset.s.includes(q);
+      p.classList.toggle('off', !on);
+      if(on) any++;
+    });
+    sec.querySelector('.unit-head').classList.toggle('off', !(q && any));
+    hits += any;
+  });
+  $('#guide').classList.toggle('off', !guide || !!q);
+  $('#bar').hidden = !q && view !== 'words';
+  $('#empty').hidden = !(q && !hits);
+  const t = $('#rail [aria-current=true]');
+  if(t) $('#rail').scrollLeft = t.offsetLeft - $('#rail').offsetLeft - $('#rail').clientWidth / 2 + t.offsetWidth / 2;
+  const p = $('#pills [aria-current=true]');
+  if(p && $('#pills').scrollWidth > $('#pills').clientWidth) $('#pills').scrollLeft = p.offsetLeft - 60;
+  refreshCounts();
+  if(!q) document.querySelectorAll('.unit')[cur].querySelectorAll('.part:not(.off) .ws.cur').forEach(openSection);
+  if(top) window.scrollTo(0, 0);
+}
+const unitName = u => (META[BOOK.id].unitEn === 'LESSON' ? 'Lesson ' : 'Unit ') + (u.lab || u.n);
+function go(i, v){ cur = i; view = v; $('#q').value = ''; show(true); }
+$('#pills').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if(b) go(cur, b.dataset.v); });
+$('#rail').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if(b) go(+b.dataset.i, view === 'guide' ? 'words' : view); });
+$('#q').addEventListener('input', () => show());
+
 /* ================= chooser ================= */
-document.querySelectorAll('.pick').forEach(b => {
-  b.addEventListener('click', () => openBook(b.dataset.book));
-});
+document.querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => openBook(b.dataset.book)));
 
 async function openBook(id){
   BOOK = BOOKS.find(b => b.id === id);
   const m = META[id];
   BOOK.lang = m.lang;
-  document.body.classList.remove('book-cn');
-  if(m.cls) document.body.classList.add(m.cls);
+  document.body.classList.toggle('book-cn', id === 'cn');
   document.documentElement.lang = (id === 'cn') ? 'zh-Hans' : 'zh-Hant';
   UNITS = BOOK.units;
   learned = new Set(); total = 0;
   $('#choose').hidden = true;
   $('#app').hidden = false;
-  setView('');
-  $('#t-para').hidden = !PARAS[id];
-  $('#t-quiz').hidden = !WORK[id];
-  $('#q').value = ''; $('#empty').hidden = true;
-  buildMast(id, m);
+  $('#q').value = '';
+  $('#zyName').innerHTML = rb('注音');
+  $('#switch').textContent = SHORT[id] + ' · Change book';
+  $('#t-ex').hidden = !UNITS.some(u => u.parts.some(p => p.w.some(w => w.sh)));
+  m.short = SHORT[id];
   render(m);
-  $('#foot').innerHTML = esc(m.foot) + ' Stroke animations come from the open Hanzi Writer character data and need a connection the first time each character is drawn; the vocabulary works offline. Audio uses your device\'s own Chinese voice. Print this page for a paper copy.';
+  const was = prefs.get(id + ':place');
+  cur = Math.max(0, UNITS.findIndex(u => u.n === was.n));
+  view = sections().some(s => s[0] === was.v) ? was.v : 'words';
+  $('#foot').innerHTML = esc(m.foot) + ' Stroke animations come from the open Hanzi Writer character data and need a connection the first time each character is drawn; the vocabulary works offline. Audio uses your device\'s own Chinese voice. Print this page for a paper copy of every word.';
   checkVoice();
+  show(true);
   startWork();
   await loadProgress();
-  window.scrollTo(0,0);
 }
 $('#switch').addEventListener('click', () => {
   try{ synth && synth.cancel(); }catch(e){}
   $('#app').hidden = true;
   $('#choose').hidden = false;
+  document.body.classList.remove('book-cn');
   window.scrollTo(0,0);
 });
 
-/* ================= masthead ================= */
-function buildMast(id, m){
+/* ================= strokes and sounds ================= */
+function guideHTML(id, m){
   const rules = (id === 'cn' ? RULES_CN : RULES_TW).map((r,i) =>
-    `<div class="rule-item"><span class="n">${CN_NUM[i+1]}</span><span class="t">${esc(r[0])}<i>${esc(r[1])}</i></span></div>`).join('');
-  const sndRow = (title, list) => `<div class="chart-row"><h4>${title}</h4><div class="sounds">${
-    list.map(([sym, rom, ch]) =>
-      `<button class="snd" data-say="${esc(ch)}"><span class="sym">${esc(sym)}</span><span class="rom">${esc(rom)}</span><span class="egg">${esc(ch)}</span></button>`
-    ).join('')}</div></div>`;
-
-  $('#mastIn').innerHTML = `
-    <span class="label">${esc(m.eyebrow)}</span>
-    <h1>${esc(m.title)}<span class="en">${m.sub}</span></h1>
-    <p><b>Tap any character</b> to open the practice square: watch the strokes draw themselves, then trace it with your finger. <b>Tap a speaker</b> to hear the word or a sentence read aloud.</p>
-    <p class="small">${m.note}</p>
-    <details class="fold">
-      <summary>The eight rules of stroke order</summary>
-      <div class="rule-grid">${rules}</div>
-    </details>
-    <details class="fold">
-      <summary>Sound chart — tap to listen · 發音表</summary>
-      <p class="chart-note">Every button plays a real word containing that sound, read by your device's Chinese voice. Turn on <b>Slow audio</b> in the toolbar to hear the tones stretched out.</p>
-      ${sndRow('Initials · 聲母', INITIALS)}
-      ${sndRow('Finals · 韻母', FINALS)}
-      ${sndRow('The four tones + neutral · 聲調', TONES)}
-    </details>`;
+    `<li class="rule"><b>${CN_NUM[i+1]}</b><span>${esc(r[0])}<span class="z">${rb(r[1])}</span></span></li>`).join('');
+  const sndRow = (title, list) => `<h4>${title}</h4><div class="sounds">${
+    list.map(([sym, rom, ch]) => `<button class="snd" data-say="${esc(ch)}">${esc(sym)}<small>${esc(rom)}</small><small>${esc(ch)}</small></button>`).join('')}</div>`;
+  return `<div class="guide" id="guide">
+    <section class="card">${art('books', 'deco')}<h3>The eight rules of stroke order</h3><ol>${rules}</ol></section>
+    <div><section class="card">${art('talking', 'deco')}<h3>Sound chart</h3>
+      <p>Every button plays a real word containing that sound, read by your device's Chinese voice. Turn on <b>Slow audio</b> to hear the tones stretched out.</p>
+      ${sndRow('Initials · 聲母', INITIALS)}${sndRow('Finals · 韻母', FINALS)}${sndRow('The four tones + neutral · 聲調', TONES)}</section>
+    <section class="card" style="margin-top:24px"><h3>About this book</h3>
+      <p><b>${esc(m.title)}</b> ${m.sub}</p><p>${esc(m.eyebrow)}</p>
+      <p><b>Tap any character</b> to open the practice square: watch the strokes draw themselves, then trace it with your finger. <b>Tap a speaker</b> to hear the word or a sentence read aloud.</p>
+      <p>${m.note}</p></section></div>
+  </div>`;
 }
 
 /* ================= render ================= */
@@ -2922,27 +3039,19 @@ function zyParts(w){
   return chars.length === zs.length ? zs : chars.map(() => '');
 }
 function cardHTML(w, key, dual){
-  const chars = cjk(w.h), zs = zyParts(w);
-  let ci = 0; // digits and brackets (2號線, 台北101) are shown, but only characters are tappable
-  const tiles = (w.h.match(/[\u3400-\u9fff]|[^\u3400-\u9fff]+/g) || []).map(c => cjk(c).length ? `<span class="glyph">
-      <button class="sq" data-k="${key}" data-c="${esc(c)}" aria-label="Practise ${esc(c)}"><span>${esc(c)}</span></button>
-      <i class="zy">${esc(zs[ci++])}</i></span>` : `<span class="lit">${esc(c)}</span>`).join('');
+  const r = syllables(w.p.split('/')[0], cjk(w.h).length); // 那邊 has two readings
+  const zs = zyParts(w), word = ruby(w.h, r, r && !zs.some(Boolean) ? r.map(zhuyin) : zs, c => `data-k="${key}" data-c="${esc(c)}" aria-label="Practise ${esc(c)}"`);
   const search = (w.h + ' ' + (w.hs||'') + ' ' + (w.z||'') + ' ' + w.p + ' ' + w.e + ' ' + (w.v||'')).toLowerCase();
-  const simpNote = (dual && w.hs && w.hs !== w.h) ? `<div class="simp-note">簡 <b>${esc(w.hs)}</b></div>` : '';
-  const ex = w.sh ? `<div class="ex">
-      <div class="exh"><span>${esc(w.sh)}</span><button class="spk sm" data-say="${esc(w.sh)}" aria-label="Hear this sentence">${SPK}</button></div>
-      ${w.sz ? `<div class="exz">${esc(w.sz)}</div>` : ''}
-      <div class="exp">${esc(w.sp)}</div>
-      <div class="exe">${esc(w.se)}</div>
-      ${w.sv ? `<div class="exv">${esc(w.sv)}</div>` : ''}
-    </div>` : '';
-  return `<article class="card" id="${key}" data-s="${esc(search)}">
-    <button class="seal" data-mark="${key}" aria-pressed="false" aria-label="Mark as learned">學</button>
-    <div class="chars">${tiles}</div>
-    ${simpNote}
-    <div class="py"><button class="spk" data-say="${esc(w.h)}" aria-label="Hear ${esc(w.h)}">${SPK}</button><span class="pyt">${esc(w.p)}</span></div>
-    <div class="gl-en">${esc(w.e)}</div>
-    ${w.v ? `<div class="gl-vi">${esc(w.v)}</div>` : ''}
+  const line = w.sh && rbp(w.sh, w.sp, w.sz);
+  const ex = w.sh ? `<div class="s"><div class="z">${line || esc(w.sh)}${spk(w.sh, 'Hear this sentence')}</div>
+      ${line ? '' : `<div class="pyt">${esc(w.sp)}</div>`}<div class="e">${esc(w.se)}</div>${w.sv ? `<div class="v">${esc(w.sv)}</div>` : ''}</div>` : '';
+  return `<article class="w" id="${key}" data-s="${esc(search)}">
+    <button class="seal" data-mark="${key}" aria-pressed="false" aria-label="Mark as learned" title="Mark as learned">${cn() ? '学' : '學'}</button>
+    <div class="z">${word}${spk(w.h, 'Hear ' + w.h)}</div>
+    ${r && !w.p.includes('/') ? '' : `<div class="pyt">${esc(w.p)}</div>`}
+    ${dual && w.hs && w.hs !== w.h ? `<div class="simp">簡 <b>${esc(w.hs)}</b></div>` : ''}
+    <div class="e">${esc(w.e)}</div>
+    ${w.v ? `<div class="v">${esc(w.v)}</div>` : ''}
     ${ex}
   </article>`;
 }
@@ -2951,22 +3060,18 @@ const drafts = {
   get(n){ try{ return localStorage.getItem(this.key(n)) || ''; }catch(e){ return ''; } },
   set(n, t){ try{ localStorage.setItem(this.key(n), t); }catch(e){} }
 };
-// wrap each character so it opens the practice square; underline this lesson's words
+// each character opens the practice square; this lesson's words are underlined
 function paraText(P, ui){
   const same = t => t.replace(/台/g, '臺');
   const words = UNITS[ui].parts.flatMap(p => p.w.map(w => same(w.h))).sort((a, b) => b.length - a.length);
   return P.s.map((s, si) => {
-    const h = same(s.h);
-    let out = '', ci = 0, i = 0;
-    const one = c => cjk(c).length ? `<span class="pc" data-k="p${ui}-${si}-${ci++}" data-c="${esc(c)}">${esc(c)}</span>` : esc(c);
-    while(i < s.h.length){
-      const w = words.find(x => h.startsWith(x, i));
-      const seg = s.h.slice(i, i + (w ? w.length : 1));
-      const inner = [...seg].map(one).join('');
-      out += w ? `<span class="lw">${inner}</span>` : inner;
+    const h = same(s.h), own = []; // own[n]: is the nth character part of a lesson word?
+    for(let i = 0; i < h.length;){
+      const w = words.find(x => h.startsWith(x, i)), seg = h.slice(i, i + (w ? w.length : 1));
+      cjk(seg).forEach(() => own.push(!!w));
       i += seg.length;
     }
-    return out;
+    return ruby(s.h, s.y.split(' '), s.z.split(' '), (c, n) => `data-k="p${ui}-${si}-${n}" data-c="${esc(c)}" aria-label="Practise ${esc(c)}"${own[n] ? ' lw' : ''}`);
   }).join('');
 }
 function paraHTML(u, ui){
@@ -2974,24 +3079,22 @@ function paraHTML(u, ui){
   if(!P) return '';
   const all = P.s.map(s => s.h).join('');
   const search = (all + ' ' + P.tip + ' ' + P.s.map(s => s.p + ' ' + s.e + ' ' + s.v).join(' ')).toLowerCase();
-  return `<div class="part para extra" data-s="${esc(search)}">
-    <div class="part-bar"><span class="label">說說看 · Say it like a local</span><span class="line"></span></div>
-    <div class="para-box">
-      <div class="para-acts">
-        <button class="toggle" data-say="${esc(all)}">${SPK} Hear the paragraph</button>
-        <button class="toggle" data-recall aria-pressed="false"><span class="box"></span>Hide the Chinese</button>
+  return `<div class="part para" data-v="para" data-s="${esc(search)}"><div class="parts-top"></div>
+    <section class="card">${art(other(ui, 0), 'deco')}
+      <div class="btns">
+        <button class="btn main" data-say="${esc(all)}">${SPK} Hear the paragraph</button>
+        <button class="btn" data-recall aria-pressed="false">Hide the Chinese</button>
       </div>
-      <p class="para-text">${paraText(P, ui)}</p>
-      <p class="para-key">Underlined words are from this lesson. Tap any character to practise its strokes.</p>
-      <ol class="sens">${P.s.map(s => `<li class="sen">
-        <button class="spk sm" data-say="${esc(s.h)}" aria-label="Hear this sentence">${SPK}</button>
-        <div class="sen-b"><div class="sen-h">${esc(s.h)}</div><div class="sen-z">${esc(s.z)}</div><div class="sen-p">${esc(s.p)}</div>
-        <div class="sen-e">${esc(s.e)}</div><div class="gl-vi">${esc(s.v)}</div>
+      <p class="full">${paraText(P, ui)}</p>
+      <p class="small para-key">Underlined words are from this lesson. Tap any character to practise its strokes.</p>
+      <ol class="sens">${P.s.map(s => `<li class="sen">${spk(s.h, 'Hear this sentence')}
+        <div><div class="z">${ruby(s.h, s.y.split(' '), s.z.split(' '))}</div>
+        <div class="e">${esc(s.e)}</div><div class="v">${esc(s.v)}</div>
         <button class="show-me">Show the Chinese</button></div></li>`).join('')}</ol>
-      <div class="tip"><b>${esc(P.tip)}</b><div class="gl-en">${esc(P.te)}</div><div class="gl-vi">${esc(P.tv)}</div></div>
-      <label for="draft${u.n}">Your turn: hide the Chinese and write it from the meaning, or change it to your own story. Your text stays in this browser.</label>
-      <textarea id="draft${u.n}" data-draft="${u.n}" placeholder="寫寫看…" spellcheck="false">${esc(drafts.get(u.n))}</textarea>
-    </div>
+      <div class="tip"><b>${rb(P.tip)}</b><div class="e">${esc(P.te)}</div><div class="v">${esc(P.tv)}</div></div>
+      <label class="small" for="draft${u.n}">Your turn: hide the Chinese and write it from the meaning, or change it to your own story. Your text stays in this browser.</label>
+      <textarea class="free" id="draft${u.n}" data-draft="${u.n}" placeholder="寫寫看…" spellcheck="false">${esc(drafts.get(u.n))}</textarea>
+    </section>
   </div>`;
 }
 /* ================= activities from the learner's own book PDF =================
@@ -3037,14 +3140,19 @@ const tidy = t => t.replace(/臺/g, '台').replace(/[\s，。！？、；：,.!?
 const optional = a => [a.replace(/\[.*?\]/g, ''), a.replace(/[[\]]/g, '')];
 const shown = a => a.replace(/\[/g, '（').replace(/\]/g, '）');
 
-function workHTML(u){
-  return sources(BOOK.id).map(src => {
+const filled = (src, n, L, si) => { const A = answers.all(src, n), b = boxes(L.s[si], si); return b.length ? b.filter(x => (A[x.id] || '').trim()).length + '/' + b.length : ''; };
+function workHTML(u, ui){
+  return sources(BOOK.id).map((src, k) => {
     const W = WORK[src], L = W.u[u.n];
-    return L ? `<div class="part quiz extra" data-s="" data-src="${src}" data-n="${u.n}">
-    <div class="part-bar"><span class="label">${esc(W.lab || '作業本')} · ${esc(W.name)}</span><span class="line"></span></div>
-    <div class="para-box"><div class="pdf-bar"></div>${L.s.map((s, si) => `<details class="ws" data-s="${si}">
-      <summary><span class="n">${esc(s.n)}</span><span>${esc(s.t)}</span><span class="st"></span></summary><div class="ws-in"></div></details>`).join('')}</div>
-  </div>` : '';
+    if(!L) return '';
+    const many = L.s.length > 1;
+    return `<div class="part quiz" data-v="${viewOf(src)}" data-src="${src}" data-n="${u.n}"><div class="parts-top"></div>
+    ${many ? `<div class="rom">${L.s.map((s, si) => `<button data-x="${si}" aria-current="${!si}" aria-label="Exercise ${esc(s.n)}">${esc(s.n)}</button>`).join('')}</div>` : ''}
+    <div class="spread${many ? '' : ' solo'}">${many ? `<div class="left"><div class="panel"><div class="lab"><span>Exercise</span><span>Answered</span></div>${L.s.map((s, si) =>
+      `<button class="ex" data-x="${si}" aria-current="${!si}"><span>${esc(s.n)}</span><span class="t">${rb(s.t)}</span><span data-tally="${si}">${filled(src, u.n, L, si)}</span></button>`).join('')}</div>${art(other(ui, k + 1), 'stick')}</div>` : ''}
+    <section class="card">${art(other(ui, k + 3), 'deco')}<div class="pdf-bar"></div>${L.s.map((s, si) => `<div class="ws${si ? '' : ' cur'}" data-s="${si}">
+      <h3><span class="n">${esc(s.n)}</span><span>${rb(s.t)}</span><span class="st"></span></h3><div class="ws-in"></div></div>`).join('')}</section></div>
+  </div>`;
   }).join('');
 }
 // every answer box of one exercise: [id, group, item index]
@@ -3052,26 +3160,29 @@ function boxes(s, si){ return s.q.flatMap((g, gi) => (g.i || []).map((it, k) => 
 function control(g, id, v, lab){
   const a = `data-id="${id}" aria-label="${esc(lab)}"`;
   if(g.k === 'T') return `<div class="ox" ${a} role="group">${[['O', '○', 'True'], ['X', '✕', 'False']].map(([x, m, t]) => `<button data-ox="${x}" aria-label="${t}" aria-pressed="${v === x}">${m}</button>`).join('')}</div>`;
-  if(g.b) return `<select ${a}><option value="">…</option>${g.b.map(b => `<option${b === v ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select>`;
+  if(g.b && !HAN.test(g.b[0])) return `<select ${a}><option value="">…</option>${g.b.map(b => `<option${b === v ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select>`;
   return `<input ${a} value="${esc(v)}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="打字…">`;
 }
 function openSection(d){
   const {src, n, L} = at(d), si = +d.dataset.s, s = L.s[si], box = d.querySelector('.ws-in');
   if(!box.childElementCount){
     const A = answers.all(src, n);
-    const area = (id, ph) => `<textarea data-id="${id}" aria-label="${ph}" placeholder="寫寫看…" spellcheck="false">${esc(A[id] || '')}</textarea>`;
+    const area = (id, ph) => `<textarea class="free" data-id="${id}" aria-label="${ph}" placeholder="寫寫看…" spellcheck="false">${esc(A[id] || '')}</textarea>`;
     box.innerHTML = `<div class="ws-pg"></div><div class="ws-a">${s.q.map((g, gi) => {
       const id = si + '.' + gi;
-      if(g.k === 'L') return `<div class="ws-g">${area(id, 'Your answers')}<p class="ws-n">Listening: play track ${esc(g.tr)} from the workbook's audio and note your answers here. These can't be graded, because the recordings and their answers aren't in the workbook PDF.</p></div>`;
-      if(g.k === 'E') return `<div class="ws-g">${area(id, 'Your composition')}<p class="ws-n"><span data-len="${g.min}">0</span> of at least ${g.min} characters. Saved in this browser, not graded.</p></div>`;
-      if(g.k === 'N') return `<div class="ws-g">${area(id, 'Your notes')}<p class="ws-n">These are speaking activities to do with a partner. Plan what you will say here. Saved in this browser, not graded.</p></div>`;
-      if(g.k === 'Q') return `<div class="ws-g">${Array.from({length:g.c}, (_, k) => `<div class="ws-i"><span class="lb">${k + 1}</span><input data-id="${id}.${k}" aria-label="Answer ${k + 1}" value="${esc(A[id + '.' + k] || '')}" autocomplete="off" spellcheck="false" placeholder="打字…"></div>`).join('')}<p class="ws-n">These are questions about you, so there is no answer key. Your answers are saved in this browser.</p></div>`;
-      return `<div class="ws-g">${g.l ? `<h4>${g.l}</h4>` : ''}${g.i.map((it, k) => `<div class="ws-i" data-box="${id}.${k}"><span class="lb">${esc(it[0])}</span>${control(g, id + '.' + k, A[id + '.' + k] || '', 'Answer ' + (g.l || '') + ' ' + it[0])}<div class="ws-r" aria-live="polite"></div></div>`).join('')}</div>`;
-    }).join('')}${boxes(s, si).length ? '<div class="ws-f"><button class="btn jade" data-grade>Check answers</button><button class="btn ghost" data-reset>Start over</button></div>' : ''}</div>`;
+      if(g.k === 'L') return `<div class="ws-g">${area(id, 'Your answers')}<p class="ws-n small">Listening: play track ${esc(g.tr)} from the workbook's audio and note your answers here. These can't be graded, because the recordings and their answers aren't in the workbook PDF.</p></div>`;
+      if(g.k === 'E') return `<div class="ws-g">${area(id, 'Your composition')}<p class="ws-n small"><span data-len="${g.min}">0</span> of at least ${g.min} characters. Saved in this browser, not graded.</p></div>`;
+      if(g.k === 'N') return `<div class="ws-g">${area(id, 'Your notes')}<p class="ws-n small">These are speaking activities to do with a partner. Plan what you will say here. Saved in this browser, not graded.</p></div>`;
+      if(g.k === 'Q') return `<div class="ws-g">${Array.from({length:g.c}, (_, k) => `<div class="ws-i"><span class="lb">${k + 1}</span><input data-id="${id}.${k}" aria-label="Answer ${k + 1}" value="${esc(A[id + '.' + k] || '')}" autocomplete="off" spellcheck="false" placeholder="打字…"></div>`).join('')}<p class="ws-n small">These are questions about you, so there is no answer key. Your answers are saved in this browser.</p></div>`;
+      return `<div class="ws-g">${g.l ? `<h4>${g.l}</h4>` : ''}${g.b && HAN.test(g.b[0]) ? `<div class="tiles"><p class="tl">Tap the tiles or type</p>${g.b.map(b => `<button class="tile" data-tile="${esc(b)}">${rb(b)}</button>`).join('')}</div>` : ''}${g.i.map((it, k) => `<div class="ws-i" data-box="${id}.${k}"><span class="lb">${esc(it[0])}</span>${control(g, id + '.' + k, A[id + '.' + k] || '', 'Answer ' + (g.l || '') + ' ' + it[0])}<div class="ws-r" aria-live="polite"></div></div>`).join('')}</div>`;
+    }).join('')}${boxes(s, si).length ? '<div class="ws-f btns"><button class="btn main" data-grade>Check</button><button class="btn" data-reset>Start over</button></div>' : ''}</div>`;
     box.querySelectorAll('[data-len]').forEach(countChars);
+    box.querySelectorAll('.tiles').forEach(usedTiles);
   }
   drawPages(d, src, n, si);
 }
+// fade the tiles that are already in a box
+function usedTiles(t){ const v = [...t.closest('.ws-g').querySelectorAll('input')].map(x => tidy(x.value)); t.querySelectorAll('.tile').forEach(b => b.classList.toggle('used', v.includes(tidy(b.dataset.tile)))); }
 function countChars(el){ el.textContent = cjk(el.closest('.ws-g').querySelector('textarea').value).length; }
 // where the exercise sits: from its own heading to the next one
 function crops(L, si, W){
@@ -3109,7 +3220,7 @@ function judge(g, it, v){
 }
 function wordNote(h){
   for(const b of [BOOK, ...BOOKS.filter(x => x.id !== 'cn')]) for(const u of b.units) for(const p of u.parts) for(const w of p.w)
-    if(tidy(w.h) === tidy(h)) return `<div class="gl-en">${esc(h)} <span class="hz">${esc(w.p)}</span>: ${esc(w.e)}</div>${w.v ? `<div class="gl-vi">${esc(w.v)}</div>` : ''}`;
+    if(tidy(w.h) === tidy(h)) return `<div class="e"><span class="hz">${rbp(h, w.p, w.z) || rb(h)}</span> ${esc(w.e)}</div>${w.v ? `<div class="v">${esc(w.v)}</div>` : ''}`;
   return '';
 }
 function gradeSection(d){
@@ -3125,11 +3236,11 @@ function gradeSection(d){
     const ok = judge(g, it, v);
     if(ok) right++;
     el.classList.add(ok ? 'ok' : 'no');
-    if(g.k === 'S') out.innerHTML = `<b>${ok ? 'You used the pattern.' : 'The pattern the book asks for is missing.'}</b>${ok ? ' Only the pattern is checked, not the rest of the sentence.' : ''}<div>One possible answer, not from the book: <span class="hz">${esc(it[2])}。</span></div>`;
+    if(g.k === 'S') out.innerHTML = `<b>${ok ? 'You used the pattern.' : 'The pattern the book asks for is missing.'}</b>${ok ? ' Only the pattern is checked, not the rest of the sentence.' : ''}<div>One possible answer, not from the book: <span class="hz">${rb(it[2] + '。')}</span></div>`;
     else {
       const as = it[1].split('/'), show = a => a === 'O' && g.k === 'T' ? '○' : a === 'X' && g.k === 'T' ? '✕' : shown(a);
-      out.innerHTML = `<b>${ok ? 'Correct' : 'Answer: <span class="hz">' + esc(as.map(show).join(' or ')) + '</span>'}</b>${ok && as.length > 1 ? ' <span>Also accepted: ' + esc(as.filter(a => !optional(a).some(o => tidy(o) === tidy(v))).map(shown).join(', ')) + '</span>' : ''}`
-        + (it[2] ? `<div class="gl-en">${esc(it[2])}</div>` : '') + (it[3] ? `<div class="gl-vi">${esc(it[3])}</div>` : '') + (g.k === 'W' && !it[2] ? wordNote(as[0]) : '');
+      out.innerHTML = `<b>${ok ? 'Correct' : 'Answer: <span class="hz">' + as.map(a => rb(show(a))).join(' or ') + '</span>'}</b>${ok && as.length > 1 ? ' <span>Also accepted: ' + as.filter(a => !optional(a).some(o => tidy(o) === tidy(v))).map(a => rb(shown(a))).join(', ') + '</span>' : ''}`
+        + (it[2] ? `<div class="e">${esc(it[2])}</div>` : '') + (it[3] ? `<div class="v">${esc(it[3])}</div>` : '') + (g.k === 'W' && !it[2] ? wordNote(as[0]) : '');
     }
   }
   d.querySelector('.st').textContent = all ? `${right} of ${all} right` + (blank ? `, ${blank} blank` : '') : '';
@@ -3138,6 +3249,9 @@ function setAnswer(el, v){
   const {src, n} = at(el);
   answers.put(src, n, el.dataset.id, v);
   const row = el.closest('.ws-i');
+  const t = el.closest('.ws-g').querySelector('.tiles'), s = el.closest('.ws'), out = el.closest('.quiz').querySelector(`[data-tally="${s.dataset.s}"]`);
+  if(t) usedTiles(t);
+  if(out) out.textContent = filled(src, n, at(el).L, +s.dataset.s);
   if(row && row.dataset.box){ row.classList.remove('ok', 'no'); row.querySelector('.ws-r').innerHTML = ''; }
   const len = el.closest('.ws-g').querySelector('[data-len]');
   if(len) countChars(len);
@@ -3147,14 +3261,14 @@ function pdfBars(){
   document.querySelectorAll('.pdf-bar').forEach(b => {
     const {src} = at(b), name = esc(WORK[src].name);
     b.innerHTML = pdfs[src]
-      ? `<p>Showing your own ${name} PDF. It stays in this browser and is never uploaded.</p><button class="toggle" data-forget>Remove it from this browser</button>`
-      : `<p><b>Open your ${name} PDF</b> to see the book's own exercises here. You only do this once. The file stays in this browser and is never uploaded.</p><label class="toggle file">Choose the PDF<input type="file" accept="application/pdf,.pdf" data-pdf></label>`;
+      ? `<p>Showing your own ${name} PDF. It stays in this browser and is never uploaded.</p><button class="btn" data-forget>Remove it from this browser</button>`
+      : `<p><b>Open your ${name} PDF</b> to see the book's own exercises here. You only do this once. The file stays in this browser and is never uploaded.</p><label class="btn file">Choose the PDF<input type="file" accept="application/pdf,.pdf" data-pdf></label>`;
     if(pdfNote[src]) b.insertAdjacentHTML('beforeend', `<div class="err" role="alert">${esc(pdfNote[src])}</div>`);
   });
 }
 function redrawOpen(src){
   document.querySelectorAll(`.quiz[data-src="${src}"] .ws-pg`).forEach(p => { delete p.dataset.done; p.textContent = ''; });
-  document.querySelectorAll(`.quiz[data-src="${src}"] .ws[open]`).forEach(openSection);
+  document.querySelectorAll(`.quiz[data-src="${src}"] .ws.cur`).forEach(d => { if(!d.closest('.off')) openSection(d); });
 }
 async function usePdf(src, blob, fresh){
   delete pdfNote[src];
@@ -3177,7 +3291,21 @@ async function startWork(){
     if(blob) await usePdf(src, blob, false);
   }
 }
-$('#main').addEventListener('toggle', e => { if(e.target.matches('.ws') && e.target.open) openSection(e.target); }, true);
+let lastBox = null; // a tapped tile goes into the box you were in, or the next empty one
+$('#main').addEventListener('focusin', e => { if(e.target.matches('.ws-i input')) lastBox = e.target; });
+$('#main').addEventListener('click', e => {
+  const x = e.target.closest('[data-x]'), t = e.target.closest('[data-tile]');
+  if(x){
+    const q = x.closest('.quiz');
+    q.querySelectorAll('[data-x]').forEach(b => b.setAttribute('aria-current', b.dataset.x === x.dataset.x));
+    q.querySelectorAll('.ws').forEach(d => d.classList.toggle('cur', d.dataset.s === x.dataset.x));
+    openSection(q.querySelector('.ws.cur'));
+  } else if(t){
+    const all = [...t.closest('.ws-g').querySelectorAll('.ws-i input')];
+    const box = all.includes(lastBox) && !lastBox.value ? lastBox : all.find(i => !i.value) || (all.includes(lastBox) ? lastBox : null);
+    if(box){ box.value = t.dataset.tile; setAnswer(box, box.value); lastBox = box; }
+  }
+});
 $('#main').addEventListener('change', e => {
   if(e.target.matches('[data-pdf]') && e.target.files[0]) usePdf(at(e.target).src, e.target.files[0], true);
   else if(e.target.matches('select[data-id]')) setAnswer(e.target, e.target.value);
@@ -3191,6 +3319,7 @@ $('#main').addEventListener('click', async e => {
     const {src, n, L} = at(d);
     boxes(L.s[+d.dataset.s], +d.dataset.s).forEach(b => answers.put(src, n, b.id, ''));
     d.querySelector('.st').textContent = '';
+    const tl = d.closest('.quiz').querySelector(`[data-tally="${d.dataset.s}"]`); if(tl) tl.textContent = filled(src, n, L, +d.dataset.s);
     const pg = d.querySelector('.ws-pg'); // keep the drawn page
     d.querySelector('.ws-in').innerHTML = ''; openSection(d);
     if(pg.dataset.done) d.querySelector('.ws-pg').replaceWith(pg);
@@ -3202,55 +3331,21 @@ $('#main').addEventListener('click', async e => {
   }
 });
 function render(m){
-  const main = $('#main'), rail = $('#rail');
-  main.innerHTML = ''; rail.innerHTML = '';
-  UNITS.forEach((u, ui) => {
-    let n = 0;
+  total = 0;
+  $('#main').innerHTML = UNITS.map((u, ui) => {
     const parts = u.parts.map((p, pi) => {
-      n += p.w.length;
-      const cards = p.w.map((w, wi) => cardHTML(w, `w${ui}-${pi}-${wi}`, m.dual)).join('');
-      return `<div class="part"><div class="part-bar"><span class="label">${esc(p.n)}</span><span class="line"></span><span class="count">${p.w.length} ${esc(m.countWord)}</span></div><div class="grid">${cards}</div></div>`;
+      total += p.w.length;
+      return `<div class="part" data-v="words"><div class="part-name"><span>${rb(p.n)}</span><span class="count">${p.w.length} words</span></div><div class="grid">${
+        p.w.map((w, wi) => cardHTML(w, `w${ui}-${pi}-${wi}`, m.dual)).join('')}</div></div>`;
     }).join('');
-    total += n;
-    const sec = document.createElement('section');
-    sec.className = 'unit'; sec.id = 'u' + u.n; sec.dataset.n = n;
-    sec.innerHTML = `<div class="unit-head">
-        <div class="unit-num">${u.lab ? esc(m.unitCn) + ' ' + esc(u.lab) : '第' + CN_NUM[u.n] + esc(m.unitCn)} · ${esc(m.unitEn)} ${esc(u.lab || u.n)}</div>
-        <h2>${esc(u.t)} <button class="spk sm" data-say="${esc(u.t)}" aria-label="Hear the lesson title">${SPK}</button></h2>
-        <div class="tp">${esc(u.tp)}</div>
-        <div class="gl">${esc(u.te)}</div>
-      </div>${parts}${paraHTML(u, ui)}${workHTML(u)}`;
-    main.appendChild(sec);
-    const chip = document.createElement('button');
-    chip.className = 'chip'; chip.dataset.u = u.n;
-    chip.innerHTML = `${esc(u.lab || u.n)} <span class="done" id="done${u.n}">0/${n}</span>`;
-    chip.addEventListener('click', () => sec.scrollIntoView({behavior:'smooth', block:'start'}));
-    rail.appendChild(chip);
-  });
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if(en.isIntersecting){
-        const n = en.target.id.slice(1);
-        document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', c.dataset.u === n ? 'true' : 'false'));
-        const chip = document.querySelector(`.chip[data-u="${n}"]`);
-        if(chip){
-          const want = chip.offsetLeft - rail.clientWidth / 2 + chip.offsetWidth / 2;
-          rail.scrollTo({left:Math.max(0, want), behavior:'smooth'});
-        }
-      }
-    });
-  }, {rootMargin:'-120px 0px -70% 0px'});
-  document.querySelectorAll('.unit').forEach(u => io.observe(u));
+    return `<section class="unit" id="u${u.n}"><h2 class="unit-head"><b>${esc(unitName(u))}</b>${rbp(u.t, u.tp) || rb(u.t)}</h2>${parts}${paraHTML(u, ui)}${workHTML(u, ui)}</section>`;
+  }).join('') + guideHTML(BOOK.id, m);
 }
 
 /* ================= progress ================= */
 function refreshCounts(){
-  UNITS.forEach(u => {
-    const sec = document.getElementById('u' + u.n);
-    if(!sec) return;
-    document.getElementById('done' + u.n).textContent = sec.querySelectorAll('.card.on').length + '/' + sec.dataset.n;
-  });
-  $('#total').textContent = learned.size + ' / ' + total + ' marked learned';
+  const mine = UNITS[cur].parts.reduce((n, p) => n + p.w.length, 0);
+  $('#total').textContent = [...learned].filter(k => k.startsWith('w' + cur + '-')).length + ' of ' + mine + ' learned in this ' + (META[BOOK.id].unitEn === 'LESSON' ? 'lesson' : 'unit') + ' · ' + learned.size + ' of ' + total + ' in the book';
 }
 async function loadProgress(){
   const raw = await store.get('workbook3:' + BOOK.id + ':learned');
@@ -3283,7 +3378,7 @@ $('#main').addEventListener('click', e => {
   }
   const showMe = e.target.closest('.show-me');
   if(showMe){ showMe.closest('.sen').classList.add('shown'); return; }
-  const sq = e.target.closest('.sq, .pc');
+  const sq = e.target.closest('button.c');
   if(sq) openSheet(sq.dataset.k, sq.dataset.c);
 });
 
@@ -3291,55 +3386,23 @@ $('#main').addEventListener('input', e => {
   if(e.target.dataset.draft) drafts.set(e.target.dataset.draft, e.target.value);
 });
 
-/* ================= toggles & search ================= */
-let view = ''; // '' everything, 'para' paragraphs only, 'quiz' activities only
-function setView(v){
-  view = v;
-  for(const k of ['para', 'quiz']){
-    document.body.classList.toggle('only-' + k, v === k);
-    $('#t-' + k).setAttribute('aria-pressed', v === k ? 'true' : 'false');
+/* ================= switches ================= */
+const SWITCH = {zy:0, py:1, en:1, vi:1, ex:1, slow:0, ...prefs.get('show')};
+function applySwitches(){
+  for(const k in SWITCH){
+    const b = $('#t-' + k); if(!b) continue;
+    b.setAttribute('aria-pressed', SWITCH[k] ? 'true' : 'false');
+    document.body.classList.toggle('hide-' + k, !SWITCH[k]);
   }
+  slow = !!SWITCH.slow;
 }
-for(const k of ['para', 'quiz']) $('#t-' + k).addEventListener('click', () => {
-  const at = document.querySelector('.chip[aria-current="true"]');
-  setView(view === k ? '' : k);
-  $('#q').dispatchEvent(new Event('input'));
-  if(at) document.getElementById('u' + at.dataset.u).scrollIntoView({block:'start'});
+$('#help').addEventListener('click', e => {
+  const b = e.target.closest('[id^="t-"]'); if(!b) return;
+  const k = b.id.slice(2);
+  SWITCH[k] = SWITCH[k] ? 0 : 1;
+  prefs.set('show', SWITCH); applySwitches();
 });
-[['#t-zy','hide-zy'],['#t-py','hide-py'],['#t-en','hide-en'],['#t-vi','hide-vi'],['#t-ex','hide-ex']].forEach(([sel, cls]) => {
-  $(sel).addEventListener('click', () => {
-    const btn = $(sel), on = btn.getAttribute('aria-pressed') === 'true';
-    btn.setAttribute('aria-pressed', on ? 'false' : 'true');
-    document.body.classList.toggle(cls, on);
-  });
-});
-$('#t-slow').addEventListener('click', () => {
-  const btn = $('#t-slow');
-  slow = btn.getAttribute('aria-pressed') !== 'true';
-  btn.setAttribute('aria-pressed', slow ? 'true' : 'false');
-});
-$('#q').addEventListener('input', e => {
-  const q = e.target.value.trim().toLowerCase();
-  let hits = 0;
-  document.querySelectorAll('.card').forEach(c => {
-    const show = !q || c.dataset.s.includes(q);
-    c.style.display = show ? '' : 'none';
-    if(show && !view) hits++;
-  });
-  document.querySelectorAll('.extra').forEach(p => {
-    const show = !q || p.dataset.s.includes(q);
-    p.style.display = show ? '' : 'none';
-    if(show && (!view || p.classList.contains(view))) hits++;
-  });
-  document.querySelectorAll('.part:not(.extra)').forEach(p => {
-    p.style.display = [...p.querySelectorAll('.card')].some(c => c.style.display !== 'none') ? '' : 'none';
-  });
-  document.querySelectorAll('.unit').forEach(u => {
-    u.style.display = [...u.querySelectorAll(view ? '.' + view : '.part')].some(p => p.style.display !== 'none') ? '' : 'none';
-  });
-  $('#empty').hidden = !(q && hits === 0);
-});
-
+applySwitches();
 /* ================= practice square ================= */
 /* Stroke data for two Book 2 characters that hanzi-writer-data does not include.
    Source: AnimCJK (https://github.com/parsimonhi/animCJK), copyright FM&SH, derived from Make Me a Hanzi
@@ -3373,12 +3436,12 @@ function mount(ch, sayIt){
     writer = HanziWriter.create(host, ch, {
       width:size, height:size, padding:Math.round(size*0.05),
       showCharacter:false, showOutline:true,
-      strokeColor:'#161E1A', outlineColor:'#DCE3D8', radicalColor:'#B03A2C',
-      highlightColor:'#B03A2C', drawingColor:'#B03A2C', drawingWidth:Math.round(size/13),
+      strokeColor:'#3A3233', outlineColor:'#E6E1DE', radicalColor:'#7A2440',
+      highlightColor:'#7A2440', drawingColor:'#7A2440', drawingWidth:Math.round(size/13),
       strokeAnimationSpeed:1.1, delayBetweenStrokes:260,
       ...(EXTRA_STROKES[ch] ? {charDataLoader: () => EXTRA_STROKES[ch]} : {}),
       onLoadCharDataSuccess: data => {
-        strokeNote = `<b>${data.strokes.length}</b> strokes · 畫 — the red strokes are the radical`;
+        strokeNote = `<b>${data.strokes.length}</b> strokes · 畫 — the dark red strokes are the radical`;
         meta.innerHTML = strokeNote;
         writer.animateCharacter();
       },
@@ -3393,13 +3456,12 @@ function openSheet(key, ch){
   curWord = wordFromKey(key);
   curChars = cjk(curWord.h);
   curZy = zyParts(curWord);
-  $('#sheetTitle').innerHTML = `${esc(curWord.h)} <button class="spk sm" data-say="${esc(curWord.h)}" aria-label="Hear the whole word">${SPK}</button>`;
+  $('#sheetTitle').innerHTML = `${esc(curWord.h)} <button class="spk" data-say="${esc(curWord.h)}" aria-label="Hear the whole word">${SPK}</button>`;
   $('#sheetZy').textContent = curWord.z || '';
   $('#sheetPy').textContent = curWord.p;
-  $('#sheetGl').innerHTML = esc(curWord.e) + (curWord.v ? '<br><span style="color:var(--jade)">VI ' + esc(curWord.v) + '</span>' : '') + (curWord.hs && curWord.hs !== curWord.h ? '<br>簡 ' + esc(curWord.hs) : '');
+  $('#sheetGl').innerHTML = '<span class="e">' + esc(curWord.e) + '</span>' + (curWord.v ? '<br><span class="v">' + esc(curWord.v) + '</span>' : '') + (curWord.hs && curWord.hs !== curWord.h ? '<br>簡 ' + esc(curWord.hs) : '');
   $('#tabs').innerHTML = curChars.map(c => `<button class="tab" role="tab" data-c="${esc(c)}" aria-selected="false">${esc(c)}</button>`).join('');
-  $('#note').innerHTML = curWord.sh ? `<div class="exh"><span>${esc(curWord.sh)}</span><button class="spk sm" data-say="${esc(curWord.sh)}" aria-label="Hear this sentence">${SPK}</button></div>${
-    curWord.sz ? `<div class="exz">${esc(curWord.sz)}</div>` : ''}<div class="exp">${esc(curWord.sp)}</div><div class="exe">${esc(curWord.se)}</div>` : '';
+  $('#note').innerHTML = curWord.sh ? `<div class="z">${rbp(curWord.sh, curWord.sp, curWord.sz) || esc(curWord.sh)}<button class="spk" data-say="${esc(curWord.sh)}" aria-label="Hear this sentence">${SPK}</button></div><div class="e">${esc(curWord.se)}</div>` : '';
   sheet.hidden = false;
   document.body.style.overflow = 'hidden';
   mount(ch, true);
